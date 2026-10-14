@@ -26,7 +26,13 @@ const render=async()=>{
 const won=(v)=>`${Math.round(v||0).toLocaleString("ko-KR")}원`;
 const compactWon=(v)=>v>=10000?`${(v/10000).toFixed(v>=1000000?0:1)}만 원`:won(v);
 // Drive에 실제 파일이 내려온 소재만 등록합니다. 새 이미지가 동기화되면 이 목록이 자동으로 확장됩니다.
-const creativeImages={shorts:"./img-shorts.jpg"};
+const creativeImages={
+  onemile_old:"./img-onemile_old.jpg",
+  siena:"./img-siena.jpg",
+  heva:"./img-heva.jpg",
+  welcome:"./img-welcome.jpg",
+  shorts:"./img-shorts.jpg"
+};
 const campaignVisual=(campaign,creatives)=>{
   const related=(creatives||[]).filter(x=>x.product===campaign.product);
   const matched=related.find(x=>creativeImages[x.img]);
