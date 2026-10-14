@@ -45,6 +45,12 @@ const renderAds=async()=>{
   document.getElementById("overviewMetrics").innerHTML=[
     ["오늘 방문자",safe(shop.metrics.visitors),"Clarity"],["오늘 광고비",compactWon(today.spend),"Meta Ads"],["오늘 DM 문의",`${today.dm}건`,"광고 응답"],["확인된 광고 매출",compactWon(revenue),`${ads.sales.length}건`]
   ].map(x=>`<article class="overview-item"><span>${x[0]}</span><strong>${x[1]}</strong><small>${x[2]}</small></article>`).join("");
+  const shopHomeSummary=document.getElementById("shopHomeSummary"),adHomeSummary=document.getElementById("adHomeSummary");
+  const shopHomeStats=document.getElementById("shopHomeStats"),adHomeStats=document.getElementById("adHomeStats");
+  if(shopHomeSummary)shopHomeSummary.textContent=`오늘 ${safe(shop.metrics.visitors)}명이 ${safe(shop.metrics.sessions)}회 방문했습니다. 최근 30분 기준 장바구니와 구매 흐름을 함께 확인합니다.`;
+  if(adHomeSummary)adHomeSummary.textContent=`오늘 ${compactWon(today.spend)}을 사용해 사이트 방문 ${today.lpv}회와 DM 문의 ${today.dm}건이 발생했습니다.`;
+  if(shopHomeStats)shopHomeStats.innerHTML=[["방문자",safe(shop.metrics.visitors)],["상품 조회",safe(shop.metrics.views)],["장바구니",safe(shop.metrics.carts)],["구매",safe(shop.metrics.purchases)]].map(x=>`<div><span>${x[0]}</span><b>${x[1]}</b></div>`).join("");
+  if(adHomeStats)adHomeStats.innerHTML=[["광고비",compactWon(today.spend)],["사이트 방문",`${today.lpv}회`],["장바구니",`${today.add_to_cart}건`],["DM",`${today.dm}건`]].map(x=>`<div><span>${x[0]}</span><b>${x[1]}</b></div>`).join("");
   document.getElementById("adConclusion").textContent=`오늘 노출 ${today.impressions.toLocaleString("ko-KR")}회, 클릭 ${today.clicks}회, 사이트 방문 ${today.lpv}회가 발생했습니다. 광고로 확인된 누적 판매는 ${ads.sales.length}건입니다.`;
   const adMetricItems=[["오늘 광고비",compactWon(today.spend),"META"],["노출",today.impressions.toLocaleString("ko-KR"),"오늘"],["클릭",today.clicks.toLocaleString("ko-KR"),"오늘"],["사이트 방문",today.lpv.toLocaleString("ko-KR"),"오늘"],["DM 문의",`${today.dm}건`,"오늘"],["회원가입",`${today.signup}명`,"오늘"]];
   document.getElementById("adMetrics").innerHTML=adMetricItems.map(x=>`<article class="ad-metric"><span>${x[0]}</span><div><strong>${x[1]}</strong><small>${x[2]}</small></div></article>`).join("");
