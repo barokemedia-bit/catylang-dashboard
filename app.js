@@ -35,11 +35,10 @@ const creativeImages={
 };
 const campaignVisual=(campaign,creatives)=>{
   const related=(creatives||[]).filter(x=>x.product===campaign.product);
-  const matched=related.find(x=>creativeImages[x.img]);
-  const image=matched?creativeImages[matched.img]:null;
-  const label=matched?.name||related[0]?.name||campaign.product;
-  return image
-    ?`<figure class="campaign-thumb"><img src="${image}" alt="${label} 광고 소재" loading="lazy"><figcaption>${related.length} CREATIVE${related.length===1?"":"S"}</figcaption></figure>`
+  const available=related.filter(x=>creativeImages[x.img]);
+  const images=available.map(x=>`<img src="${creativeImages[x.img]}" alt="${x.name} 광고 소재" loading="lazy">`).join("");
+  return available.length
+    ?`<figure class="campaign-thumb${available.length>1?" has-multiple":""}"><div class="creative-stack">${images}</div><figcaption>${available.length} CREATIVE${available.length===1?"":"S"}</figcaption></figure>`
     :`<figure class="campaign-thumb campaign-placeholder" aria-label="${campaign.product} 기본 커버"><span>${campaign.product}</span><small>IMAGE PENDING</small></figure>`;
 };
 const renderAds=async()=>{
