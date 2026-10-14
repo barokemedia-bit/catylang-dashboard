@@ -31,7 +31,8 @@ const creativeImages={
   siena:"./img-siena.jpg",
   heva:"./img-heva.jpg",
   welcome:"./img-welcome.jpg",
-  shorts:"./img-shorts.jpg"
+  shorts:"./img-shorts.jpg",
+  belina:"./img-belina.jpg"
 };
 const campaignVisual=(campaign,creatives)=>{
   const related=(creatives||[]).filter(x=>x.product===campaign.product);
