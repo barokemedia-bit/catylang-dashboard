@@ -23,4 +23,25 @@ const render=async()=>{
   issues.innerHTML=data.issues?.length?data.issues.map(x=>`<div class="issue"><span class="dot"></span><span>${x.title}</span><small>${x.level||""}</small></div>`).join(""):`<p class="empty">확인된 이슈가 아직 없습니다.</p>`;
   document.getElementById("actions").innerHTML=(data.actions||[]).slice(0,3).map(x=>`<li>${x}</li>`).join("");
 };
-render().catch(()=>{document.getElementById("conclusion").textContent="리포트 데이터를 불러오지 못했습니다.";});
+const won=(v)=>`${Math.round(v||0).toLocaleString("ko-KR")}원`;
+const compactWon=(v)=>v>=10000?`${(v/10000).toFixed(v>=1000000?0:1)}만 원`:won(v);
+const renderAds=async()=>{
+  const [ads,shop]=await Promise.all([fetch("./ads-data.json",{cache:"no-store"}).then(r=>r.json()),fetch("./data.json",{cache:"no-store"}).then(r=>r.json())]);
+  const today=ads.daily.at(-1); const october=ads.daily.filter(x=>x.day.startsWith("2026-10"));
+  const monthSpend=october.reduce((a,x)=>a+x.spend,0); const revenue=october.reduce((a,x)=>a+x.revenue,0);
+  const active=ads.campaigns.filter(x=>x.status==="진행중"); const remaining=active.reduce((a,x)=>a+(x.planned||0),0); const projected=monthSpend+remaining; const budget=1500000;
+  document.getElementById("conclusion").textContent=`오늘 광고 ${won(today.spend)}으로 랜딩 ${today.lpv}회·DM ${today.dm}건을 만들었고, 쇼핑몰에는 ${safe(shop.metrics.visitors)}명이 방문했습니다.`;
+  document.getElementById("overviewMetrics").innerHTML=[
+    ["오늘 방문자",safe(shop.metrics.visitors),"Clarity"],["오늘 광고비",compactWon(today.spend),"Meta Ads"],["오늘 DM 문의",`${today.dm}건`,"광고 응답"],["확인된 광고 매출",compactWon(revenue),`${ads.sales.length}건`]
+  ].map(x=>`<article class="overview-item"><span>${x[0]}</span><strong>${x[1]}</strong><small>${x[2]}</small></article>`).join("");
+  document.getElementById("adConclusion").textContent=`오늘 노출 ${today.impressions.toLocaleString("ko-KR")}회, 클릭 ${today.clicks}회, 사이트 방문 ${today.lpv}회가 발생했습니다. 광고로 확인된 누적 판매는 ${ads.sales.length}건입니다.`;
+  const adMetricItems=[["오늘 광고비",compactWon(today.spend),"META"],["노출",today.impressions.toLocaleString("ko-KR"),"오늘"],["클릭",today.clicks.toLocaleString("ko-KR"),"오늘"],["사이트 방문",today.lpv.toLocaleString("ko-KR"),"오늘"],["DM 문의",`${today.dm}건`,"오늘"],["회원가입",`${today.signup}명`,"오늘"]];
+  document.getElementById("adMetrics").innerHTML=adMetricItems.map(x=>`<article class="ad-metric"><span>${x[0]}</span><div><strong>${x[1]}</strong><small>${x[2]}</small></div></article>`).join("");
+  const trend=ads.daily.slice(-14),maxSpend=Math.max(...trend.map(x=>x.spend),1);
+  document.getElementById("adTrend").innerHTML=trend.map((x,i)=>`<div class="trend-day ${i===trend.length-1?"today":""}"><div class="trend-bar" title="${x.day} ${won(x.spend)}" style="height:${Math.max(2,x.spend/maxSpend*100)}%"></div><small>${x.day.slice(5).replace("-","/")}</small></div>`).join("");
+  document.getElementById("adBudget").innerHTML=`<p class="budget-number">${compactWon(monthSpend)}</p><div class="budget-track"><div class="budget-used" style="width:${Math.min(100,monthSpend/budget*100)}%"></div></div><div class="budget-meta"><span>월 예산 ${compactWon(budget)}</span><span>남은 예정 ${compactWon(remaining)}</span></div><p class="budget-alert">현재 일정대로면 월말 예상 ${compactWon(projected)} · 예산 대비 ${projected>budget?"+":"−"}${compactWon(Math.abs(projected-budget))}</p>`;
+  document.getElementById("campaignList").innerHTML=active.map(x=>`<article class="campaign-row"><div class="campaign-name"><strong>${x.name}</strong><small>${x.product} · ${x.audience} · ${x.daily_budget.toLocaleString("ko-KR")}원/일</small></div><div class="campaign-stat"><span>광고비</span><strong>${compactWon(x.spend)}</strong></div><div class="campaign-stat"><span>클릭</span><strong>${x.clicks}</strong></div><div class="campaign-stat"><span>사이트 방문</span><strong>${x.lpv}</strong></div><div class="campaign-stat"><span>${x.kind==="DM"?"DM":"성과"}</span><strong>${x.kind==="DM"?x.dm:(x.signup||x.purchase||0)}</strong></div><span class="campaign-status">D-${x.days_left}</span></article>`).join("");
+  document.getElementById("adSales").innerHTML=ads.sales.length?ads.sales.slice().reverse().map(x=>`<div class="sales-item"><strong>${x.product}</strong><span>${x.route}</span><small>${x.date} · ${x.source}</small></div>`).join(""):`<p class="empty">확인된 광고 판매가 없습니다.</p>`;
+  document.getElementById("adNotes").innerHTML=ads.notes.slice(-4).map(x=>`<div class="note-item"><span class="note-level">${x.level==="bad"?"확인 필요":x.level==="warn"?"주의":"참고"}</span><span>${x.text}</span></div>`).join("");
+};
+render().then(renderAds).catch(()=>{document.getElementById("conclusion").textContent="리포트 데이터를 불러오지 못했습니다.";});

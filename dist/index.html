@@ -12,11 +12,11 @@
 <main class="shell">
   <nav class="masthead">
     <a class="wordmark" href="https://catylang.co.kr/" target="_blank" rel="noreferrer">CATYLANG</a>
-    <p>DAILY COMMERCE REPORT <span>SEOUL</span></p>
+    <p class="report-nav"><a href="#overview">OVERVIEW</a><a href="#shop">SHOP</a><a href="#ads">ADS</a><a href="#campaigns">CAMPAIGNS</a></p>
     <a class="store-link" href="https://catylang.co.kr/" target="_blank" rel="noreferrer">VIEW STORE ↗</a>
   </nav>
 
-  <header class="hero">
+  <header class="hero" id="overview">
     <div class="hero-copy">
       <p class="kicker">TODAY'S PERFORMANCE</p>
       <h1>오늘의 고객은<br><em>어디에서 멈췄을까.</em></h1>
@@ -27,6 +27,10 @@
       <dl><div><dt>분석 범위</dt><dd id="period">오늘 00:00 ~ 현재</dd></div><div><dt>업데이트</dt><dd id="updatedAt">첫 자동 갱신 전</dd></div></dl>
     </aside>
   </header>
+
+  <section id="overviewMetrics" class="overview-strip" aria-label="통합 요약"></section>
+
+  <div id="shop" class="chapter-head"><p>01</p><div><span>SHOP INTELLIGENCE</span><h2>쇼핑몰 행동 분석</h2></div><a href="#ads">광고 성과 보기 ↓</a></div>
 
   <section aria-label="핵심 지표" class="metrics" id="metrics"></section>
 
@@ -55,6 +59,37 @@
   <section class="bottom-grid">
     <article class="report-section issue-panel"><div class="section-head compact"><div><p class="section-index">06 / FRICTION</p><h2>고객이 불편했던 지점</h2></div></div><div id="issues" class="issue-list"></div></article>
     <article class="report-section action-panel"><div class="section-head compact"><div><p class="section-index">07 / PRIORITY</p><h2>오늘 바로 할 일</h2></div></div><ol id="actions" class="actions"></ol></article>
+  </section>
+
+  <section id="ads" class="ads-report">
+    <header class="ads-hero">
+      <div><p class="kicker">PAID MEDIA PERFORMANCE</p><h2>광고가 만든<br><em>실제 움직임.</em></h2></div>
+      <p id="adConclusion">광고 데이터를 불러오는 중입니다.</p>
+    </header>
+    <div id="adMetrics" class="ad-metrics"></div>
+
+    <div class="ad-visual-grid">
+      <article class="ad-trend-card">
+        <div class="section-head compact"><div><p class="section-index">08 / TREND</p><h3>최근 14일 광고비</h3></div><p>일별 지출 추이</p></div>
+        <div id="adTrend" class="ad-trend"></div>
+      </article>
+      <article class="ad-budget-card">
+        <div class="section-head compact"><div><p class="section-index">09 / BUDGET</p><h3>10월 예산</h3></div></div>
+        <div id="adBudget"></div>
+      </article>
+    </div>
+
+    <section class="campaign-section" id="campaigns">
+      <div class="section-head"><div><p class="section-index">10 / CAMPAIGNS</p><h3>지금 돌아가는 광고</h3></div><p>광고비와 실제 반응을 함께 비교합니다.</p></div>
+      <div id="campaignList" class="campaign-list"></div>
+    </section>
+
+    <section class="ad-bottom-grid">
+      <article><div class="section-head compact"><div><p class="section-index">11 / SALES</p><h3>광고로 확인된 판매</h3></div></div><div id="adSales" class="sales-list"></div></article>
+      <article class="ad-note"><div class="section-head compact"><div><p class="section-index">12 / NOTE</p><h3>오늘 확인할 것</h3></div></div><div id="adNotes" class="note-list"></div></article>
+    </section>
+
+    <div class="source-links"><a href="https://barokemedia-bit.github.io/catylang-ad-report/catylang-ads_1.html" target="_blank" rel="noreferrer">기존 광고 상세 리포트 ↗</a><a href="https://drive.google.com/drive/folders/10BNeswBYXAR7nDmtDuQcAx9GAQYJmR7O" target="_blank" rel="noreferrer">광고 원본 데이터 폴더 ↗</a></div>
   </section>
   <footer><p>GA4 × MICROSOFT CLARITY · 익명 집계 데이터</p><p>AUTOMATIC UPDATE · 09—23 KST</p></footer>
 </main>
