@@ -1,86 +1,62 @@
 <!doctype html>
 <html lang="ko">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#17142b">
-  <title>CATYLANG 쇼핑몰 리포트</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f2f0eb">
+  <title>CATYLANG — Daily Commerce Report</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
-  <main class="shell">
-    <header class="hero">
-      <div>
-        <p class="eyebrow">CATYLANG COMMERCE INTELLIGENCE</p>
-        <h1>쇼핑몰 실시간 리포트</h1>
-        <p id="conclusion" class="conclusion">첫 데이터 갱신 후 핵심 결론이 표시됩니다.</p>
-      </div>
-      <div class="sync">
-        <span id="statusBadge" class="badge waiting"><i></i>데이터 수집 대기</span>
-        <dl>
-          <div><dt>분석 범위</dt><dd id="period">오늘 00:00 ~ 현재</dd></div>
-          <div><dt>마지막 갱신</dt><dd id="updatedAt">첫 자동 갱신 전</dd></div>
-        </dl>
-      </div>
-    </header>
+<main class="shell">
+  <nav class="masthead">
+    <a class="wordmark" href="https://catylang.co.kr/" target="_blank" rel="noreferrer">CATYLANG</a>
+    <p>DAILY COMMERCE REPORT <span>SEOUL</span></p>
+    <a class="store-link" href="https://catylang.co.kr/" target="_blank" rel="noreferrer">VIEW STORE ↗</a>
+  </nav>
 
-    <section aria-label="핵심 지표" class="metrics" id="metrics"></section>
+  <header class="hero">
+    <div class="hero-copy">
+      <p class="kicker">TODAY'S PERFORMANCE</p>
+      <h1>오늘의 고객은<br><em>어디에서 멈췄을까.</em></h1>
+      <p id="conclusion" class="conclusion">첫 데이터 갱신 후 핵심 결론이 표시됩니다.</p>
+    </div>
+    <aside class="sync">
+      <span id="statusBadge" class="badge waiting"><i></i>데이터 수집 대기</span>
+      <dl><div><dt>분석 범위</dt><dd id="period">오늘 00:00 ~ 현재</dd></div><div><dt>업데이트</dt><dd id="updatedAt">첫 자동 갱신 전</dd></div></dl>
+    </aside>
+  </header>
 
-    <section class="panel funnel-panel">
-      <div class="section-head">
-        <div><span class="section-index">01</span><h2>전환 퍼널</h2></div>
-        <p>오늘 방문자가 구매까지 이동한 흐름</p>
-      </div>
+  <section aria-label="핵심 지표" class="metrics" id="metrics"></section>
+
+  <section class="report-section visual-grid">
+    <article class="conversion-card">
+      <div class="section-head"><div><p class="section-index">01 / CONVERSION</p><h2>방문에서 구매까지</h2></div><p>고객이 멈춘 구간을 한눈에 봅니다.</p></div>
       <div class="funnel" id="funnel"></div>
-    </section>
+    </article>
+    <article class="source-card">
+      <div class="section-head compact"><div><p class="section-index">TRAFFIC MIX</p><h2>주요 유입 흐름</h2></div></div>
+      <div id="sourceBars" class="bar-chart"></div>
+    </article>
+  </section>
 
-    <section class="products-grid">
-      <article class="panel list-panel">
-        <div class="section-head compact"><div><span class="section-index">02</span><h2>많이 들어온 상품</h2></div></div>
-        <ol id="topProducts" class="rank-list"></ol>
-      </article>
-      <article class="panel list-panel">
-        <div class="section-head compact"><div><span class="section-index">03</span><h2>장바구니 상품</h2></div></div>
-        <ol id="cartProducts" class="rank-list"></ol>
-      </article>
-      <article class="panel list-panel">
-        <div class="section-head compact"><div><span class="section-index">04</span><h2>함께 본 상품</h2></div></div>
-        <ol id="coViewedProducts" class="rank-list"></ol>
-      </article>
-    </section>
+  <section class="products-grid">
+    <article class="report-section list-panel featured"><div class="section-head compact"><div><p class="section-index">02 / INTEREST</p><h2>지금 많이 보는 상품</h2></div></div><ol id="topProducts" class="rank-list"></ol></article>
+    <article class="report-section list-panel"><div class="section-head compact"><div><p class="section-index">03 / INTENT</p><h2>장바구니에 담은 상품</h2></div></div><ol id="cartProducts" class="rank-list"></ol></article>
+    <article class="report-section list-panel"><div class="section-head compact"><div><p class="section-index">04 / DISCOVERY</p><h2>함께 둘러본 상품</h2></div></div><ol id="coViewedProducts" class="rank-list"></ol></article>
+  </section>
 
-    <section class="panel">
-      <div class="section-head">
-        <div><span class="section-index">05</span><h2>상세 상품 여정</h2></div>
-        <p>대표 경로 최대 5개 · 확인되지 않은 연결은 집계로 표시</p>
-      </div>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>유입</th><th>첫 상품 / 페이지</th><th>이어서 본 상품</th><th>장바구니</th><th>구매 / 이탈</th></tr></thead>
-          <tbody id="journeys"></tbody>
-        </table>
-      </div>
-    </section>
+  <section class="report-section journey-section">
+    <div class="section-head"><div><p class="section-index">05 / JOURNEY</p><h2>고객의 상품 여정</h2></div><p>개별 연결이 확인되지 않은 경우 집계 결과로 표시합니다.</p></div>
+    <div class="table-wrap"><table><thead><tr><th>유입</th><th>첫 상품 / 페이지</th><th>이어서 본 상품</th><th>장바구니</th><th>구매 / 이탈</th></tr></thead><tbody id="journeys"></tbody></table></div>
+  </section>
 
-    <section class="bottom-grid">
-      <article class="panel">
-        <div class="section-head compact"><div><span class="section-index">06</span><h2>행동·기술 이슈</h2></div></div>
-        <div id="issues" class="issue-list"></div>
-      </article>
-      <article class="panel action-panel">
-        <div class="section-head compact"><div><span class="section-index">07</span><h2>오늘 할 일</h2></div></div>
-        <ol id="actions" class="actions"></ol>
-      </article>
-    </section>
-
-    <footer>
-      <p>GA4와 Microsoft Clarity의 익명·집계 데이터만 사용합니다.</p>
-      <a href="https://catylang.co.kr/" target="_blank" rel="noreferrer">catylang.co.kr ↗</a>
-    </footer>
-  </main>
-  <script src="./app.js"></script>
-</body>
-</html>
+  <section class="bottom-grid">
+    <article class="report-section issue-panel"><div class="section-head compact"><div><p class="section-index">06 / FRICTION</p><h2>고객이 불편했던 지점</h2></div></div><div id="issues" class="issue-list"></div></article>
+    <article class="report-section action-panel"><div class="section-head compact"><div><p class="section-index">07 / PRIORITY</p><h2>오늘 바로 할 일</h2></div></div><ol id="actions" class="actions"></ol></article>
+  </section>
+  <footer><p>GA4 × MICROSOFT CLARITY · 익명 집계 데이터</p><p>AUTOMATIC UPDATE · 09—23 KST</p></footer>
+</main>
+<script src="./app.js"></script>
+</body></html>
