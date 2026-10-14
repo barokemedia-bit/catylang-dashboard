@@ -1,0 +1,25 @@
+{
+  "updatedAt": "첫 자동 갱신 전",
+  "period": "오늘 00:00 ~ 현재",
+  "status": "waiting",
+  "statusLabel": "데이터 수집 대기",
+  "conclusion": "첫 데이터 갱신 후 핵심 결론이 표시됩니다.",
+  "metrics": {
+    "visitors": null,
+    "sessions": null,
+    "views": null,
+    "carts": null,
+    "purchases": null,
+    "signups": null
+  },
+  "topProducts": [],
+  "cartProducts": [],
+  "coViewedProducts": [],
+  "journeys": [],
+  "issues": [],
+  "actions": [
+    "첫 데이터 갱신 후 우선순위를 표시합니다.",
+    "상품 조회에서 장바구니까지의 이탈 구간을 확인합니다.",
+    "Clarity의 오류와 데드클릭을 확인합니다."
+  ]
+}
