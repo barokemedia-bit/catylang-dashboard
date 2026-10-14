@@ -8,18 +8,18 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./styles.css">
 </head>
-<body>
+<body class="page-overview">
 <main class="shell">
   <nav class="masthead">
     <a class="wordmark" href="https://catylang.co.kr/" target="_blank" rel="noreferrer">CATYLANG</a>
-    <p class="report-nav"><a href="#overview">OVERVIEW</a><a href="#shop">SHOP</a><a href="#ads">ADS</a><a href="#campaigns">CAMPAIGNS</a></p>
+    <p class="report-nav"><a href="./index.html">요약</a><a href="./shop.html">쇼핑몰</a><a href="./ads.html">광고</a><a href="./ads.html#campaigns">진행 광고</a></p>
     <a class="store-link" href="https://catylang.co.kr/" target="_blank" rel="noreferrer">VIEW STORE ↗</a>
   </nav>
 
   <header class="hero" id="overview">
     <div class="hero-copy">
-      <p class="kicker">TODAY'S PERFORMANCE</p>
-      <h1>오늘의 고객은<br><em>어디에서 멈췄을까.</em></h1>
+      <p class="kicker">CATYLANG DAILY DASHBOARD</p>
+      <h1>오늘 성과를<br><em>한눈에 봅니다.</em></h1>
       <p id="conclusion" class="conclusion">첫 데이터 갱신 후 핵심 결론이 표시됩니다.</p>
     </div>
     <aside class="sync">
@@ -30,6 +30,12 @@
 
   <section id="overviewMetrics" class="overview-strip" aria-label="통합 요약"></section>
 
+  <section class="home-switcher" aria-label="상세 리포트 선택">
+    <a href="./shop.html"><span>SHOP REPORT</span><strong>쇼핑몰 분석</strong><small>방문·상품·장바구니·고객 여정 보기 →</small></a>
+    <a href="./ads.html"><span>AD REPORT</span><strong>광고 리포트</strong><small>예산·캠페인·소재·판매 보기 →</small></a>
+  </section>
+
+  <section id="shopPage">
   <div id="shop" class="chapter-head"><p>01</p><div><span>SHOP INTELLIGENCE</span><h2>쇼핑몰 행동 분석</h2></div><a href="#ads">광고 성과 보기 ↓</a></div>
 
   <section aria-label="핵심 지표" class="metrics" id="metrics"></section>
@@ -60,10 +66,11 @@
     <article class="report-section issue-panel"><div class="section-head compact"><div><p class="section-index">06 / FRICTION</p><h2>고객이 불편했던 지점</h2></div></div><div id="issues" class="issue-list"></div></article>
     <article class="report-section action-panel"><div class="section-head compact"><div><p class="section-index">07 / PRIORITY</p><h2>오늘 바로 할 일</h2></div></div><ol id="actions" class="actions"></ol></article>
   </section>
+  </section>
 
   <section id="ads" class="ads-report">
     <header class="ads-hero">
-      <div><p class="kicker">PAID MEDIA PERFORMANCE</p><h2>광고가 만든<br><em>실제 움직임.</em></h2></div>
+      <div><p class="kicker">PAID MEDIA PERFORMANCE</p><h2>광고 성과</h2></div>
       <p id="adConclusion">광고 데이터를 불러오는 중입니다.</p>
     </header>
     <div id="adMetrics" class="ad-metrics"></div>
