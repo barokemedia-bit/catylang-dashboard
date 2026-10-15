@@ -467,12 +467,12 @@
     },
     {
       "day": "2026-10-15",
-      "spend": 81886,
-      "impressions": 3081,
-      "reach": 2449,
-      "clicks": 143,
-      "lpv": 56,
-      "view_content": 70,
+      "spend": 90526,
+      "impressions": 3501,
+      "reach": 2743,
+      "clicks": 172,
+      "lpv": 67,
+      "view_content": 84,
       "add_to_cart": 0,
       "checkout": 0,
       "purchase": 0,
@@ -494,8 +494,8 @@
       "days_left": 7,
       "daily_budget": 10000,
       "planned": 60000,
-      "spend": 6612,
-      "impressions": 244,
+      "spend": 7966,
+      "impressions": 318,
       "clicks": 9,
       "lpv": 1,
       "dm": 1,
@@ -513,10 +513,10 @@
       "days_left": 7,
       "daily_budget": 10000,
       "planned": 60000,
-      "spend": 11521,
-      "impressions": 408,
-      "clicks": 9,
-      "lpv": 2,
+      "spend": 12443,
+      "impressions": 442,
+      "clicks": 12,
+      "lpv": 4,
       "dm": 2,
       "purchase": 0
     },
@@ -532,10 +532,10 @@
       "days_left": 17,
       "daily_budget": 10000,
       "planned": 160000,
-      "spend": 28703,
-      "impressions": 2630,
-      "clicks": 138,
-      "lpv": 130,
+      "spend": 30535,
+      "impressions": 2753,
+      "clicks": 148,
+      "lpv": 138,
       "dm": 0,
       "purchase": 0
     },
@@ -551,10 +551,10 @@
       "days_left": 8,
       "daily_budget": 17000,
       "planned": 119000,
-      "spend": 40992,
-      "impressions": 1332,
-      "clicks": 69,
-      "lpv": 9,
+      "spend": 42813,
+      "impressions": 1408,
+      "clicks": 79,
+      "lpv": 10,
       "dm": 14,
       "purchase": 0
     },
@@ -589,9 +589,9 @@
       "days_left": 8,
       "daily_budget": 17000,
       "planned": 119000,
-      "spend": 134208,
-      "impressions": 3991,
-      "clicks": 206,
+      "spend": 135737,
+      "impressions": 4066,
+      "clicks": 210,
       "lpv": 35,
       "dm": 22,
       "purchase": 1
@@ -627,9 +627,9 @@
       "days_left": 3,
       "daily_budget": 20000,
       "planned": 40000,
-      "spend": 139319,
-      "impressions": 3272,
-      "clicks": 109,
+      "spend": 140501,
+      "impressions": 3310,
+      "clicks": 111,
       "lpv": 9,
       "dm": 16,
       "purchase": 0
@@ -880,14 +880,14 @@
       "no": 1,
       "kind": "comment",
       "date": "2026-10-15",
-      "text": "어제(10/14)\n· 광고비 10.3만 원 · DM 21건\n· DM 하루 최다 (HEVA 12 · ONE MILE 9)\n· ONE MILE: SIENA 캐러셀(2.5만 원 · DM 7) > 기존 게시물(0.3만 원 · DM 2)\n\n볼 것\n· 오늘도 DM 14건 · 10월 예산 약 32만 원 초과 예정\n· ONE MILE 램재킷 DM 10/17 종료"
+      "text": "어제(10/14)\n· 광고비 10.3만 원 · DM 21건\n· DM 하루 최다 (HEVA 12 · ONE MILE 9)\n· ONE MILE: SIENA 캐러셀(2.5만 원 · DM 7) > 기존 게시물(0.3만 원 · DM 2)\n\n볼 것\n· 오늘 DM 14건 · 10월 예산 약 33만 원 초과 예정\n· ONE MILE 램재킷 DM 10/17 종료"
     },
     {
       "no": 2,
       "kind": "alert",
       "level": "bad",
       "date": "2026-10-15",
-      "text": "10월 광고비 126.2만 원에 남은 예정 55.8만 원을 더하면 182.0만 원으로 월 예산 150만 원을 약 32만 원 넘습니다."
+      "text": "10월 광고비 127.1만 원에 남은 예정 55.8만 원을 더하면 182.9만 원으로 월 예산 150만 원을 약 33만 원 넘습니다."
     },
     {
       "no": 3,
@@ -901,14 +901,14 @@
       "kind": "alert",
       "level": "warn",
       "date": "2026-10-15",
-      "text": "웰컴 쿠폰 쇼츠 캐러셀은 오늘 노출 약 270회로 아직 적습니다."
+      "text": "웰컴 쿠폰 쇼츠 캐러셀은 오늘 노출 약 400회로 아직 적습니다."
     },
     {
       "no": 5,
       "kind": "alert",
       "level": "info",
       "date": "2026-10-15",
-      "text": "웰컴 20% 쿠폰 광고로 사이트 방문 130건, 회원가입은 누적 1건입니다."
+      "text": "웰컴 20% 쿠폰 광고로 사이트 방문 138건, 회원가입은 누적 1건입니다."
     }
   ]
 }
