@@ -452,18 +452,33 @@
     },
     {
       "day": "2026-10-14",
-      "spend": 95912,
-      "impressions": 4782,
-      "reach": 4119,
-      "clicks": 143,
-      "lpv": 71,
-      "view_content": 125,
-      "add_to_cart": 1,
+      "spend": 102836,
+      "impressions": 5079,
+      "reach": 4295,
+      "clicks": 166,
+      "lpv": 79,
+      "view_content": 153,
+      "add_to_cart": 2,
       "checkout": 1,
       "purchase": 0,
       "revenue": 0,
       "signup": 1,
-      "dm": 17
+      "dm": 21
+    },
+    {
+      "day": "2026-10-15",
+      "spend": 22939,
+      "impressions": 785,
+      "reach": 634,
+      "clicks": 42,
+      "lpv": 18,
+      "view_content": 8,
+      "add_to_cart": 0,
+      "checkout": 0,
+      "purchase": 0,
+      "revenue": 0,
+      "signup": 0,
+      "dm": 4
     }
   ],
   "campaigns": [
@@ -476,9 +491,9 @@
       "status": "진행중",
       "start": "2026-10-14",
       "end": "2026-10-21",
-      "days_left": 8,
+      "days_left": 7,
       "daily_budget": 10000,
-      "planned": 70000,
+      "planned": 60000,
       "spend": 0,
       "impressions": 0,
       "clicks": 0,
@@ -495,14 +510,14 @@
       "status": "진행중",
       "start": "2026-10-14",
       "end": "2026-10-21",
-      "days_left": 8,
+      "days_left": 7,
       "daily_budget": 10000,
-      "planned": 70000,
-      "spend": 449,
-      "impressions": 22,
-      "clicks": 1,
+      "planned": 60000,
+      "spend": 5794,
+      "impressions": 215,
+      "clicks": 5,
       "lpv": 0,
-      "dm": 0,
+      "dm": 2,
       "purchase": 0
     },
     {
@@ -514,13 +529,13 @@
       "status": "진행중",
       "start": "2026-10-13",
       "end": "2026-10-31",
-      "days_left": 18,
+      "days_left": 17,
       "daily_budget": 10000,
-      "planned": 170000,
-      "spend": 14645,
-      "impressions": 1375,
-      "clicks": 85,
-      "lpv": 78,
+      "planned": 160000,
+      "spend": 18162,
+      "impressions": 1711,
+      "clicks": 109,
+      "lpv": 101,
       "dm": 0,
       "purchase": 0
     },
@@ -533,14 +548,14 @@
       "status": "진행중",
       "start": "2026-10-13",
       "end": "2026-10-22",
-      "days_left": 9,
+      "days_left": 8,
       "daily_budget": 17000,
-      "planned": 136000,
-      "spend": 20407,
-      "impressions": 708,
-      "clicks": 24,
-      "lpv": 4,
-      "dm": 5,
+      "planned": 119000,
+      "spend": 30721,
+      "impressions": 966,
+      "clicks": 41,
+      "lpv": 6,
+      "dm": 8,
       "purchase": 0
     },
     {
@@ -571,14 +586,14 @@
       "status": "진행중",
       "start": "2026-10-08",
       "end": "2026-10-22",
-      "days_left": 9,
+      "days_left": 8,
       "daily_budget": 17000,
-      "planned": 136000,
-      "spend": 119367,
-      "impressions": 3556,
-      "clicks": 179,
-      "lpv": 33,
-      "dm": 19,
+      "planned": 119000,
+      "spend": 125967,
+      "impressions": 3736,
+      "clicks": 195,
+      "lpv": 34,
+      "dm": 21,
       "purchase": 1
     },
     {
@@ -609,14 +624,14 @@
       "status": "진행중",
       "start": "2026-10-08",
       "end": "2026-10-17",
-      "days_left": 4,
+      "days_left": 3,
       "daily_budget": 20000,
-      "planned": 60000,
-      "spend": 117677,
-      "impressions": 2838,
-      "clicks": 85,
+      "planned": 40000,
+      "spend": 122875,
+      "impressions": 2960,
+      "clicks": 89,
       "lpv": 7,
-      "dm": 13,
+      "dm": 14,
       "purchase": 0
     },
     {
@@ -864,36 +879,36 @@
     {
       "no": 1,
       "kind": "comment",
-      "date": "2026-10-14",
-      "text": "어제(10/13)\n· 광고비 13.3만 원 · DM 11건\n· 오늘 밤 10시까지 9.6만 원 · DM 17건\n· ONE MILE: SIENA 캐러셀(3.1만 원 · DM 6) > 기존 게시물(1.8만 원 · DM 3)\n\n볼 것\n· 벨리나 폭스 가디건 DM 아직 노출 시작 전\n· 10월 예산 초과분 조정 필요"
+      "date": "2026-10-15",
+      "text": "어제(10/14)\n· 광고비 10.3만 원 · DM 21건\n· DM 하루 최다 (HEVA 12 · ONE MILE 9)\n· ONE MILE: SIENA 캐러셀(3.6만 원 · DM 7) > 기존 게시물(1.8만 원 · DM 3)\n\n볼 것\n· 10월 예산 초과분 조정 필요\n· ONE MILE 램재킷 DM 10/17 종료"
     },
     {
       "no": 2,
       "kind": "alert",
       "level": "bad",
-      "date": "2026-10-14",
-      "text": "10월 광고비 117.3만 원에 남은 예정 64.2만 원을 더하면 181.5만 원으로 월 예산 150만 원을 약 31만 원 넘습니다."
+      "date": "2026-10-15",
+      "text": "10월 광고비 120.3만 원에 남은 예정 55.8만 원을 더하면 176.1만 원으로 월 예산 150만 원을 약 26만 원 넘습니다."
     },
     {
       "no": 3,
       "kind": "alert",
       "level": "warn",
-      "date": "2026-10-14",
-      "text": "벨리나 폭스 가디건 DM(신규·기존)은 아직 거의 노출되지 않았습니다(광고비 449원)."
+      "date": "2026-10-15",
+      "text": "ONE MILE 램재킷 DM은 10/17에 끝납니다."
     },
     {
       "no": 4,
       "kind": "alert",
       "level": "warn",
-      "date": "2026-10-14",
-      "text": "웰컴 쿠폰의 캐시미어 쇼츠 캐러셀은 아직 거의 노출되지 않았습니다(광고비 203원)."
+      "date": "2026-10-15",
+      "text": "벨리나 폭스 가디건 DM(신규)과 웰컴 쿠폰 쇼츠 캐러셀은 아직 거의 노출되지 않았습니다."
     },
     {
       "no": 5,
       "kind": "alert",
       "level": "info",
-      "date": "2026-10-14",
-      "text": "웰컴 20% 쿠폰 광고로 사이트 방문 78건, 회원가입은 오늘 1건입니다."
+      "date": "2026-10-15",
+      "text": "웰컴 20% 쿠폰 광고로 사이트 방문 101건, 회원가입은 누적 1건입니다."
     }
   ]
 }
