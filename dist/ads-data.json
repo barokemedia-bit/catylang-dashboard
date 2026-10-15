@@ -467,18 +467,18 @@
     },
     {
       "day": "2026-10-15",
-      "spend": 30745,
-      "impressions": 1033,
-      "reach": 819,
-      "clicks": 52,
-      "lpv": 22,
-      "view_content": 24,
+      "spend": 36653,
+      "impressions": 1234,
+      "reach": 992,
+      "clicks": 69,
+      "lpv": 28,
+      "view_content": 29,
       "add_to_cart": 0,
       "checkout": 0,
       "purchase": 0,
       "revenue": 0,
       "signup": 0,
-      "dm": 5
+      "dm": 7
     }
   ],
   "campaigns": [
@@ -513,8 +513,8 @@
       "days_left": 7,
       "daily_budget": 10000,
       "planned": 60000,
-      "spend": 7678,
-      "impressions": 265,
+      "spend": 8199,
+      "impressions": 279,
       "clicks": 7,
       "lpv": 1,
       "dm": 2,
@@ -532,10 +532,10 @@
       "days_left": 17,
       "daily_budget": 10000,
       "planned": 160000,
-      "spend": 19094,
-      "impressions": 1801,
-      "clicks": 113,
-      "lpv": 104,
+      "spend": 19840,
+      "impressions": 1877,
+      "clicks": 117,
+      "lpv": 109,
       "dm": 0,
       "purchase": 0
     },
@@ -551,11 +551,11 @@
       "days_left": 8,
       "daily_budget": 17000,
       "planned": 119000,
-      "spend": 32048,
-      "impressions": 1001,
-      "clicks": 44,
-      "lpv": 6,
-      "dm": 9,
+      "spend": 33364,
+      "impressions": 1033,
+      "clicks": 49,
+      "lpv": 7,
+      "dm": 11,
       "purchase": 0
     },
     {
@@ -589,9 +589,9 @@
       "days_left": 8,
       "daily_budget": 17000,
       "planned": 119000,
-      "spend": 126401,
-      "impressions": 3756,
-      "clicks": 195,
+      "spend": 127136,
+      "impressions": 3790,
+      "clicks": 197,
       "lpv": 34,
       "dm": 21,
       "purchase": 1
@@ -627,9 +627,9 @@
       "days_left": 3,
       "daily_budget": 20000,
       "planned": 40000,
-      "spend": 125234,
-      "impressions": 3010,
-      "clicks": 91,
+      "spend": 127583,
+      "impressions": 3051,
+      "clicks": 96,
       "lpv": 7,
       "dm": 14,
       "purchase": 0
@@ -887,7 +887,7 @@
       "kind": "alert",
       "level": "bad",
       "date": "2026-10-15",
-      "text": "10월 광고비 121.1만 원에 남은 예정 55.8만 원을 더하면 176.9만 원으로 월 예산 150만 원을 약 27만 원 넘습니다."
+      "text": "10월 광고비 121.7만 원에 남은 예정 55.8만 원을 더하면 177.5만 원으로 월 예산 150만 원을 약 27만 원 넘습니다."
     },
     {
       "no": 3,
@@ -908,7 +908,7 @@
       "kind": "alert",
       "level": "info",
       "date": "2026-10-15",
-      "text": "웰컴 20% 쿠폰 광고로 사이트 방문 104건, 회원가입은 누적 1건입니다."
+      "text": "웰컴 20% 쿠폰 광고로 사이트 방문 109건, 회원가입은 누적 1건입니다."
     }
   ]
 }
