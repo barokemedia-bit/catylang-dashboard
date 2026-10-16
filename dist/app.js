@@ -34,12 +34,20 @@ const creativeImages={
   shorts:"./img-shorts.jpg",
   belina:"./img-belina.jpg"
 };
+const productFallbackImages={
+  "벨리나":"./img-belina.jpg"
+};
 const campaignVisual=(campaign,creatives)=>{
   const related=(creatives||[]).filter(x=>x.product===campaign.product);
   const available=related.filter(x=>creativeImages[x.img]);
-  const images=available.map(x=>`<img src="${creativeImages[x.img]}" alt="${x.name} 광고 소재" loading="lazy">`).join("");
-  return available.length
-    ?`<figure class="campaign-thumb${available.length>1?" has-multiple":""}"><div class="creative-stack">${images}</div><figcaption>${available.length} CREATIVE${available.length===1?"":"S"}</figcaption></figure>`
+  const resolved=available.length
+    ? available.map(x=>({src:creativeImages[x.img],name:x.name}))
+    : productFallbackImages[campaign.product]
+      ? [{src:productFallbackImages[campaign.product],name:`${campaign.product} 상품 이미지`}]
+      : [];
+  const images=resolved.map(x=>`<img src="${x.src}" alt="${x.name}" loading="lazy">`).join("");
+  return resolved.length
+    ?`<figure class="campaign-thumb${resolved.length>1?" has-multiple":""}"><div class="creative-stack">${images}</div><figcaption>${resolved.length} CREATIVE${resolved.length===1?"":"S"}</figcaption></figure>`
     :`<figure class="campaign-thumb campaign-placeholder" aria-label="${campaign.product} 기본 커버"><span>${campaign.product}</span><small>IMAGE PENDING</small></figure>`;
 };
 const renderAds=async()=>{
