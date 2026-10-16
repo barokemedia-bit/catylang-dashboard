@@ -35,7 +35,9 @@ const creativeImages={
   belina:"./img-belina.jpg"
 };
 const productFallbackImages={
-  "벨리나":"./img-belina.jpg"
+  "벨리나":"./img-belina.jpg",
+  // 광고 소재 파일이 없어 동일 상품 상세페이지의 대표 이미지를 사용합니다.
+  "아베나":"./img-avena.jpg"
 };
 const campaignVisual=(campaign,creatives)=>{
   const related=(creatives||[]).filter(x=>x.product===campaign.product);
