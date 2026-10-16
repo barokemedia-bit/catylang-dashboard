@@ -5,7 +5,7 @@ const numberOf=(v)=>Number(String(v??"").replace(/[^0-9.]/g,""))||0;
 const metricValue=(v)=>{const s=safe(v);const m=String(s).match(/^([^()]+)\s*\(([^)]+)\)$/);return m?`<strong>${m[1].trim()}</strong><small>${m[2]}</small>`:`<strong>${s}</strong>`};
 const ranked=(id,items)=>{const el=document.getElementById(id);if(!items?.length)return emptyList(el,"수집된 상품 데이터가 없습니다.");const top=Math.max(...items.map(x=>numberOf(x.count)),1);el.innerHTML=items.slice(0,5).map((x,i)=>`<li><span class="rank">0${i+1}</span><span>${x.name}</span><span class="count">${safe(x.count)}</span><i class="rank-bar" style="width:${Math.max(5,numberOf(x.count)/top*72)}%"></i></li>`).join("")};
 const render=async()=>{
-  const data=await fetch("./data.json",{cache:"no-store"}).then(r=>r.json());
+  const data=await fetch(`./data.json?ts=${Date.now()}`,{cache:"no-store"}).then(r=>r.json());
   document.getElementById("updatedAt").textContent=data.updatedAt;
   document.getElementById("period").textContent=data.period;
   document.getElementById("conclusion").textContent=data.conclusion;
@@ -43,7 +43,7 @@ const campaignVisual=(campaign,creatives)=>{
     :`<figure class="campaign-thumb campaign-placeholder" aria-label="${campaign.product} 기본 커버"><span>${campaign.product}</span><small>IMAGE PENDING</small></figure>`;
 };
 const renderAds=async()=>{
-  const [ads,shop]=await Promise.all([fetch("./ads-data.json",{cache:"no-store"}).then(r=>r.json()),fetch("./data.json",{cache:"no-store"}).then(r=>r.json())]);
+  const [ads,shop]=await Promise.all([fetch(`./ads-data.json?ts=${Date.now()}`,{cache:"no-store"}).then(r=>r.json()),fetch(`./data.json?ts=${Date.now()}`,{cache:"no-store"}).then(r=>r.json())]);
   const today=ads.daily.at(-1); const october=ads.daily.filter(x=>x.day.startsWith("2026-10"));
   const monthSpend=october.reduce((a,x)=>a+x.spend,0); const revenue=october.reduce((a,x)=>a+x.revenue,0);
   const active=ads.campaigns.filter(x=>x.status==="진행중"); const remaining=active.reduce((a,x)=>a+(x.planned||0),0); const projected=monthSpend+remaining; const budget=1500000;
