@@ -1,14 +1,14 @@
 {
-  "updatedAt": "2026-10-20 17:00 KST",
+  "updatedAt": "2026-10-20 19:00 KST",
   "period": "이번 주 누적 · 2026-10-20(월) 00:00~현재 · 매주 월요일 리셋",
   "status": "good",
   "statusLabel": "정상 수집",
-  "conclusion": "이번 주는 오늘 시작됐으며 현재 상품 조회 13건, 장바구니 0건, 구매 0건입니다.",
+  "conclusion": "이번 주는 오늘 시작됐으며 현재 상품 조회 48건, 장바구니 1건, 구매 0건입니다.",
   "metrics": {
-    "visitors": 19,
-    "sessions": 19,
-    "views": "13건",
-    "carts": "0건",
+    "visitors": 44,
+    "sessions": 46,
+    "views": "48건",
+    "carts": "1건",
     "purchases": "0건",
     "signups": "0건"
   },
