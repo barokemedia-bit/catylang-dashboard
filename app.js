@@ -63,7 +63,7 @@ const renderAds=async()=>{
   ].map(x=>`<article class="overview-item"><span>${x[0]}</span><strong>${x[1]}</strong><small>${x[2]}</small></article>`).join("");
   const shopHomeSummary=document.getElementById("shopHomeSummary"),adHomeSummary=document.getElementById("adHomeSummary");
   const shopHomeStats=document.getElementById("shopHomeStats"),adHomeStats=document.getElementById("adHomeStats");
-  if(shopHomeSummary)shopHomeSummary.textContent=`오늘 ${safe(shop.metrics.visitors)}명이 ${safe(shop.metrics.sessions)}회 방문했습니다. 최근 30분 기준 장바구니와 구매 흐름을 함께 확인합니다.`;
+  if(shopHomeSummary)shopHomeSummary.textContent=`이번 주 ${safe(shop.metrics.visitors)}명이 ${safe(shop.metrics.sessions)}회 방문했습니다. 상품 조회·장바구니·구매는 월요일 00:00부터 누적되며 매주 월요일 리셋됩니다.`;
   if(adHomeSummary)adHomeSummary.textContent=`오늘 ${compactWon(today.spend)}을 사용해 사이트 방문 ${today.lpv}회와 DM 문의 ${today.dm}건이 발생했습니다.`;
   if(shopHomeStats)shopHomeStats.innerHTML=[["방문자",safe(shop.metrics.visitors)],["상품 조회",safe(shop.metrics.views)],["장바구니",safe(shop.metrics.carts)],["구매",safe(shop.metrics.purchases)]].map(x=>`<div><span>${x[0]}</span><b>${x[1]}</b></div>`).join("");
   if(adHomeStats)adHomeStats.innerHTML=[["광고비",compactWon(today.spend)],["사이트 방문",`${today.lpv}회`],["장바구니",`${today.add_to_cart}건`],["DM",`${today.dm}건`]].map(x=>`<div><span>${x[0]}</span><b>${x[1]}</b></div>`).join("");
