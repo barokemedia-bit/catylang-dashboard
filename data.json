@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-10-21 09:00 KST",
+  "updatedAt": "2026-10-21 11:00 KST",
   "period": "이번 주 누적 · 2026-10-20(월) 00:00~현재 · 매주 월요일 리셋",
   "status": "good",
   "statusLabel": "정상 수집",
   "conclusion": "이번 주 누적 상품 조회 267건, 장바구니 3건, 구매 0건입니다.",
   "metrics": {
     "visitors": 149,
-    "sessions": 177,
+    "sessions": 178,
     "views": "267건",
     "carts": "3건",
     "purchases": "0건",
