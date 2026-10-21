@@ -557,18 +557,18 @@
     },
     {
       "day": "2026-10-21",
-      "spend": 31320,
-      "impressions": 953,
-      "reach": 832,
-      "clicks": 55,
-      "lpv": 6,
-      "view_content": 98,
+      "spend": 35315,
+      "impressions": 1105,
+      "reach": 959,
+      "clicks": 63,
+      "lpv": 7,
+      "view_content": 110,
       "add_to_cart": 0,
       "checkout": 0,
       "purchase": 0,
       "revenue": 0,
       "signup": 0,
-      "dm": 5
+      "dm": 7
     }
   ],
   "campaigns": [
@@ -603,11 +603,11 @@
       "days_left": 1,
       "daily_budget": 10000,
       "planned": 0,
-      "spend": 70009,
-      "impressions": 2529,
-      "clicks": 124,
-      "lpv": 21,
-      "dm": 18,
+      "spend": 70427,
+      "impressions": 2548,
+      "clicks": 125,
+      "lpv": 22,
+      "dm": 19,
       "purchase": 0
     },
     {
@@ -622,11 +622,11 @@
       "days_left": 1,
       "daily_budget": 10000,
       "planned": 0,
-      "spend": 70229,
-      "impressions": 2211,
-      "clicks": 96,
+      "spend": 70742,
+      "impressions": 2231,
+      "clicks": 100,
       "lpv": 18,
-      "dm": 15,
+      "dm": 16,
       "purchase": 0
     },
     {
@@ -660,9 +660,9 @@
       "days_left": 2,
       "daily_budget": 17000,
       "planned": 17000,
-      "spend": 142502,
-      "impressions": 4653,
-      "clicks": 251,
+      "spend": 144707,
+      "impressions": 4733,
+      "clicks": 254,
       "lpv": 32,
       "dm": 41,
       "purchase": 0
@@ -698,8 +698,8 @@
       "days_left": 2,
       "daily_budget": 5000,
       "planned": 5000,
-      "spend": 199927,
-      "impressions": 5913,
+      "spend": 200786,
+      "impressions": 5946,
       "clicks": 316,
       "lpv": 43,
       "dm": 39,
@@ -999,14 +999,14 @@
       "no": 1,
       "kind": "comment",
       "date": "2026-10-21",
-      "text": "어제(10/20)\n· 광고비 6.2만 원 · DM 13건\n· HEVA 신규 DM 5건으로 가장 많음\n· 오늘 저녁까지 광고비 3.1만 원 · DM 5건\n\n볼 것\n· 오늘(10/21) 벨리나 DM, 내일(10/22) HEVA DM 종료\n· 아베나 광고 '문제 있음' 상태 확인"
+      "text": "어제(10/20)\n· 광고비 6.2만 원 · DM 13건\n· HEVA 신규 DM 5건으로 가장 많음\n· 오늘 밤까지 광고비 3.5만 원 · DM 7건\n\n볼 것\n· 오늘(10/21) 벨리나 DM, 내일(10/22) HEVA DM 종료\n· 아베나 광고 '문제 있음'으로 오늘 광고비 0원"
     },
     {
       "no": 2,
       "kind": "alert",
       "level": "bad",
       "date": "2026-10-21",
-      "text": "10월 광고비 170.3만 원으로 월 예산 150만 원을 넘었고, 남은 예정 6.2만 원까지 더하면 176.5만 원입니다."
+      "text": "10월 광고비 170.7만 원으로 월 예산 150만 원을 넘었고, 남은 예정 6.2만 원까지 더하면 176.9만 원입니다."
     },
     {
       "no": 3,
@@ -1020,7 +1020,7 @@
       "kind": "alert",
       "level": "warn",
       "date": "2026-10-21",
-      "text": "아베나 세이블 베스트 광고가 '문제 있음' 상태로 오늘 오후부터 노출이 멈췄습니다."
+      "text": "아베나 세이블 베스트 광고가 '문제 있음' 상태로 오늘 노출·광고비가 없습니다."
     },
     {
       "no": 5,
