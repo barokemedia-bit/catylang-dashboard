@@ -632,11 +632,11 @@
     },
     {
       "day": "2026-10-26",
-      "spend": 20,
-      "impressions": 5,
-      "reach": 4,
-      "clicks": 0,
-      "lpv": 0,
+      "spend": 3379,
+      "impressions": 63,
+      "reach": 54,
+      "clicks": 4,
+      "lpv": 1,
       "view_content": 0,
       "add_to_cart": 0,
       "checkout": 0,
@@ -811,10 +811,10 @@
       "days_left": 6,
       "daily_budget": 10000,
       "planned": 50000,
-      "spend": 173331,
-      "impressions": 4039,
-      "clicks": 152,
-      "lpv": 10,
+      "spend": 176690,
+      "impressions": 4097,
+      "clicks": 156,
+      "lpv": 11,
       "dm": 25,
       "purchase": 0
     },
@@ -1074,21 +1074,21 @@
       "no": 1,
       "kind": "comment",
       "date": "2026-10-26",
-      "text": "어제(10/25)\n· 광고비 0원 · DM 1건\n· 오늘 ONE MILE 램재킷 DM 재개 · 오후 2시 기준 노출 5회로 아직 거의 안 나감\n· ONE MILE 누적: SIENA 캐러셀(7.9만 원 · DM 17) > 기존 게시물(9.4만 원 · DM 8)\n\n볼 것\n· 오늘 저녁까지 노출이 늘지 않으면 광고 상태 확인 필요"
+      "text": "어제(10/25)\n· 광고비 0원 · DM 1건\n· 오늘 ONE MILE 램재킷 DM 노출 시작 (오후 4시 기준 3,379원 · 노출 63회)\n· ONE MILE 누적: SIENA 캐러셀(7.9만 원 · DM 17) > 기존 게시물(9.7만 원 · DM 8)\n\n볼 것\n· 내일 오전 하루치 DM 문의 수 확인\n· 10/31 종료 전 연장 여부 결정"
     },
     {
       "no": 2,
       "kind": "alert",
-      "level": "warn",
+      "level": "bad",
       "date": "2026-10-26",
-      "text": "ONE MILE 램재킷 DM이 오늘 재개됐지만 노출 5회·광고비 20원으로 거의 나가지 않고 있습니다."
+      "text": "10월 광고비 172.9만 원 + 남은 예정 5만 원으로 월 예산 150만 원을 넘습니다."
     },
     {
       "no": 3,
       "kind": "alert",
-      "level": "bad",
+      "level": "info",
       "date": "2026-10-26",
-      "text": "10월 광고비 172.5만 원 + 남은 예정 5만 원으로 월 예산 150만 원을 넘습니다."
+      "text": "ONE MILE 램재킷 DM이 오늘부터 다시 노출되고 있습니다(10/31 종료 예정)."
     },
     {
       "no": 4,
