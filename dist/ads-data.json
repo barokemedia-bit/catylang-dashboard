@@ -647,10 +647,10 @@
     },
     {
       "day": "2026-10-27",
-      "spend": 2279,
-      "impressions": 71,
-      "reach": 62,
-      "clicks": 4,
+      "spend": 4195,
+      "impressions": 117,
+      "reach": 103,
+      "clicks": 7,
       "lpv": 0,
       "view_content": 0,
       "add_to_cart": 0,
@@ -826,9 +826,9 @@
       "days_left": 5,
       "daily_budget": 10000,
       "planned": 40000,
-      "spend": 185544,
-      "impressions": 4314,
-      "clicks": 169,
+      "spend": 187460,
+      "impressions": 4360,
+      "clicks": 172,
       "lpv": 11,
       "dm": 29,
       "purchase": 0
@@ -1089,14 +1089,14 @@
       "no": 1,
       "kind": "comment",
       "date": "2026-10-27",
-      "text": "어제(10/26)\n· 광고비 1.0만 원 · DM 2건\n· ONE MILE 램재킷 DM만 다시 노출 중\n· ONE MILE: SIENA 캐러셀(0.6만 원 · DM 2) > 기존 게시물(0.4만 원 · DM 0)\n\n볼 것\n· 10/31 종료 전 연장 여부 결정\n· 오늘도 하루 1만 원 안팎 소진 예상"
+      "text": "어제(10/26)\n· 광고비 1.0만 원 · DM 2건\n· ONE MILE 램재킷 DM만 노출 중\n· ONE MILE: SIENA 캐러셀(0.6만 원 · DM 2) > 기존 게시물(0.4만 원 · DM 0)\n\n볼 것\n· 10/31 종료 전 연장 여부 결정\n· 오늘 오전까지 0.4만 원 · DM 2건"
     },
     {
       "no": 2,
       "kind": "alert",
       "level": "bad",
       "date": "2026-10-27",
-      "text": "10월 광고비 173.7만 원 + 남은 예정 4만 원으로 월 예산 150만 원을 넘습니다."
+      "text": "10월 광고비 173.9만 원 + 남은 예정 4만 원으로 월 예산 150만 원을 넘습니다."
     },
     {
       "no": 3,
