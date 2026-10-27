@@ -632,18 +632,33 @@
     },
     {
       "day": "2026-10-26",
-      "spend": 9083,
-      "impressions": 182,
-      "reach": 138,
-      "clicks": 11,
+      "spend": 9954,
+      "impressions": 209,
+      "reach": 157,
+      "clicks": 13,
       "lpv": 1,
-      "view_content": 9,
+      "view_content": 15,
       "add_to_cart": 0,
       "checkout": 1,
       "purchase": 0,
       "revenue": 0,
       "signup": 0,
-      "dm": 1
+      "dm": 2
+    },
+    {
+      "day": "2026-10-27",
+      "spend": 2279,
+      "impressions": 71,
+      "reach": 62,
+      "clicks": 4,
+      "lpv": 0,
+      "view_content": 0,
+      "add_to_cart": 0,
+      "checkout": 0,
+      "purchase": 0,
+      "revenue": 0,
+      "signup": 0,
+      "dm": 2
     }
   ],
   "campaigns": [
@@ -808,14 +823,14 @@
       "status": "진행중",
       "start": "2026-10-08",
       "end": "2026-10-31",
-      "days_left": 6,
+      "days_left": 5,
       "daily_budget": 10000,
-      "planned": 50000,
-      "spend": 182394,
-      "impressions": 4216,
-      "clicks": 163,
+      "planned": 40000,
+      "spend": 185544,
+      "impressions": 4314,
+      "clicks": 169,
       "lpv": 11,
-      "dm": 26,
+      "dm": 29,
       "purchase": 0
     },
     {
@@ -1073,28 +1088,28 @@
     {
       "no": 1,
       "kind": "comment",
-      "date": "2026-10-26",
-      "text": "어제(10/25)\n· 광고비 0원 · DM 1건\n· 오늘 ONE MILE 램재킷 DM 재노출 (밤 10시 기준 9,083원 · DM 1건)\n· ONE MILE: SIENA 캐러셀(8.5만 원 · DM 18) > 기존 게시물(9.7만 원 · DM 8)\n\n볼 것\n· 내일 오전 하루치 DM 문의 수 확인\n· 10/31 종료 전 연장 여부 결정"
+      "date": "2026-10-27",
+      "text": "어제(10/26)\n· 광고비 1.0만 원 · DM 2건\n· ONE MILE 램재킷 DM만 다시 노출 중\n· ONE MILE: SIENA 캐러셀(0.6만 원 · DM 2) > 기존 게시물(0.4만 원 · DM 0)\n\n볼 것\n· 10/31 종료 전 연장 여부 결정\n· 오늘도 하루 1만 원 안팎 소진 예상"
     },
     {
       "no": 2,
       "kind": "alert",
       "level": "bad",
-      "date": "2026-10-26",
-      "text": "10월 광고비 173.4만 원 + 남은 예정 5만 원으로 월 예산 150만 원을 넘습니다."
+      "date": "2026-10-27",
+      "text": "10월 광고비 173.7만 원 + 남은 예정 4만 원으로 월 예산 150만 원을 넘습니다."
     },
     {
       "no": 3,
       "kind": "alert",
       "level": "info",
-      "date": "2026-10-26",
-      "text": "ONE MILE 램재킷 DM이 오늘 다시 노출 중입니다(10/31 종료 예정)."
+      "date": "2026-10-27",
+      "text": "ONE MILE 램재킷 DM은 10/31 종료 예정입니다(남은 5일)."
     },
     {
       "no": 4,
       "kind": "alert",
       "level": "info",
-      "date": "2026-10-26",
+      "date": "2026-10-27",
       "text": "웰컴 20% 쿠폰 광고는 일시중지 상태로, 회원가입 누적 1건입니다."
     }
   ]
