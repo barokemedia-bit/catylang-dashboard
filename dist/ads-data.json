@@ -662,11 +662,11 @@
     },
     {
       "day": "2026-10-28",
-      "spend": 2682,
-      "impressions": 149,
-      "reach": 132,
-      "clicks": 5,
-      "lpv": 2,
+      "spend": 5493,
+      "impressions": 403,
+      "reach": 356,
+      "clicks": 17,
+      "lpv": 7,
       "view_content": 2,
       "add_to_cart": 0,
       "checkout": 0,
@@ -688,11 +688,11 @@
       "end": "2026-11-12",
       "days_left": 15,
       "daily_budget": 27843,
-      "planned": 416566,
-      "spend": 1079,
-      "impressions": 117,
-      "clicks": 1,
-      "lpv": 0,
+      "planned": 414149,
+      "spend": 3496,
+      "impressions": 363,
+      "clicks": 13,
+      "lpv": 5,
       "dm": 0,
       "purchase": 0
     },
@@ -860,8 +860,8 @@
       "days_left": 4,
       "daily_budget": 10000,
       "planned": 30000,
-      "spend": 197630,
-      "impressions": 4607,
+      "spend": 198024,
+      "impressions": 4615,
       "clicks": 196,
       "lpv": 13,
       "dm": 33,
@@ -1133,21 +1133,21 @@
       "no": 1,
       "kind": "comment",
       "date": "2026-10-28",
-      "text": "어제(10/27)\n· 광고비 1.3만 원 · DM 6건\n· 오늘 새벽 아우터 영상 게시물 홍보 시작(11/12까지)\n· ONE MILE: SIENA 캐러셀(1.3만 원 · DM 6) > 기존 게시물(0원 · DM 0)\n\n볼 것\n· ONE MILE DM 10/31 종료 전 연장 여부\n· 아우터 영상 반응(클릭) 확인"
+      "text": "어제(10/27)\n· 광고비 1.3만 원 · DM 6건\n· 오늘 아우터 영상 홍보: 오전까지 0.3만 원 · 클릭 13\n· ONE MILE: SIENA 캐러셀(1.3만 원 · DM 6) > 기존 게시물(0원 · DM 0)\n\n볼 것\n· ONE MILE DM 10/31 종료 전 연장 여부\n· 아우터 영상 반응(클릭) 계속 확인"
     },
     {
       "no": 2,
       "kind": "alert",
       "level": "bad",
       "date": "2026-10-28",
-      "text": "10월 광고비 175.1만 원 + 남은 예정 약 14만 원으로 월 예산 150만 원을 넘습니다."
+      "text": "10월 광고비 175.3만 원 + 남은 예정 약 14만 원으로 월 예산 150만 원을 넘습니다."
     },
     {
       "no": 3,
       "kind": "alert",
       "level": "warn",
       "date": "2026-10-28",
-      "text": "새 게시물 홍보(아우터 영상)가 총 41.8만 원·15일 예산으로 시작됐습니다."
+      "text": "아우터 영상 게시물 홍보는 11/12까지 약 41.4만 원이 더 나갈 예정입니다."
     },
     {
       "no": 4,
