@@ -662,37 +662,56 @@
     },
     {
       "day": "2026-10-28",
-      "spend": 8138,
-      "impressions": 625,
-      "reach": 542,
-      "clicks": 21,
-      "lpv": 17,
-      "view_content": 2,
+      "spend": 10217,
+      "impressions": 713,
+      "reach": 616,
+      "clicks": 25,
+      "lpv": 20,
+      "view_content": 3,
       "add_to_cart": 0,
       "checkout": 0,
       "purchase": 0,
       "revenue": 0,
       "signup": 0,
-      "dm": 1
+      "dm": 2
     }
   ],
   "campaigns": [
+    {
+      "id": "120250865257190238",
+      "name": "후양 리버시블 아우터 DM",
+      "product": "리버시블 아우터",
+      "kind": "DM",
+      "audience": "신규+기존",
+      "status": "진행중",
+      "start": "2026-10-28",
+      "end": "2026-11-04",
+      "days_left": 8,
+      "daily_budget": 30000,
+      "planned": 210000,
+      "spend": 0,
+      "impressions": 0,
+      "clicks": 0,
+      "lpv": 0,
+      "dm": 0,
+      "purchase": 0
+    },
     {
       "id": "120250860959850238",
       "name": "게시물 홍보 · 리버시블 아우터 영상",
       "product": "리버시블 아우터",
       "kind": "게시물 홍보",
       "audience": "전체",
-      "status": "진행중",
+      "status": "종료",
       "start": "2026-10-28",
-      "end": "2026-11-12",
-      "days_left": 15,
-      "daily_budget": 27843,
-      "planned": 414149,
-      "spend": 5574,
-      "impressions": 572,
-      "clicks": 17,
-      "lpv": 14,
+      "end": "2026-10-28",
+      "days_left": 0,
+      "daily_budget": 0,
+      "planned": 0,
+      "spend": 5987,
+      "impressions": 621,
+      "clicks": 20,
+      "lpv": 18,
       "dm": 0,
       "purchase": 0
     },
@@ -731,7 +750,7 @@
       "impressions": 2570,
       "clicks": 125,
       "lpv": 22,
-      "dm": 20,
+      "dm": 21,
       "purchase": 0
     },
     {
@@ -860,9 +879,9 @@
       "days_left": 4,
       "daily_budget": 10000,
       "planned": 30000,
-      "spend": 198591,
-      "impressions": 4628,
-      "clicks": 196,
+      "spend": 200257,
+      "impressions": 4667,
+      "clicks": 197,
       "lpv": 13,
       "dm": 34,
       "purchase": 0
@@ -1022,11 +1041,21 @@
   ],
   "creatives": [
     {
+      "id": "huyang_reels",
+      "product": "리버시블 아우터",
+      "name": "후양 리버시블 릴스",
+      "detail": "릴스 영상 · 신규/기존 2종",
+      "status": "진행중",
+      "ads": 2,
+      "img": null,
+      "since": "2026-10-28"
+    },
+    {
       "id": "outer_video",
       "product": "리버시블 아우터",
       "name": "아우터 영상 게시물",
       "detail": "‘기온 0도’ 리버시블 아우터 · 영상",
-      "status": "진행중",
+      "status": "종료",
       "ads": 1,
       "img": null,
       "since": "2026-10-28"
@@ -1133,21 +1162,21 @@
       "no": 1,
       "kind": "comment",
       "date": "2026-10-28",
-      "text": "어제(10/27)\n· 광고비 1.3만 원 · DM 6건\n· 오늘 아우터 영상 홍보: 0.6만 원 · 클릭 17 · 방문 14\n· ONE MILE: SIENA 캐러셀(1.3만 원 · DM 6) > 기존 게시물(0원 · DM 0)\n\n볼 것\n· ONE MILE DM 10/31 종료 전 연장 여부\n· 아우터 영상 반응(클릭·방문) 계속 확인"
+      "text": "어제(10/27)\n· 광고비 1.3만 원 · DM 6건\n· 오늘 후양 리버시블 아우터 DM 새로 시작(하루 3만 원 · 11/4까지)\n· ONE MILE: SIENA 캐러셀(1.3만 원 · DM 6) > 기존 게시물(0원 · DM 0)\n\n볼 것\n· 리버시블 DM 첫 노출·DM 들어오는지\n· ONE MILE DM 10/31 종료 전 연장 여부"
     },
     {
       "no": 2,
       "kind": "alert",
       "level": "bad",
       "date": "2026-10-28",
-      "text": "10월 광고비 175.6만 원 + 10월 남은 예정 약 11만 원으로 월 예산 150만 원을 넘습니다."
+      "text": "10월 광고비 175.8만 원 + 남은 예정 약 12만 원으로 월 예산 150만 원을 넘습니다."
     },
     {
       "no": 3,
       "kind": "alert",
       "level": "warn",
       "date": "2026-10-28",
-      "text": "아우터 영상 게시물 홍보는 11/12까지 약 41.4만 원이 더 나갈 예정입니다."
+      "text": "후양 리버시블 아우터 DM은 오늘 오후 시작해 아직 노출이 없습니다."
     },
     {
       "no": 4,
