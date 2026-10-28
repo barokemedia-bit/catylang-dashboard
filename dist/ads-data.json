@@ -662,18 +662,18 @@
     },
     {
       "day": "2026-10-28",
-      "spend": 5493,
-      "impressions": 403,
-      "reach": 356,
-      "clicks": 17,
-      "lpv": 7,
+      "spend": 8138,
+      "impressions": 625,
+      "reach": 542,
+      "clicks": 21,
+      "lpv": 17,
       "view_content": 2,
       "add_to_cart": 0,
       "checkout": 0,
       "purchase": 0,
       "revenue": 0,
       "signup": 0,
-      "dm": 0
+      "dm": 1
     }
   ],
   "campaigns": [
@@ -689,10 +689,10 @@
       "days_left": 15,
       "daily_budget": 27843,
       "planned": 414149,
-      "spend": 3496,
-      "impressions": 363,
-      "clicks": 13,
-      "lpv": 5,
+      "spend": 5574,
+      "impressions": 572,
+      "clicks": 17,
+      "lpv": 14,
       "dm": 0,
       "purchase": 0
     },
@@ -860,11 +860,11 @@
       "days_left": 4,
       "daily_budget": 10000,
       "planned": 30000,
-      "spend": 198024,
-      "impressions": 4615,
+      "spend": 198591,
+      "impressions": 4628,
       "clicks": 196,
       "lpv": 13,
-      "dm": 33,
+      "dm": 34,
       "purchase": 0
     },
     {
@@ -1133,14 +1133,14 @@
       "no": 1,
       "kind": "comment",
       "date": "2026-10-28",
-      "text": "어제(10/27)\n· 광고비 1.3만 원 · DM 6건\n· 오늘 아우터 영상 홍보: 오전까지 0.3만 원 · 클릭 13\n· ONE MILE: SIENA 캐러셀(1.3만 원 · DM 6) > 기존 게시물(0원 · DM 0)\n\n볼 것\n· ONE MILE DM 10/31 종료 전 연장 여부\n· 아우터 영상 반응(클릭) 계속 확인"
+      "text": "어제(10/27)\n· 광고비 1.3만 원 · DM 6건\n· 오늘 아우터 영상 홍보: 0.6만 원 · 클릭 17 · 방문 14\n· ONE MILE: SIENA 캐러셀(1.3만 원 · DM 6) > 기존 게시물(0원 · DM 0)\n\n볼 것\n· ONE MILE DM 10/31 종료 전 연장 여부\n· 아우터 영상 반응(클릭·방문) 계속 확인"
     },
     {
       "no": 2,
       "kind": "alert",
       "level": "bad",
       "date": "2026-10-28",
-      "text": "10월 광고비 175.3만 원 + 남은 예정 약 14만 원으로 월 예산 150만 원을 넘습니다."
+      "text": "10월 광고비 175.6만 원 + 10월 남은 예정 약 11만 원으로 월 예산 150만 원을 넘습니다."
     },
     {
       "no": 3,
