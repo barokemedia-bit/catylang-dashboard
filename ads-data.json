@@ -647,9 +647,9 @@
     },
     {
       "day": "2026-10-27",
-      "spend": 12536,
-      "impressions": 320,
-      "reach": 268,
+      "spend": 12762,
+      "impressions": 332,
+      "reach": 278,
       "clicks": 27,
       "lpv": 0,
       "view_content": 12,
@@ -659,9 +659,43 @@
       "revenue": 0,
       "signup": 0,
       "dm": 6
+    },
+    {
+      "day": "2026-10-28",
+      "spend": 2682,
+      "impressions": 149,
+      "reach": 132,
+      "clicks": 5,
+      "lpv": 2,
+      "view_content": 2,
+      "add_to_cart": 0,
+      "checkout": 0,
+      "purchase": 0,
+      "revenue": 0,
+      "signup": 0,
+      "dm": 0
     }
   ],
   "campaigns": [
+    {
+      "id": "120250860959850238",
+      "name": "게시물 홍보 · 리버시블 아우터 영상",
+      "product": "리버시블 아우터",
+      "kind": "게시물 홍보",
+      "audience": "전체",
+      "status": "진행중",
+      "start": "2026-10-28",
+      "end": "2026-11-12",
+      "days_left": 15,
+      "daily_budget": 27843,
+      "planned": 416566,
+      "spend": 1079,
+      "impressions": 117,
+      "clicks": 1,
+      "lpv": 0,
+      "dm": 0,
+      "purchase": 0
+    },
     {
       "id": "120250688355700238",
       "name": "아베나 세이블 베스트 DM",
@@ -823,13 +857,13 @@
       "status": "진행중",
       "start": "2026-10-08",
       "end": "2026-10-31",
-      "days_left": 5,
+      "days_left": 4,
       "daily_budget": 10000,
-      "planned": 40000,
-      "spend": 195801,
-      "impressions": 4563,
-      "clicks": 192,
-      "lpv": 11,
+      "planned": 30000,
+      "spend": 197630,
+      "impressions": 4607,
+      "clicks": 196,
+      "lpv": 13,
       "dm": 33,
       "purchase": 0
     },
@@ -988,6 +1022,16 @@
   ],
   "creatives": [
     {
+      "id": "outer_video",
+      "product": "리버시블 아우터",
+      "name": "아우터 영상 게시물",
+      "detail": "‘기온 0도’ 리버시블 아우터 · 영상",
+      "status": "진행중",
+      "ads": 1,
+      "img": null,
+      "since": "2026-10-28"
+    },
+    {
       "id": "onemile_post",
       "product": "ONE MILE",
       "name": "기존 인스타 게시물",
@@ -1088,29 +1132,36 @@
     {
       "no": 1,
       "kind": "comment",
-      "date": "2026-10-27",
-      "text": "어제(10/26)\n· 광고비 1.0만 원 · DM 2건\n· ONE MILE 램재킷 DM만 노출 중\n· ONE MILE: SIENA 캐러셀(0.6만 원 · DM 2) > 기존 게시물(0.4만 원 · DM 0)\n\n볼 것\n· 10/31 종료 전 연장 여부 결정\n· 오늘 밤까지 1.3만 원 · DM 6건(SIENA만 노출)"
+      "date": "2026-10-28",
+      "text": "어제(10/27)\n· 광고비 1.3만 원 · DM 6건\n· 오늘 새벽 아우터 영상 게시물 홍보 시작(11/12까지)\n· ONE MILE: SIENA 캐러셀(1.3만 원 · DM 6) > 기존 게시물(0원 · DM 0)\n\n볼 것\n· ONE MILE DM 10/31 종료 전 연장 여부\n· 아우터 영상 반응(클릭) 확인"
     },
     {
       "no": 2,
       "kind": "alert",
       "level": "bad",
-      "date": "2026-10-27",
-      "text": "10월 광고비 174.8만 원 + 남은 예정 4만 원으로 월 예산 150만 원을 넘습니다."
+      "date": "2026-10-28",
+      "text": "10월 광고비 175.1만 원 + 남은 예정 약 14만 원으로 월 예산 150만 원을 넘습니다."
     },
     {
       "no": 3,
       "kind": "alert",
-      "level": "info",
-      "date": "2026-10-27",
-      "text": "ONE MILE 램재킷 DM은 10/31 종료 예정입니다(남은 5일)."
+      "level": "warn",
+      "date": "2026-10-28",
+      "text": "새 게시물 홍보(아우터 영상)가 총 41.8만 원·15일 예산으로 시작됐습니다."
     },
     {
       "no": 4,
       "kind": "alert",
       "level": "info",
-      "date": "2026-10-27",
-      "text": "웰컴 20% 쿠폰 광고는 일시중지 상태로, 회원가입 누적 1건입니다."
+      "date": "2026-10-28",
+      "text": "ONE MILE 램재킷 DM은 10/31 종료 예정입니다(남은 4일)."
+    },
+    {
+      "no": 5,
+      "kind": "alert",
+      "level": "info",
+      "date": "2026-10-28",
+      "text": "웰컴 20% 쿠폰 광고는 종료 상태로, 회원가입 누적 1건입니다."
     }
   ]
 }
