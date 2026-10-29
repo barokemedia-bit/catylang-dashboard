@@ -677,18 +677,18 @@
     },
     {
       "day": "2026-10-29",
-      "spend": 27198,
-      "impressions": 1016,
-      "reach": 779,
-      "clicks": 39,
+      "spend": 33398,
+      "impressions": 1321,
+      "reach": 1013,
+      "clicks": 46,
       "lpv": 6,
-      "view_content": 25,
+      "view_content": 27,
       "add_to_cart": 0,
       "checkout": 0,
       "purchase": 0,
       "revenue": 0,
       "signup": 0,
-      "dm": 17
+      "dm": 22
     }
   ],
   "campaigns": [
@@ -704,11 +704,11 @@
       "days_left": 7,
       "daily_budget": 30000,
       "planned": 180000,
-      "spend": 38537,
-      "impressions": 1797,
-      "clicks": 35,
+      "spend": 43521,
+      "impressions": 2063,
+      "clicks": 38,
       "lpv": 7,
-      "dm": 19,
+      "dm": 22,
       "purchase": 0
     },
     {
@@ -894,11 +894,11 @@
       "days_left": 3,
       "daily_budget": 10000,
       "planned": 20000,
-      "spend": 210834,
-      "impressions": 4943,
-      "clicks": 217,
+      "spend": 212050,
+      "impressions": 4982,
+      "clicks": 221,
       "lpv": 14,
-      "dm": 39,
+      "dm": 41,
       "purchase": 0
     },
     {
@@ -1177,14 +1177,14 @@
       "no": 1,
       "kind": "comment",
       "date": "2026-10-29",
-      "text": "어제(10/28)\n· 광고비 3.2만 원 · DM 11건\n· 후양 리버시블 첫날 1.8만 원 · DM 8건\n· ONE MILE: SIENA 캐러셀(0.6만 원 · DM 2) > 기존 게시물(0.2만 원 · DM 0)\n\n볼 것\n· 오늘 지금까지 2.7만 원 · DM 17건(리버시블 11건)\n· ONE MILE DM 10/31 종료 전 연장 여부"
+      "text": "어제(10/28)\n· 광고비 3.2만 원 · DM 11건\n· 후양 리버시블 첫날 1.8만 원 · DM 8건\n· ONE MILE: SIENA 캐러셀(0.6만 원 · DM 2) > 기존 게시물(0.2만 원 · DM 0)\n\n볼 것\n· 오늘 지금까지 3.3만 원 · DM 22건(리버시블 14건)\n· ONE MILE DM 10/31 종료 전 연장 여부"
     },
     {
       "no": 2,
       "kind": "alert",
       "level": "bad",
       "date": "2026-10-29",
-      "text": "10월 광고비 180.7만 원 + 10월 남은 예정 약 8만 원으로 월 예산 150만 원을 넘습니다."
+      "text": "10월 광고비 181.3만 원 + 10월 남은 예정 약 8만 원으로 월 예산 150만 원을 넘습니다."
     },
     {
       "no": 3,
@@ -1198,7 +1198,7 @@
       "kind": "alert",
       "level": "info",
       "date": "2026-10-29",
-      "text": "후양 리버시블 DM은 11/4까지 하루 3만 원으로 진행 중입니다(누적 DM 19건)."
+      "text": "후양 리버시블 DM은 11/4까지 하루 3만 원으로 진행 중입니다(누적 DM 22건)."
     },
     {
       "no": 5,
