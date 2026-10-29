@@ -662,8 +662,8 @@
     },
     {
       "day": "2026-10-28",
-      "spend": 32070,
-      "impressions": 1769,
+      "spend": 32133,
+      "impressions": 1770,
       "reach": 1448,
       "clicks": 41,
       "lpv": 22,
@@ -677,18 +677,18 @@
     },
     {
       "day": "2026-10-29",
-      "spend": 7187,
-      "impressions": 298,
-      "reach": 267,
-      "clicks": 4,
+      "spend": 8563,
+      "impressions": 348,
+      "reach": 306,
+      "clicks": 5,
       "lpv": 1,
-      "view_content": 2,
+      "view_content": 3,
       "add_to_cart": 0,
       "checkout": 0,
       "purchase": 0,
       "revenue": 0,
       "signup": 0,
-      "dm": 4
+      "dm": 6
     }
   ],
   "campaigns": [
@@ -704,11 +704,11 @@
       "days_left": 7,
       "daily_budget": 30000,
       "planned": 180000,
-      "spend": 24243,
-      "impressions": 1237,
-      "clicks": 19,
+      "spend": 25388,
+      "impressions": 1282,
+      "clicks": 20,
       "lpv": 3,
-      "dm": 11,
+      "dm": 12,
       "purchase": 0
     },
     {
@@ -860,7 +860,7 @@
       "impressions": 6104,
       "clicks": 325,
       "lpv": 51,
-      "dm": 39,
+      "dm": 40,
       "purchase": 1
     },
     {
@@ -894,8 +894,8 @@
       "days_left": 3,
       "daily_budget": 10000,
       "planned": 20000,
-      "spend": 205054,
-      "impressions": 4784,
+      "spend": 205375,
+      "impressions": 4792,
       "clicks": 198,
       "lpv": 13,
       "dm": 36,
@@ -1184,7 +1184,7 @@
       "kind": "alert",
       "level": "bad",
       "date": "2026-10-29",
-      "text": "10월 광고비 178.7만 원 + 10월 남은 예정 약 8만 원으로 월 예산 150만 원을 넘습니다."
+      "text": "10월 광고비 178.9만 원 + 10월 남은 예정 약 8만 원으로 월 예산 150만 원을 넘습니다."
     },
     {
       "no": 3,
@@ -1198,7 +1198,7 @@
       "kind": "alert",
       "level": "info",
       "date": "2026-10-29",
-      "text": "후양 리버시블 DM은 11/4까지 하루 3만 원으로 진행 중입니다."
+      "text": "후양 리버시블 DM은 11/4까지 하루 3만 원으로 진행 중입니다(오늘 DM 4건)."
     },
     {
       "no": 5,
