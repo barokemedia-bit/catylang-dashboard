@@ -677,18 +677,33 @@
     },
     {
       "day": "2026-10-29",
-      "spend": 33398,
-      "impressions": 1321,
-      "reach": 1013,
-      "clicks": 46,
-      "lpv": 6,
-      "view_content": 27,
+      "spend": 36558,
+      "impressions": 1448,
+      "reach": 1105,
+      "clicks": 49,
+      "lpv": 7,
+      "view_content": 39,
       "add_to_cart": 0,
       "checkout": 0,
       "purchase": 0,
       "revenue": 0,
       "signup": 0,
-      "dm": 22
+      "dm": 26
+    },
+    {
+      "day": "2026-10-30",
+      "spend": 12840,
+      "impressions": 424,
+      "reach": 378,
+      "clicks": 10,
+      "lpv": 1,
+      "view_content": 3,
+      "add_to_cart": 0,
+      "checkout": 0,
+      "purchase": 0,
+      "revenue": 0,
+      "signup": 0,
+      "dm": 6
     }
   ],
   "campaigns": [
@@ -701,14 +716,14 @@
       "status": "진행중",
       "start": "2026-10-28",
       "end": "2026-11-04",
-      "days_left": 7,
+      "days_left": 6,
       "daily_budget": 30000,
-      "planned": 180000,
-      "spend": 43521,
-      "impressions": 2063,
-      "clicks": 38,
-      "lpv": 7,
-      "dm": 22,
+      "planned": 150000,
+      "spend": 56263,
+      "impressions": 2548,
+      "clicks": 49,
+      "lpv": 9,
+      "dm": 31,
       "purchase": 0
     },
     {
@@ -891,14 +906,14 @@
       "status": "진행중",
       "start": "2026-10-08",
       "end": "2026-10-31",
-      "days_left": 3,
+      "days_left": 2,
       "daily_budget": 10000,
-      "planned": 20000,
-      "spend": 212050,
-      "impressions": 4982,
-      "clicks": 221,
+      "planned": 10000,
+      "spend": 215308,
+      "impressions": 5048,
+      "clicks": 223,
       "lpv": 14,
-      "dm": 41,
+      "dm": 42,
       "purchase": 0
     },
     {
@@ -1176,35 +1191,35 @@
     {
       "no": 1,
       "kind": "comment",
-      "date": "2026-10-29",
-      "text": "어제(10/28)\n· 광고비 3.2만 원 · DM 11건\n· 후양 리버시블 첫날 1.8만 원 · DM 8건\n· ONE MILE: SIENA 캐러셀(0.6만 원 · DM 2) > 기존 게시물(0.2만 원 · DM 0)\n\n볼 것\n· 오늘 지금까지 3.3만 원 · DM 22건(리버시블 14건)\n· ONE MILE DM 10/31 종료 전 연장 여부"
+      "date": "2026-10-30",
+      "text": "어제(10/29)\n· 광고비 3.7만 원 · DM 26건\n· 후양 리버시블 2.8만 원 · DM 18건\n· ONE MILE: SIENA 캐러셀(0.7만 원 · DM 4) > 기존 게시물(0.1만 원 · DM 2)\n\n볼 것\n· 오늘 지금까지 1.3만 원 · DM 6건\n· ONE MILE DM 내일(10/31) 종료 · 연장 여부"
     },
     {
       "no": 2,
       "kind": "alert",
       "level": "bad",
-      "date": "2026-10-29",
-      "text": "10월 광고비 181.3만 원 + 10월 남은 예정 약 8만 원으로 월 예산 150만 원을 넘습니다."
+      "date": "2026-10-30",
+      "text": "10월 광고비 182.9만 원 + 10월 남은 예정 약 7만 원으로 월 예산 150만 원을 넘습니다."
     },
     {
       "no": 3,
       "kind": "alert",
       "level": "warn",
-      "date": "2026-10-29",
-      "text": "ONE MILE 램재킷 DM은 10/31 종료 예정입니다(남은 3일)."
+      "date": "2026-10-30",
+      "text": "ONE MILE 램재킷 DM은 10/31 종료 예정입니다(남은 2일)."
     },
     {
       "no": 4,
       "kind": "alert",
       "level": "info",
-      "date": "2026-10-29",
-      "text": "후양 리버시블 DM은 11/4까지 하루 3만 원으로 진행 중입니다(누적 DM 22건)."
+      "date": "2026-10-30",
+      "text": "후양 리버시블 DM은 11/4까지 하루 3만 원으로 진행 중입니다(누적 DM 31건)."
     },
     {
       "no": 5,
       "kind": "alert",
       "level": "info",
-      "date": "2026-10-29",
+      "date": "2026-10-30",
       "text": "웰컴 20% 쿠폰 광고는 종료 상태로, 회원가입 누적 2건입니다."
     }
   ]
