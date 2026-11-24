@@ -1,13 +1,13 @@
 {
-  "updatedAt": "2026-11-24 15:00 KST",
+  "updatedAt": "2026-11-24 17:00 KST",
   "period": "이번 주 누적 · 2026-11-23(월) 00:00~현재 · 매주 월요일 리셋",
   "status": "warning",
   "statusLabel": "확인 필요",
-  "conclusion": "이번 주 누적 GA4 방문자는 483명, 세션은 531건이며 상품 조회 895건·장바구니 3건·구매 0건·회원가입 0건입니다. Clarity에서는 빠른 뒤로 가기 350세션, 데드클릭 19세션, JavaScript 오류 84건이 확인됐습니다.",
+  "conclusion": "이번 주 누적 GA4 방문자는 504명, 세션은 555건이며 상품 조회 916건·장바구니 3건·구매 0건·회원가입 0건입니다. Clarity에서는 빠른 뒤로 가기 365세션, 데드클릭 20세션, JavaScript 오류 84건이 확인됐습니다.",
   "metrics": {
-    "visitors": "483명",
-    "sessions": "531건",
-    "views": "895건",
+    "visitors": "504명",
+    "sessions": "555건",
+    "views": "916건",
     "carts": "3건",
     "purchases": "0건",
     "signups": "0건"
@@ -15,23 +15,23 @@
   "topProducts": [
     {"name": "폴베레 세이블 퍼 머플러", "count": "148건"},
     {"name": "오체아노 세이블 카라 캐시미어 숏패딩", "count": "44건"},
-    {"name": "카스타냐 브라운 밍크 롱코트", "count": "37건"},
-    {"name": "아르네사노 풀스킨 세이블 자켓", "count": "32건"},
-    {"name": "시에나 토스카나", "count": "28건"}
+    {"name": "카스타냐 브라운 밍크 롱코트", "count": "42건"},
+    {"name": "아르네사노 풀스킨 세이블 자켓", "count": "34건"},
+    {"name": "시에나 토스카나", "count": "29건"}
   ],
   "cartProducts": [
     {"name": "상품명 수집 안 됨", "count": "3건"}
   ],
   "coViewedProducts": [],
   "journeys": [
-    {"source": "Organic Social 315세션", "first": "상위 페이지(집계): 상품 목록 538세션", "next": "페이지 간 연결 확인 불가", "cart": "상품명 수집 안 됨 3건", "end": "빠른 뒤로 가기 350세션"},
-    {"source": "Paid Social 118세션", "first": "상위 페이지(집계): 홈 394세션", "next": "페이지 간 연결 확인 불가", "cart": "상품명 수집 안 됨 3건", "end": "데드클릭 19세션"},
-    {"source": "Organic Search 70세션", "first": "상위 상품 페이지(집계): 폴베레 머플러 133세션", "next": "페이지 간 연결 확인 불가", "cart": "상품명 수집 안 됨 3건", "end": "JavaScript 오류 84건"},
-    {"source": "Direct 15세션", "first": "상위 상품 페이지(집계): 오체아노 숏패딩 36세션", "next": "페이지 간 연결 확인 불가", "cart": "상품명 수집 안 됨 3건", "end": "종료 페이지 연결 확인 불가"}
+    {"source": "Organic Social 329세션", "first": "상위 페이지(집계): 상품 목록 569세션", "next": "페이지 간 연결 확인 불가", "cart": "상품명 수집 안 됨 3건", "end": "빠른 뒤로 가기 365세션"},
+    {"source": "Paid Social 118세션", "first": "상위 페이지(집계): 홈 417세션", "next": "페이지 간 연결 확인 불가", "cart": "상품명 수집 안 됨 3건", "end": "데드클릭 20세션"},
+    {"source": "Organic Search 76세션", "first": "상위 상품 페이지(집계): 폴베레 머플러 134세션", "next": "페이지 간 연결 확인 불가", "cart": "상품명 수집 안 됨 3건", "end": "JavaScript 오류 84건"},
+    {"source": "Direct 17세션", "first": "상위 상품 페이지(집계): 오체아노 숏패딩 36세션", "next": "페이지 간 연결 확인 불가", "cart": "상품명 수집 안 됨 3건", "end": "종료 페이지 연결 확인 불가"}
   ],
   "issues": [
-    {"title": "빠른 뒤로 가기 350세션(43.32%)", "level": "높음"},
-    {"title": "데드클릭 19세션(2.35%)", "level": "높음"},
+    {"title": "빠른 뒤로 가기 365세션(42.89%)", "level": "높음"},
+    {"title": "데드클릭 20세션(2.35%)", "level": "높음"},
     {"title": "JavaScript 오류 84건 — error invoking postmessage 비중 86.90%", "level": "높음"},
     {"title": "장바구니 3건의 상품명 매개변수 수집 안 됨", "level": "중간"}
   ],
