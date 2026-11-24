@@ -1,40 +1,43 @@
 {
-  "updatedAt": "2026-10-30 13:00 KST",
-  "period": "이번 주 누적 · 2026-10-26(월) 00:00~현재 · 매주 월요일 리셋",
+  "updatedAt": "2026-11-24 15:00 KST",
+  "period": "이번 주 누적 · 2026-11-23(월) 00:00~현재 · 매주 월요일 리셋",
   "status": "warning",
-  "statusLabel": "부분 수집",
-  "conclusion": "GA4 브라우저 접근이 차단되어 이번 주 누적 상품 조회·장바구니·구매를 확인할 수 없습니다. Clarity 익명 행동 데이터는 갱신되었습니다.",
+  "statusLabel": "확인 필요",
+  "conclusion": "이번 주 누적 GA4 방문자는 483명, 세션은 531건이며 상품 조회 895건·장바구니 3건·구매 0건·회원가입 0건입니다. Clarity에서는 빠른 뒤로 가기 350세션, 데드클릭 19세션, JavaScript 오류 84건이 확인됐습니다.",
   "metrics": {
-    "visitors": "확인 불가",
-    "sessions": "확인 불가",
-    "views": "확인 불가",
-    "carts": "확인 불가",
-    "purchases": "확인 불가",
-    "signups": "확인 불가"
+    "visitors": "483명",
+    "sessions": "531건",
+    "views": "895건",
+    "carts": "3건",
+    "purchases": "0건",
+    "signups": "0건"
   },
   "topProducts": [
-    {"name": "네주 7개 물방울 목걸이", "count": "98세션"},
-    {"name": "아르젠토 세이블 퍼 봄버 자켓", "count": "66세션"},
-    {"name": "크로세 셴 링크 목걸이", "count": "58세션"},
-    {"name": "펠리치아 고트 캐시미어", "count": "53세션"},
-    {"name": "토프 리버시블 후양 자켓", "count": "48세션"}
+    {"name": "폴베레 세이블 퍼 머플러", "count": "148건"},
+    {"name": "오체아노 세이블 카라 캐시미어 숏패딩", "count": "44건"},
+    {"name": "카스타냐 브라운 밍크 롱코트", "count": "37건"},
+    {"name": "아르네사노 풀스킨 세이블 자켓", "count": "32건"},
+    {"name": "시에나 토스카나", "count": "28건"}
   ],
-  "cartProducts": [],
+  "cartProducts": [
+    {"name": "상품명 수집 안 됨", "count": "3건"}
+  ],
   "coViewedProducts": [],
   "journeys": [
-    {"source": "Instagram 계열 585세션", "first": "메인 829세션", "next": "네주 98세션 · 아르젠토 66세션", "cart": "체크아웃 38세션 · 상품명 수집 안 됨", "end": "개별 연결 확인 불가"},
-    {"source": "Naver 검색 282세션", "first": "상품 목록 1,048세션", "next": "상품 상세 각 38~98세션", "cart": "체크아웃 38세션 · 상품명 수집 안 됨", "end": "개별 연결 확인 불가"}
+    {"source": "Organic Social 315세션", "first": "상위 페이지(집계): 상품 목록 538세션", "next": "페이지 간 연결 확인 불가", "cart": "상품명 수집 안 됨 3건", "end": "빠른 뒤로 가기 350세션"},
+    {"source": "Paid Social 118세션", "first": "상위 페이지(집계): 홈 394세션", "next": "페이지 간 연결 확인 불가", "cart": "상품명 수집 안 됨 3건", "end": "데드클릭 19세션"},
+    {"source": "Organic Search 70세션", "first": "상위 상품 페이지(집계): 폴베레 머플러 133세션", "next": "페이지 간 연결 확인 불가", "cart": "상품명 수집 안 됨 3건", "end": "JavaScript 오류 84건"},
+    {"source": "Direct 15세션", "first": "상위 상품 페이지(집계): 오체아노 숏패딩 36세션", "next": "페이지 간 연결 확인 불가", "cart": "상품명 수집 안 됨 3건", "end": "종료 페이지 연결 확인 불가"}
   ],
   "issues": [
-    {"title": "GA4 접근 차단 — 주간 누적 이벤트 확인 불가", "level": "높음"},
-    {"title": "빠른 뒤로 가기 758세션(50.91%) — 랜딩/목록 첫 화면 점검 필요", "level": "높음"},
-    {"title": "배달 못 한 클릭 78세션(5.24%)", "level": "중간"},
-    {"title": "JavaScript 오류 55건 · 오류 세션 2.28%", "level": "중간"},
-    {"title": "웹 성능 85점(조회수 143회)", "level": "낮음"}
+    {"title": "빠른 뒤로 가기 350세션(43.32%)", "level": "높음"},
+    {"title": "데드클릭 19세션(2.35%)", "level": "높음"},
+    {"title": "JavaScript 오류 84건 — error invoking postmessage 비중 86.90%", "level": "높음"},
+    {"title": "장바구니 3건의 상품명 매개변수 수집 안 됨", "level": "중간"}
   ],
   "actions": [
-    "1순위: 브라우저 설정에서 analytics.google.com의 저장된 차단 권한을 해제합니다.",
-    "2순위: 빠른 뒤로 가기 758세션의 발생 페이지를 모바일에서 확인합니다.",
-    "3순위: JavaScript 오류 55건 중 postMessage·pagex 관련 오류를 우선 점검합니다."
+    "빠른 뒤로 가기가 집중된 상품 목록·상세 진입 흐름을 점검합니다.",
+    "데드클릭 발생 영역과 postmessage JavaScript 오류 원인을 확인합니다.",
+    "add_to_cart 이벤트에 상품명 매개변수가 함께 전송되는지 점검합니다."
   ]
 }
