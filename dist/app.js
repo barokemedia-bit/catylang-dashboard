@@ -35,17 +35,33 @@ const creativeImages={
   belina:"./img-belina.jpg"
 };
 const productFallbackImages={
+  // 최신 JSON의 img가 비어 있어 기존 광고 리포트의 HEVA 소재를 사용합니다.
+  "HEVA":"./img-heva.jpg",
   "벨리나":"./img-belina.jpg",
   // 광고 소재 파일이 없어 동일 상품 상세페이지의 대표 이미지를 사용합니다.
   "아베나":"./img-avena.jpg",
-  "리버시블 아우터":"./img-outer_video.jpg"
+  "리버시블 아우터":"./img-outer_video.jpg",
+  "카스타냐 밍크":"./img-castana-mink.jpg"
+};
+const campaignFallbackImages={
+  // Drive 광고 소재가 없어 동일 상품(카스타냐 브라운 밍크 롱코트) 상세페이지 대표 이미지를 사용합니다.
+  "카스타냐 밍크 롱코트 상품링크":"./img-castana-mink.jpg",
+  // Drive 광고 소재가 없어 동일 상품(크레마 세이블 퍼 캐시미어 케이프) 상세페이지 대표 이미지를 사용합니다.
+  "러시안 세이블 케이프 DM":"./img-sable-cape.jpg",
+  // 광고 소재가 없어 동일 상품(폴베레 세이블 퍼 머플러) 상세페이지 대표 이미지를 사용합니다.
+  "게시물 홍보 · 세이블 머플러":"./img-sable-muffler.jpg",
+  "세이블 머플러 상품링크":"./img-sable-muffler.jpg",
+  // Drive 광고 소재가 없어 동일 상품(아르젠토 세이블 퍼 봄버 자켓) 상세페이지 대표 이미지를 사용합니다.
+  "세이블 봄버 DM":"./img-sable-bomber.jpg"
 };
 const campaignVisual=(campaign,creatives)=>{
   const related=(creatives||[]).filter(x=>x.product===campaign.product);
   const available=related.filter(x=>creativeImages[x.img]);
   const resolved=available.length
     ? available.map(x=>({src:creativeImages[x.img],name:x.name}))
-    : productFallbackImages[campaign.product]
+    : campaignFallbackImages[campaign.name]
+      ? [{src:campaignFallbackImages[campaign.name],name:`${campaign.product} 상품 이미지`}]
+      : productFallbackImages[campaign.product]
       ? [{src:productFallbackImages[campaign.product],name:`${campaign.product} 상품 이미지`}]
       : [];
   const images=resolved.map(x=>`<img src="${x.src}" alt="${x.name}" loading="lazy">`).join("");
@@ -58,9 +74,9 @@ const renderAds=async()=>{
   const today=ads.daily.at(-1); const october=ads.daily.filter(x=>x.day.startsWith("2026-10"));
   const monthSpend=october.reduce((a,x)=>a+x.spend,0); const revenue=october.reduce((a,x)=>a+x.revenue,0);
   const active=ads.campaigns.filter(x=>x.status==="진행중"); const remaining=active.reduce((a,x)=>a+(x.planned||0),0); const projected=monthSpend+remaining; const budget=1500000;
-  document.getElementById("conclusion").textContent=`오늘 광고 ${won(today.spend)}으로 랜딩 ${today.lpv}회·DM ${today.dm}건을 만들었고, 쇼핑몰에는 ${safe(shop.metrics.visitors)}명이 방문했습니다.`;
+  document.getElementById("conclusion").textContent=`오늘 광고 ${won(today.spend)}으로 랜딩 ${today.lpv}회·DM ${today.dm}건을 만들었고, 쇼핑몰 이번 주 누적 방문자는 ${safe(shop.metrics.visitors)}입니다.`;
   document.getElementById("overviewMetrics").innerHTML=[
-    ["오늘 방문자",safe(shop.metrics.visitors),"Clarity"],["오늘 광고비",compactWon(today.spend),"Meta Ads"],["오늘 DM 문의",`${today.dm}건`,"광고 응답"],["확인된 광고 매출",compactWon(revenue),`${ads.sales.length}건`]
+    ["이번 주 방문자",safe(shop.metrics.visitors),"GA4"],["오늘 광고비",compactWon(today.spend),"Meta Ads"],["오늘 DM 문의",`${today.dm}건`,"광고 응답"],["확인된 광고 매출",compactWon(revenue),`${ads.sales.length}건`]
   ].map(x=>`<article class="overview-item"><span>${x[0]}</span><strong>${x[1]}</strong><small>${x[2]}</small></article>`).join("");
   const shopHomeSummary=document.getElementById("shopHomeSummary"),adHomeSummary=document.getElementById("adHomeSummary");
   const shopHomeStats=document.getElementById("shopHomeStats"),adHomeStats=document.getElementById("adHomeStats");
