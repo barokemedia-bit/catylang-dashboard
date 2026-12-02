@@ -20,13 +20,13 @@ def head(title):
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Noto+Serif+KR:wght@500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=20261202g">
+  <link rel="stylesheet" href="./styles.css?v=20261202h">
 </head>'''
 
 
 def nav(cur):
     items = [("index", "./index.html", "요약"), ("ads", "./ads.html", "광고 리포트"),
-             ("campaigns", "./ads.html#campaigns", "진행 광고"), ("shop", "./shop.html", "쇼핑몰 분석")]
+             ("campaigns", "./ads.html#campaigns", "진행 광고"), ("monthly", "./ads.html#monthly", "월별"), ("shop", "./shop.html", "쇼핑몰 분석")]
     links = "".join(f'<a href="{h}"{CUR if k == cur else ""}>{t}</a>' for k, h, t in items)
     return f'''<header class="topbar"><div class="topbar-inner">
   <a class="wordmark" href="./index.html">CATYLANG<small>OPERATIONS DASHBOARD</small></a>
@@ -52,7 +52,7 @@ def hero(eyebrow, h1):
 
 FOOT = '''  <footer><p>GA4 · Microsoft Clarity · Meta Ads — 익명 집계 데이터만 표시합니다.</p><p>CATYLANG 운영팀 내부용</p></footer>
 </main>
-<script src="./app.js?v=20261202g"></script>
+<script src="./app.js?v=20261202h"></script>
 </body></html>
 '''
 
@@ -122,9 +122,12 @@ ADS = page("ads", "CATYLANG — 광고 리포트", "PAID MEDIA · META ADS", "�
   <div class="section-title" id="campaigns"><div><span class="card-head" style="margin:0"><span class="idx">03 · Campaigns</span></span><h2>지금 돌아가는 광고 <span id="campaignCount" style="color:var(--accent)"></span></h2></div><p>광고비와 실제 반응을 함께 비교합니다.</p></div>
   <section id="campaignList" class="campaign-list grid"></section>
 
+  <div class="section-title" id="monthly"><div><span class="card-head" style="margin:0"><span class="idx">04 · Monthly</span></span><h2>월별 리포트</h2></div><div id="monthTabs" class="month-tabs" role="tablist" aria-label="월 선택"></div></div>
+  <section id="monthlyBody" class="monthly-body"></section>
+
   <section class="grid g-12">
-    {card("04 · Sales", "광고로 확인된 판매", '<div id="adSales" class="sales"></div>')}
-    {card("05 · Notes", "오늘 확인할 것", '<div id="adNotes" class="notes"></div>')}
+    {card("05 · Sales", "광고로 확인된 판매", '<div id="adSales" class="sales"></div>')}
+    {card("06 · Notes", "오늘 확인할 것", '<div id="adNotes" class="notes"></div>')}
   </section>
 
   <section class="grid">

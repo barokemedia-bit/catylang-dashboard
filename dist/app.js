@@ -255,6 +255,62 @@ function renderAds(shop, ads, live) {
   renderGlossary();
 }
 
+/* ---------------- 월별 리포트 ---------------- */
+function renderMonthly(current, history) {
+  const tabs = $("monthTabs"), body = $("monthlyBody"); if (!tabs || !body) return;
+  const curKey = (current.daily?.at(-1)?.day || "").slice(0, 7);
+  const months = { ...(history?.months || {}) };
+  if (curKey) months[curKey] = current;
+  const keys = Object.keys(months).sort();
+  const label = (k) => `${Number(k.slice(5))}월`;
+  const draw = (k) => {
+    const d = months[k], rows = (d.daily || []).filter((x) => x.day.startsWith(k));
+    const sum = (f) => rows.reduce((a, x) => a + (x[f] || 0), 0);
+    const T = { spend: sum("spend"), imp: sum("impressions"), clk: sum("clicks"), lpv: sum("lpv"), dm: sum("dm"), buy: sum("purchase"), rev: sum("revenue") };
+    const isCur = k === curKey, ended = !isCur;
+    const mStart = `${k}-01`, mEnd = `${k}-31`;
+    const camps = (d.campaigns || []).filter((c) => c.start <= mEnd && c.end >= mStart).sort((a, b) => (b.spend || 0) - (a.spend || 0));
+    const creatives = (d.creatives || []).filter((c) => !c.since || c.since <= mEnd).filter((c) => isCur ? true : (c.since || "") >= `${k}-01` || c.status === "진행중");
+    const sales = (d.sales || []).filter((x) => String(x.date).startsWith(k));
+    const pctB = T.spend / MONTHLY_BUDGET * 100;
+    tabs.querySelectorAll("button").forEach((b) => b.setAttribute("aria-selected", b.dataset.m === k));
+    const st = (s) => `<span class="tag ${s === "진행중" ? "good" : ""}">${esc(s === "진행중" && ended ? "월말 진행중" : s)}</span>`;
+    body.innerHTML = `
+      <p class="month-note">${label(k)} ${rows.length}일치${ended ? ` · ${esc(d.archivedAt || "")} 보관본` : ` · ${krDate(rows.at(-1)?.day || k + "-01")}까지`} · Meta 광고 계정 기준</p>
+      <div class="kpis six">
+        ${kpi("광고비", `${man(T.spend).replace(/(만 원|원)$/, "<small>$1</small>")}`, `월 예산 대비 <b>${pctB.toFixed(0)}%</b>`, "", true)}
+        ${kpi("노출", `${fmt(T.imp)}<small>회</small>`, `하루 평균 <b>${fmt(rows.length ? T.imp / rows.length : 0)}회</b>`)}
+        ${kpi("클릭", `${fmt(T.clk)}<small>회</small>`, `클릭률 <b>${T.imp ? pct(T.clk, T.imp, 2) : "—"}</b>`)}
+        ${kpi("사이트 방문", `${fmt(T.lpv)}<small>회</small>`, `방문당 <b>${T.lpv ? won(T.spend / T.lpv) : "—"}</b>`)}
+        ${kpi("DM 문의", `${fmt(T.dm)}<small>건</small>`, `DM당 <b>${T.dm ? won(T.spend / T.dm) : "—"}</b>`)}
+        ${kpi("구매", `${fmt(T.buy)}<small>건</small>`, T.rev ? `매출 <b>${man(T.rev)}</b>` : `광고 판매 <b>${sales.length}건</b>`)}
+      </div>
+      <div class="grid g-12">
+        <article class="card"><div class="card-head"><div><span class="idx">Daily</span><h2>하루별 성과</h2></div></div>
+          <div class="table-scroll"><table class="mtable"><thead><tr><th>날짜</th><th>광고비</th><th>노출</th><th>클릭</th><th>방문</th><th>DM</th><th>구매</th></tr></thead><tbody>
+          ${rows.slice().reverse().map((x) => `<tr><td>${x.day.slice(5).replace("-", "/")}</td><td>${fmt(x.spend)}</td><td>${fmt(x.impressions)}</td><td>${fmt(x.clicks)}</td><td>${fmt(x.lpv)}</td><td>${x.dm}</td><td>${x.purchase}</td></tr>`).join("")}
+          </tbody><tfoot><tr><td>합계</td><td>${fmt(T.spend)}</td><td>${fmt(T.imp)}</td><td>${fmt(T.clk)}</td><td>${fmt(T.lpv)}</td><td>${T.dm}</td><td>${T.buy}</td></tr></tfoot></table></div></article>
+        <article class="card"><div class="card-head"><div><span class="idx">Campaigns</span><h2>캠페인 전체 <span class="count">${camps.length}</span></h2></div><p>광고비 많은 순 · 종료 포함</p></div>
+          <div class="table-scroll"><table class="mtable left"><thead><tr><th>캠페인</th><th>상태</th><th>기간</th><th>광고비</th><th>방문</th><th>DM</th></tr></thead><tbody>
+          ${camps.map((c) => `<tr><td><b>${esc(c.name)}</b><small>${esc(c.kind)} · ${esc(c.audience)}${c.daily_budget ? ` · 하루 ${man(c.daily_budget)}` : ""}</small></td><td>${st(c.status)}</td><td>${c.start.slice(5).replace("-", "/")}~${c.end.slice(5).replace("-", "/")}</td><td>${man(c.spend || 0)}</td><td>${fmt(c.lpv || 0)}</td><td>${c.dm || 0}</td></tr>`).join("") || `<tr><td colspan="6" class="empty">캠페인이 없습니다.</td></tr>`}
+          </tbody></table></div></article>
+      </div>
+      <div class="grid g-21">
+        <article class="card"><div class="card-head"><div><span class="idx">Creatives</span><h2>광고 소재 <span class="count">${creatives.length}</span></h2></div></div>
+          <div class="table-scroll"><table class="mtable left"><thead><tr><th>소재</th><th>상품</th><th>상태</th><th>시작</th></tr></thead><tbody>
+          ${creatives.map((c) => `<tr><td><b>${esc(c.name)}</b><small>${esc(c.detail || "")}</small></td><td>${esc(c.product)}</td><td>${st(c.status)}</td><td>${esc((c.since || "").slice(5).replace("-", "/"))}</td></tr>`).join("") || `<tr><td colspan="4" class="empty">소재 기록이 없습니다.</td></tr>`}
+          </tbody></table></div></article>
+        <article class="card"><div class="card-head"><div><span class="idx">Sales</span><h2>광고로 확인된 판매</h2></div></div>
+          ${sales.length ? `<div class="sales">${sales.map((x) => `<div class="sale"><span class="n">${esc(x.no ?? "")}</span><strong>${esc(x.product)}</strong><span>${esc(x.route)} · ${esc(x.date)}</span></div>`).join("")}</div>` : `<p class="empty">${label(k)}에 광고로 확인된 판매는 없습니다.</p>`}
+        </article>
+      </div>`;
+    if (document.documentElement.classList.contains("motion")) body.querySelectorAll(".kpi,.card").forEach((el) => el.classList.add("in"));
+  };
+  tabs.innerHTML = keys.map((k) => `<button type="button" role="tab" data-m="${k}">${label(k)}</button>`).join("");
+  tabs.onclick = (e) => { const b = e.target.closest("button"); if (b) draw(b.dataset.m); };
+  draw(curKey || keys.at(-1));
+}
+
 /* ---------------- 소재 크게 보기 ---------------- */
 function openLightbox(id, idx) {
   const raw = window.__live?.campaigns?.[id]; if (!raw) return;
@@ -313,10 +369,10 @@ document.addEventListener("click", async (e) => {
 
 (async () => {
   try {
-    const [shop, ads, live] = await Promise.all([getJSON("data.json"), getJSON("ads-data.json"), getJSON("live-creatives.json").catch(() => null)]);
+    const [shop, ads, live, history] = await Promise.all([getJSON("data.json"), getJSON("ads-data.json"), getJSON("live-creatives.json").catch(() => null), page === "ads" ? getJSON("ads-history.json").catch(() => null) : null]);
     if (page === "index") renderIndex(shop, ads);
     else if (page === "shop") renderShop(shop);
-    else if (page === "ads") renderAds(shop, ads, live);
+    else if (page === "ads") { renderAds(shop, ads, live); renderMonthly(ads, history); }
     animate();
     if (location.hash) requestAnimationFrame(() => document.querySelector(location.hash)?.scrollIntoView({ behavior: "instant", block: "start" }));
   } catch (e) {
