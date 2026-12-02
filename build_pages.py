@@ -13,10 +13,14 @@ def head(title):
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f3f0e9"><meta name="robots" content="noindex">
   <title>{title}</title>
+  <meta name="description" content="캐티랭 광고·쇼핑몰 운영 현황 — 매일 09~23시 자동 갱신">
+  <meta property="og:title" content="{title}"><meta property="og:description" content="캐티랭 광고·쇼핑몰 운영 현황 — 매일 09~23시 자동 갱신">
+  <meta property="og:type" content="website"><meta property="og:image" content="https://barokemedia-bit.github.io/catylang-dashboard/og.jpg">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231a1814'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='36' fill='%23c9a878' text-anchor='middle'%3EC%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Noto+Serif+KR:wght@500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=20261202">
+  <link rel="stylesheet" href="./styles.css?v=20261202e">
 </head>'''
 
 
@@ -27,6 +31,7 @@ def nav(cur):
     return f'''<header class="topbar"><div class="topbar-inner">
   <a class="wordmark" href="./index.html">CATYLANG<small>OPERATIONS DASHBOARD</small></a>
   <nav class="tabs" aria-label="리포트 메뉴">{links}</nav>
+  <button type="button" id="shareBtn" class="share-btn">링크 복사</button>
   <a class="store-link" href="https://catylang.co.kr/" target="_blank" rel="noreferrer">스토어 보기 ↗</a>
 </div></header>'''
 
@@ -47,7 +52,7 @@ def hero(eyebrow, h1):
 
 FOOT = '''  <footer><p>GA4 · Microsoft Clarity · Meta Ads — 익명 집계 데이터만 표시합니다.</p><p>CATYLANG 운영팀 내부용</p></footer>
 </main>
-<script src="./app.js?v=20261202"></script>
+<script src="./app.js?v=20261202e"></script>
 </body></html>
 '''
 
@@ -68,6 +73,8 @@ def card(idx, title, inner, note=""):
 
 
 INDEX = page("index", "CATYLANG — 운영 요약", '<span id="todayLabel">TODAY</span>', "오늘 성과를<br><em>한눈에 봅니다.</em>", f'''
+  <section class="insights-wrap" aria-label="오늘의 핵심"><h2 class="insights-title">오늘의 핵심 3가지</h2><div id="insights" class="insights"></div></section>
+
   <section id="overviewMetrics" class="kpis" aria-label="통합 요약"></section>
 
   <section class="grid g-2" aria-label="상세 리포트">
@@ -94,8 +101,9 @@ SHOP = page("shop", "CATYLANG — 쇼핑몰 분석", "SHOP BEHAVIOR · GA4 × CL
     {card("05 · Discovery", "함께 둘러본 상품", '<ol id="coViewedProducts" class="rank"></ol>')}
   </section>
 
-  <section class="grid">
-    {card("06 · Journey", "유입별 고객 흐름", '<div id="journeys" class="journey"></div>', "개별 이동 연결이 확인되지 않은 항목은 독립 집계로 표시합니다.")}
+  <section class="grid g-2">
+    {card("06 · Landing", "고객이 많이 들어온 페이지", '<ol id="landingPages" class="rank"></ol>', "Clarity 상위 페이지 · 세션 기준")}
+    {card("Guide", "용어 풀이", '<dl id="glossary" class="glossary"></dl>', "처음 보시는 분을 위한 설명")}
   </section>
 
   <section class="grid g-2">
@@ -117,6 +125,10 @@ ADS = page("ads", "CATYLANG — 광고 리포트", "PAID MEDIA · META ADS", "�
   <section class="grid g-12">
     {card("04 · Sales", "광고로 확인된 판매", '<div id="adSales" class="sales"></div>')}
     {card("05 · Notes", "오늘 확인할 것", '<div id="adNotes" class="notes"></div>')}
+  </section>
+
+  <section class="grid">
+    {card("Guide", "용어 풀이", '<dl id="glossary" class="glossary g-cols"></dl>', "처음 보시는 분을 위한 설명")}
   </section>
 
   <div class="links"><a href="https://barokemedia-bit.github.io/catylang-ad-report/catylang-ads_1.html" target="_blank" rel="noreferrer">기존 광고 상세 리포트 ↗</a><a href="https://drive.google.com/drive/folders/10BNeswBYXAR7nDmtDuQcAx9GAQYJmR7O" target="_blank" rel="noreferrer">광고 원본 데이터 폴더 ↗</a></div>''')

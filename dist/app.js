@@ -53,6 +53,19 @@ const getJSON = (f) => fetch(`./${f}?ts=${Date.now()}`, { cache: "no-store" }).t
 const krDate = (d) => { const t = new Date(`${d}T00:00:00+09:00`); return `${t.getMonth() + 1}월 ${t.getDate()}일 (${"일월화수목금토"[t.getDay()]})`; };
 const page = document.body.dataset.page;
 
+// 대표님·팀 공유용 용어 풀이 (issue 제목에 키워드가 있으면 설명을 붙입니다)
+const GLOSSARY = [
+  ["빠른 뒤로 가기", "페이지에 들어오자마자 곧바로 뒤로 나간 방문입니다. 첫 화면이 기대와 다르거나 로딩이 느릴 때 늘어납니다."],
+  ["데드클릭", "눌러도 아무 반응이 없는 곳을 클릭한 경우입니다. 버튼처럼 보이지만 링크가 없는 이미지·문구가 원인인 경우가 많습니다."],
+  ["JavaScript 오류", "페이지 안의 스크립트가 실패한 횟수입니다. 대부분 눈에 띄지 않지만 결제·장바구니 버튼에 영향을 줄 수 있습니다."],
+  ["장바구니", "상품을 장바구니에 담은 횟수입니다. 구매 직전 단계라 관심도가 가장 높은 고객 신호입니다."],
+  ["세션", "한 번 들어와서 나갈 때까지의 방문 1회입니다. 같은 사람이 두 번 오면 세션 2회입니다."],
+  ["사이트 방문", "광고를 누르고 쇼핑몰 페이지가 실제로 열린 횟수입니다(랜딩 페이지 조회)."],
+  ["클릭률", "광고를 본 사람 중 누른 비율입니다. 1%를 넘으면 소재 반응이 좋은 편입니다."],
+  ["DM", "광고를 보고 인스타그램 메시지로 문의한 건수입니다."],
+];
+const explain = (t) => (GLOSSARY.find(([k]) => String(t).includes(k)) || [])[1] || "";
+
 function setHeader(shop, lede) {
   $("updatedAt").textContent = shop.updatedAt || "—";
   $("period").textContent = shop.period || "—";
@@ -114,12 +127,22 @@ function renderIndex(shop, ads) {
   $("shopHomeStats").innerHTML = [["방문자", m.visitors], ["상품 조회", m.views], ["장바구니", m.carts], ["구매", m.purchases]].map((x) => `<div><span>${x[0]}</span><b>${esc(safe(x[1]))}</b></div>`).join("");
   renderActions(shop);
   renderNotes(ads, 4);
+  const firstAlert = (ads.notes || []).find((x) => x.level === "bad" || x.level === "warn");
+  const topIssue = (shop.issues || [])[0];
+  const topProduct = (shop.topProducts || [])[0];
+  const insights = [
+    ["ad", "광고", t.lpv ? `광고비 ${won(t.spend)}로 ${t.lpv}명이 쇼핑몰에 들어왔습니다.` : `오늘 광고비 ${won(t.spend)}, 아직 쇼핑몰 유입은 없습니다.`, t.lpv ? `방문 1회당 ${won(t.spend / t.lpv)} · ${c.monthNo}월 누적 DM ${c.monthDm}건` : `진행 중 광고 ${c.active.length}개`],
+    ["shop", "쇼핑몰", `이번 주 ${safe(m.visitors)}이 방문해 장바구니에 ${safe(m.carts)} 담았습니다.`, topProduct ? `가장 많이 본 상품: ${topProduct.name} (${topProduct.count})` : `구매 ${safe(m.purchases)}`],
+    ["warn", "주의할 점", firstAlert ? firstAlert.text : topIssue ? topIssue.title : "특별히 주의할 점이 없습니다.", firstAlert && topIssue ? `쇼핑몰: ${topIssue.title}` : explain(topIssue?.title || "")],
+  ];
+  $("insights").innerHTML = insights.map(([k, label, head, sub], i) => `<article class="insight ${k}"><span class="insight-no">0${i + 1}</span><span class="insight-label">${label}</span><p>${esc(head)}</p><small>${esc(sub)}</small></article>`).join("");
 }
 
 /* ---------------- 쇼핑몰 ---------------- */
 function renderShop(shop) {
-  setHeader(shop, shop.conclusion);
   const m = shop.metrics || {}, n = (k) => num(m[k]);
+  const bounce = (shop.issues || []).find((x) => /빠른 뒤로 가기/.test(x.title));
+  setHeader(shop, `이번 주(월요일부터) ${safe(m.visitors)}이 다녀가 상품을 ${safe(m.views)} 봤고, 장바구니에 ${safe(m.carts)} 담았습니다. 구매는 ${safe(m.purchases)}입니다.${bounce ? ` 가장 큰 과제는 들어오자마자 나가는 방문(${bounce.title.replace(/^빠른 뒤로 가기\s*/, "")})입니다.` : ""}`);
   const ratio = (a, b, label) => known(m[a]) && known(m[b]) && n(b) ? `${label} <b>${pct(n(a), n(b), 2).replace(/\.?0+%$/, "%")}</b>` : "";
   $("metrics").innerHTML = [
     kpi("방문자", bigValue(m.visitors), known(m.visitors) && known(m.sessions) && n("visitors") ? `1인당 세션 <b>${(n("sessions") / n("visitors")).toFixed(2)}</b>` : "", "", true),
@@ -146,15 +169,25 @@ function renderShop(shop) {
 
   ranked("topProducts", shop.topProducts); ranked("cartProducts", shop.cartProducts); ranked("coViewedProducts", shop.coViewedProducts);
 
+  const landing = (shop.journeys || []).map((x) => String(x.first || "").replace(/^상위 페이지\(집계\):\s*/, "")).map((x) => ({ name: x.replace(/\s*[\d,]+\s*세션.*$/, ""), count: (x.match(/[\d,]+\s*세션/) || [""])[0] })).filter((x) => x.count);
+  ranked("landingPages", landing);
   const strip = (s) => String(s || "-").replace(/^상위 페이지\(집계\):\s*/, "");
-  $("journeys").innerHTML = (shop.journeys || []).length ? shop.journeys.slice(0, 5).map((x) =>
+  if ($("journeys")) $("journeys").innerHTML = (shop.journeys || []).length ? shop.journeys.slice(0, 5).map((x) =>
     `<div class="j-row"><div><small>유입</small>${esc(x.source || "-")}</div><div><small>상위 페이지 (독립 집계)</small>${esc(strip(x.first))}</div><div><small>장바구니</small>${esc(x.cart || "-")}</div><div><small>이탈 신호</small><span class="end">${esc(x.end || "-")}</span></div></div>`).join("") : `<p class="empty">첫 갱신 후 표시됩니다.</p>`;
 
   $("issues").innerHTML = (shop.issues || []).length ? shop.issues.map((x) => {
     const lv = x.level === "높음" ? "bad" : x.level === "중간" ? "warn" : "";
-    return `<div class="issue"><span>${esc(x.title)}</span><span class="tag ${lv}">${esc(x.level || "참고")}</span></div>`;
+    const ex = explain(x.title);
+    return `<div class="issue"><div><span>${esc(x.title)}</span>${ex ? `<small>${esc(ex)}</small>` : ""}</div><span class="tag ${lv}">${esc(x.level || "참고")}</span></div>`;
   }).join("") : `<p class="empty">확인된 이슈가 없습니다.</p>`;
   renderActions(shop);
+  renderGlossary();
+}
+
+function renderGlossary() {
+  const el = $("glossary"); if (!el) return;
+  const keys = page === "ads" ? ["사이트 방문", "클릭률", "DM"] : ["세션", "장바구니", "빠른 뒤로 가기", "데드클릭", "JavaScript 오류"];
+  el.innerHTML = GLOSSARY.filter(([k]) => keys.includes(k)).map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("");
 }
 
 /* ---------------- 광고 ---------------- */
@@ -191,12 +224,12 @@ function renderAds(shop, ads) {
   ].join("");
 
   const trend = (ads.daily || []).slice(-14), tmax = Math.max(...trend.map((x) => x.spend), 1);
-  $("adTrend").innerHTML = `<div class="trend">${trend.map((x, i) => `<div class="t-day${i === trend.length - 1 ? " today" : ""}"><div class="t-col"><div class="t-bar" title="${x.day} ${won(x.spend)} · DM ${x.dm}건" style="height:${Math.max(2, x.spend / tmax * 100)}%"><span class="t-val">${x.spend ? man(x.spend) : "0"}</span></div></div><small>${x.day.slice(5).replace("-", "/")}</small></div>`).join("")}</div>${trend.length < 14 ? `<p class="trend-note">이번 원본에는 ${trend.length}일치(${trend[0]?.day.slice(5).replace("-", "/")}~)만 들어 있습니다.</p>` : ""}`;
+  $("adTrend").innerHTML = `<div class="trend">${trend.map((x, i) => `<div class="t-day${i === trend.length - 1 ? " today" : ""}"><div class="t-col"><div class="t-bar" title="${x.day} ${won(x.spend)} · DM ${x.dm}건" style="--h:${Math.max(2, x.spend / tmax * 100)}%;--n:${i}"><span class="t-val">${x.spend ? man(x.spend) : "0"}</span></div></div><small>${x.day.slice(5).replace("-", "/")}</small></div>`).join("")}</div>${trend.length < 14 ? `<p class="trend-note">이번 원본에는 ${trend.length}일치(${trend[0]?.day.slice(5).replace("-", "/")}~)만 들어 있습니다.</p>` : ""}`;
 
   $("budgetTitle").textContent = `${c.monthNo}월 예산`;
   const projected = c.monthSpend + c.remaining, used = Math.min(1, c.monthSpend / MONTHLY_BUDGET), planned = Math.min(1, projected / MONTHLY_BUDGET);
   const R = 62, L = 2 * Math.PI * R;
-  $("adBudget").innerHTML = `<div class="budget"><div class="ring"><svg width="150" height="150" viewBox="0 0 150 150"><circle cx="75" cy="75" r="${R}" fill="none" stroke="var(--surface-2)" stroke-width="14"/><circle cx="75" cy="75" r="${R}" fill="none" stroke="var(--accent-soft)" stroke-width="14" stroke-dasharray="${L * planned} ${L}" stroke-linecap="round"/><circle cx="75" cy="75" r="${R}" fill="none" stroke="var(--accent)" stroke-width="14" stroke-dasharray="${L * used} ${L}" stroke-linecap="round"/></svg><div class="ring-center"><div><b>${Math.round(projected / MONTHLY_BUDGET * 100)}%</b><span>월말 예상</span></div></div></div><dl><div><dt>집행</dt><dd>${man(c.monthSpend)}</dd></div><div><dt>진행 광고 남은 예정</dt><dd>${man(c.remaining)}</dd></div><div><dt>월말 예상</dt><dd>${man(projected)}</dd></div><div><dt>월 예산</dt><dd>${man(MONTHLY_BUDGET)}</dd></div></dl></div><p class="budget-alert${projected > MONTHLY_BUDGET ? " over" : ""}">${projected > MONTHLY_BUDGET ? `예산보다 ${man(projected - MONTHLY_BUDGET)} 초과 예상` : `예산 안에서 ${man(MONTHLY_BUDGET - projected)} 여유`}</p>`;
+  $("adBudget").innerHTML = `<div class="budget"><div class="ring"><svg width="150" height="150" viewBox="0 0 150 150"><circle cx="75" cy="75" r="${R}" fill="none" stroke="var(--surface-2)" stroke-width="14"/><circle cx="75" cy="75" r="${R}" fill="none" stroke="var(--accent-soft)" stroke-width="14" class="arc" style="--d:${L * planned} ${L}" stroke-linecap="round"/><circle cx="75" cy="75" r="${R}" fill="none" stroke="var(--accent)" stroke-width="14" class="arc" style="--d:${L * used} ${L}" stroke-linecap="round"/></svg><div class="ring-center"><div><b>${Math.round(projected / MONTHLY_BUDGET * 100)}%</b><span>월말 예상</span></div></div></div><dl><div><dt>집행</dt><dd>${man(c.monthSpend)}</dd></div><div><dt>진행 광고 남은 예정</dt><dd>${man(c.remaining)}</dd></div><div><dt>월말 예상</dt><dd>${man(projected)}</dd></div><div><dt>월 예산</dt><dd>${man(MONTHLY_BUDGET)}</dd></div></dl></div><p class="budget-alert${projected > MONTHLY_BUDGET ? " over" : ""}">${projected > MONTHLY_BUDGET ? `예산보다 ${man(projected - MONTHLY_BUDGET)} 초과 예상` : `예산 안에서 ${man(MONTHLY_BUDGET - projected)} 여유`}</p>`;
 
   $("campaignCount").textContent = c.active.length;
   const todayMs = new Date(`${t.day}T00:00:00+09:00`).getTime();
@@ -210,7 +243,47 @@ function renderAds(shop, ads) {
 
   $("adSales").innerHTML = (ads.sales || []).length ? ads.sales.slice().reverse().map((x) => `<div class="sale"><span class="n">${esc(x.no ?? "")}</span><strong>${esc(x.product)}</strong><span>${esc(x.route)} · ${esc(x.date)} · ${esc(x.source)}</span></div>`).join("") : `<p class="empty">확인된 광고 판매가 없습니다.</p>`;
   renderNotes(ads, 5);
+  renderGlossary();
 }
+
+/* ---------------- 모션 ---------------- */
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+function countUp(el) {
+  const node = [...el.childNodes].find((x) => x.nodeType === 3 && /\d/.test(x.textContent));
+  if (!node) return;
+  const raw = node.textContent, m = raw.match(/[\d,]+(?:\.\d+)?/); if (!m) return;
+  const target = Number(m[0].replace(/,/g, "")), dec = (m[0].split(".")[1] || "").length;
+  if (!target) return;
+  const t0 = performance.now(), dur = 1100;
+  const step = (now) => {
+    const p = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - p, 4);
+    const v = (target * e).toLocaleString("ko-KR", { minimumFractionDigits: dec, maximumFractionDigits: dec });
+    node.textContent = raw.replace(m[0], m[0].includes(",") || target >= 1000 ? v : v.replace(/,/g, ""));
+    if (p < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+function animate() {
+  document.documentElement.classList.add("motion");
+  const targets = document.querySelectorAll(".kpi, .card, .insight, .campaign-row, .section-title");
+  if (calm || !("IntersectionObserver" in window)) { targets.forEach((el) => el.classList.add("in")); return; }
+  const seen = new Map();
+  targets.forEach((el) => { const p = el.parentElement, i = seen.get(p) || 0; seen.set(p, i + 1); el.style.setProperty("--i", i); el.classList.add("reveal"); });
+  const io = new IntersectionObserver((entries) => entries.forEach((en) => {
+    if (!en.isIntersecting) return;
+    const el = en.target; el.classList.add("in"); io.unobserve(el);
+    setTimeout(() => el.querySelectorAll(".kpi-value, .mini-stats b, .ring-center b, .rank .ct, .campaign-stat strong").forEach(countUp), 120 + (Number(el.style.getPropertyValue("--i")) || 0) * 70);
+  }), { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+  targets.forEach((el) => io.observe(el));
+  // 안전장치: 관찰 신호가 늦어도 화면 안 요소는 1.5초 안에 보이게 합니다.
+  setTimeout(() => targets.forEach((el) => { if (!el.classList.contains("in") && el.getBoundingClientRect().top < innerHeight) { el.classList.add("in"); io.unobserve(el); el.querySelectorAll(".kpi-value, .mini-stats b, .ring-center b").forEach(countUp); } }), 1500);
+}
+addEventListener("scroll", () => document.body.classList.toggle("scrolled", scrollY > 8), { passive: true });
+document.addEventListener("click", async (e) => {
+  const b = e.target.closest("#shareBtn"); if (!b) return;
+  const url = location.href.split("#")[0];
+  try { if (navigator.share && matchMedia("(max-width:820px)").matches) await navigator.share({ title: document.title, url }); else { await navigator.clipboard.writeText(url); b.dataset.done = "1"; b.textContent = "링크 복사됨 ✓"; setTimeout(() => { b.textContent = "링크 복사"; delete b.dataset.done; }, 1800); } } catch {}
+});
 
 (async () => {
   try {
@@ -218,6 +291,7 @@ function renderAds(shop, ads) {
     if (page === "index") renderIndex(shop, ads);
     else if (page === "shop") renderShop(shop);
     else if (page === "ads") renderAds(shop, ads);
+    animate();
     if (location.hash) requestAnimationFrame(() => document.querySelector(location.hash)?.scrollIntoView({ behavior: "instant", block: "start" }));
   } catch (e) {
     console.error(e);
