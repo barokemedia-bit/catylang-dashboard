@@ -13,8 +13,8 @@ def head(title):
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f3f0e9"><meta name="robots" content="noindex">
   <title>{title}</title>
-  <meta name="description" content="캐티랭 광고·쇼핑몰 운영 현황 — 매일 09~23시 자동 갱신">
-  <meta property="og:title" content="{title}"><meta property="og:description" content="캐티랭 광고·쇼핑몰 운영 현황 — 매일 09~23시 자동 갱신">
+  <meta name="description" content="캐티랭 광고·쇼핑몰 운영 현황 — 매일 12시·18시 자동 갱신">
+  <meta property="og:title" content="{title}"><meta property="og:description" content="캐티랭 광고·쇼핑몰 운영 현황 — 매일 12시·18시 자동 갱신">
   <meta property="og:type" content="website"><meta property="og:image" content="https://barokemedia-bit.github.io/catylang-dashboard/og.jpg">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231a1814'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='36' fill='%23c9a878' text-anchor='middle'%3EC%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -45,7 +45,7 @@ def hero(eyebrow, h1):
     </div>
     <aside class="hero-side">
       <span id="statusBadge" class="badge waiting"><i></i><span>확인 중</span></span>
-      <dl><div><dt>분석 범위</dt><dd id="period">—</dd></div><div><dt>마지막 업데이트</dt><dd id="updatedAt">—</dd></div><div><dt>자동 갱신</dt><dd>매일 09–23시 · 2시간 간격 (KST)</dd></div></dl>
+      <dl><div><dt>분석 범위</dt><dd id="period">—</dd></div><div><dt>마지막 업데이트</dt><dd id="updatedAt">—</dd></div><div><dt>자동 갱신</dt><dd>매일 12시 · 18시 (KST)</dd></div></dl>
     </aside>
   </section>'''
 
