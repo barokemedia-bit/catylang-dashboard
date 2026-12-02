@@ -1,30 +1,7 @@
-const labels={visitors:"방문자",sessions:"세션",views:"상품 조회",carts:"장바구니",purchases:"구매",signups:"회원가입"};
-const safe=(v)=>v===null||v===undefined||v===""?"확인 전":typeof v==="number"?v.toLocaleString("ko-KR"):v;
-const emptyList=(el,text="첫 갱신 후 표시됩니다.")=>el.innerHTML=`<li class="empty">${text}</li>`;
-const numberOf=(v)=>Number(String(v??"").replace(/[^0-9.]/g,""))||0;
-const metricValue=(v)=>{const s=safe(v);const m=String(s).match(/^([^()]+)\s*\(([^)]+)\)$/);return m?`<strong>${m[1].trim()}</strong><small>${m[2]}</small>`:`<strong>${s}</strong>`};
-const ranked=(id,items)=>{const el=document.getElementById(id);if(!items?.length)return emptyList(el,"수집된 상품 데이터가 없습니다.");const top=Math.max(...items.map(x=>numberOf(x.count)),1);el.innerHTML=items.slice(0,5).map((x,i)=>`<li><span class="rank">0${i+1}</span><span>${x.name}</span><span class="count">${safe(x.count)}</span><i class="rank-bar" style="width:${Math.max(5,numberOf(x.count)/top*72)}%"></i></li>`).join("")};
-const render=async()=>{
-  const data=await fetch(`./data.json?ts=${Date.now()}`,{cache:"no-store"}).then(r=>r.json());
-  document.getElementById("updatedAt").textContent=data.updatedAt;
-  document.getElementById("period").textContent=data.period;
-  document.getElementById("conclusion").textContent=data.conclusion;
-  const badge=document.getElementById("statusBadge"); badge.className=`badge ${data.status||"waiting"}`; badge.lastChild.textContent=data.statusLabel;
-  document.getElementById("metrics").innerHTML=Object.entries(labels).map(([key,label])=>`<article class="metric"><span>${label}</span><div>${metricValue(data.metrics?.[key])}</div></article>`).join("");
-  const stages=[["방문",data.metrics?.visitors],["상품 조회",data.metrics?.views],["장바구니",data.metrics?.carts],["구매",data.metrics?.purchases]];
-  document.getElementById("funnel").innerHTML=stages.map(([label,value])=>`<div class="funnel-step"><span>${label}</span><div>${metricValue(value)}</div></div>`).join("");
-  ranked("topProducts",data.topProducts); ranked("cartProducts",data.cartProducts); ranked("coViewedProducts",data.coViewedProducts);
-  const sourceBars=document.getElementById("sourceBars");
-  const sources=(data.journeys||[]).map(x=>({name:(x.source||"확인 불가").replace(/\s+\d+(?:\.\d+)?세션.*/,""),count:numberOf(x.source)})).filter(x=>x.count>0).slice(0,4);
-  if(sourceBars){const max=Math.max(...sources.map(x=>x.count),1);sourceBars.innerHTML=sources.length?sources.map(x=>`<div class="bar-row"><label>${x.name}</label><strong>${x.count}</strong><div class="bar-track"><div class="bar-fill" style="width:${x.count/max*100}%"></div></div></div>`).join(""):`<p class="empty">유입 데이터가 아직 없습니다.</p>`}
-  const journeys=document.getElementById("journeys");
-  journeys.innerHTML=data.journeys?.length?data.journeys.slice(0,5).map(x=>`<tr><td>${x.source||"-"}</td><td>${x.first||"-"}</td><td>${x.next||"-"}</td><td>${x.cart||"-"}</td><td>${x.end||"-"}</td></tr>`).join(""):`<tr><td colspan="5" class="empty">첫 갱신 후 대표 상품 경로가 표시됩니다.</td></tr>`;
-  const issues=document.getElementById("issues");
-  issues.innerHTML=data.issues?.length?data.issues.map(x=>`<div class="issue"><span class="dot"></span><span>${x.title}</span><small>${x.level||""}</small></div>`).join(""):`<p class="empty">확인된 이슈가 아직 없습니다.</p>`;
-  document.getElementById("actions").innerHTML=(data.actions||[]).slice(0,3).map(x=>`<li>${x}</li>`).join("");
-};
-const won=(v)=>`${Math.round(v||0).toLocaleString("ko-KR")}원`;
-const compactWon=(v)=>v>=10000?`${(v/10000).toFixed(v>=1000000?0:1)}만 원`:won(v);
+/* CATYLANG Operations Dashboard — data.json(쇼핑몰) + ads-data.json(광고)을 읽어 페이지별로 그립니다. */
+const MONTHLY_BUDGET = 1500000; // 월 광고 예산(원)
+
+// ================= 이미지 매핑 (정기 갱신 시 이 블록만 수정) =================
 // Drive에 실제 파일이 내려온 소재만 등록합니다. 새 이미지가 동기화되면 이 목록이 자동으로 확장됩니다.
 const creativeImages={
   onemile_old:"./img-onemile_old.jpg",
@@ -57,44 +34,193 @@ const campaignFallbackImages={
   // Drive 광고 소재가 없어 동일 상품(아르젠토 세이블 퍼 봄버 자켓) 상세페이지 대표 이미지를 사용합니다.
   "세이블 봄버 DM":"./img-sable-bomber.jpg"
 };
-const campaignVisual=(campaign,creatives)=>{
-  const related=(creatives||[]).filter(x=>x.product===campaign.product);
-  const available=related.filter(x=>creativeImages[x.img]);
-  const resolved=available.length
-    ? available.map(x=>({src:creativeImages[x.img],name:x.name}))
+// ============================================================================
+
+const $ = (id) => document.getElementById(id);
+const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const safe = (v) => v === null || v === undefined || v === "" ? "확인 전" : typeof v === "number" ? v.toLocaleString("ko-KR") : v;
+const num = (v) => { const m = String(v ?? "").replace(/,/g, "").match(/-?\d+(?:\.\d+)?/); return m ? Number(m[0]) : null; };
+const known = (v) => num(v) !== null && !/확인 불가|확인 전|수집 안 됨/.test(String(v));
+const fmt = (n) => Math.round(n).toLocaleString("ko-KR");
+const won = (v) => `${fmt(v || 0)}원`;
+const man = (v) => v >= 10000 ? `${(v / 10000).toFixed(v >= 1000000 ? 0 : 1).replace(/\.0$/, "")}만 원` : won(v);
+const pct = (a, b, d = 1) => (b ? (a / b * 100).toFixed(d) : "0") + "%";
+// "1,004명" → 1,004<small>명</small>
+const bigValue = (v) => { const s = String(safe(v)); const m = s.match(/^([\d,.\-]+)\s*(.*)$/); return m ? `${esc(m[1])}${m[2] ? `<small>${esc(m[2])}</small>` : ""}` : esc(s); };
+const kpi = (label, value, sub = "", tag = "", dark = false) =>
+  `<article class="kpi${dark ? " dark" : ""}"><span class="kpi-label">${esc(label)}${tag ? `<em>${esc(tag)}</em>` : ""}</span><div class="kpi-value">${value}</div>${sub ? `<span class="kpi-sub">${sub}</span>` : ""}</article>`;
+const getJSON = (f) => fetch(`./${f}?ts=${Date.now()}`, { cache: "no-store" }).then((r) => { if (!r.ok) throw new Error(f); return r.json(); });
+const krDate = (d) => { const t = new Date(`${d}T00:00:00+09:00`); return `${t.getMonth() + 1}월 ${t.getDate()}일 (${"일월화수목금토"[t.getDay()]})`; };
+const page = document.body.dataset.page;
+
+function setHeader(shop, lede) {
+  $("updatedAt").textContent = shop.updatedAt || "—";
+  $("period").textContent = shop.period || "—";
+  if (lede) $("conclusion").textContent = lede;
+  const b = $("statusBadge");
+  b.className = `badge ${shop.status || "waiting"}`;
+  b.querySelector("span").textContent = shop.statusLabel || "확인 중";
+}
+
+function ranked(id, items) {
+  const el = $(id); if (!el) return;
+  if (!items?.length) { el.innerHTML = `<li class="empty">연결 집계가 확인되면 표시됩니다.</li>`; return; }
+  const top = Math.max(...items.map((x) => num(x.count) || 0), 1);
+  el.innerHTML = items.slice(0, 6).map((x, i) =>
+    `<li><span class="no">${String(i + 1).padStart(2, "0")}</span><span class="nm" title="${esc(x.name)}">${esc(x.name)}</span><span class="ct">${esc(safe(x.count))}</span><span class="bar"><i style="width:${Math.max(4, (num(x.count) || 0) / top * 100)}%"></i></span></li>`).join("");
+}
+
+function renderActions(shop) {
+  const el = $("actions"); if (!el) return;
+  el.innerHTML = (shop.actions || []).length ? shop.actions.slice(0, 4).map((x) => `<li>${esc(x)}</li>`).join("") : `<li class="empty">오늘 할 일이 아직 없습니다.</li>`;
+}
+
+function renderNotes(ads, limit) {
+  const el = $("adNotes"); if (!el) return;
+  const notes = (ads.notes || []).slice(-limit);
+  el.innerHTML = notes.length ? notes.map((x) => {
+    if (x.kind === "comment") return `<div class="note summary"><span class="tag">요약</span><span>${esc(x.text)}</span></div>`;
+    const lv = x.level === "bad" ? ["bad", "확인 필요"] : x.level === "warn" ? ["warn", "주의"] : ["", "참고"];
+    return `<div class="note"><span class="tag ${lv[0]}">${lv[1]}</span><span>${esc(x.text)}</span></div>`;
+  }).join("") : `<p class="empty">확인할 메모가 없습니다.</p>`;
+}
+
+function adContext(ads) {
+  const daily = ads.daily || [];
+  const today = daily.at(-1) || {};
+  const month = (today.day || "").slice(0, 7);
+  const monthRows = daily.filter((x) => x.day.startsWith(month));
+  const sum = (k) => monthRows.reduce((a, x) => a + (x[k] || 0), 0);
+  const active = (ads.campaigns || []).filter((x) => x.status === "진행중");
+  const remaining = active.reduce((a, x) => a + (x.planned || 0), 0);
+  return { today, month, monthNo: Number(month.slice(5)) || "", monthSpend: sum("spend"), monthDm: sum("dm"), monthLpv: sum("lpv"), active, remaining };
+}
+
+/* ---------------- 요약 ---------------- */
+function renderIndex(shop, ads) {
+  const c = adContext(ads), t = c.today, m = shop.metrics || {};
+  if (t.day) $("todayLabel").textContent = `TODAY · ${krDate(t.day)}`;
+  setHeader(shop, `오늘 광고 ${won(t.spend)}으로 사이트 방문 ${t.lpv ?? 0}회 · DM ${t.dm ?? 0}건을 만들었고, 이번 주 쇼핑몰 누적 방문자는 ${safe(m.visitors)}, 장바구니는 ${safe(m.carts)}입니다.`);
+  
+  $("overviewMetrics").innerHTML = [
+    kpi("이번 주 방문자", bigValue(m.visitors), known(m.sessions) ? `세션 <b>${esc(m.sessions)}</b>` : "", "GA4", true),
+    kpi("오늘 광고비", `${man(t.spend || 0).replace(/(만 원|원)$/, "<small>$1</small>")}`, `${krDate(t.day || "")} · ${c.monthNo}월 누적 <b>${man(c.monthSpend)}</b>`, "META"),
+    kpi("오늘 DM 문의", `${t.dm ?? 0}<small>건</small>`, `${c.monthNo}월 누적 <b>${c.monthDm}건</b>`, "광고 응답"),
+    kpi("이번 주 장바구니", bigValue(m.carts), `구매 <b>${esc(safe(m.purchases))}</b>${known(m.views) && known(m.carts) ? ` · 조회 대비 <b>${pct(num(m.carts), num(m.views))}</b>` : ""}`, "GA4"),
+  ].join("");
+  $("adHomeSummary").textContent = `오늘 ${man(t.spend || 0)}을 써서 노출 ${fmt(t.impressions || 0)}회, 사이트 방문 ${t.lpv ?? 0}회, DM ${t.dm ?? 0}건이 나왔습니다. 현재 진행 중인 광고는 ${c.active.length}개입니다.`;
+  $("shopHomeSummary").textContent = `이번 주 방문자 ${safe(m.visitors)}, 세션 ${safe(m.sessions)}이 기록됐습니다. 수치는 월요일 00:00부터 누적되며 매주 월요일에 초기화됩니다.`;
+  $("adHomeStats").innerHTML = [["광고비", man(t.spend || 0)], ["사이트 방문", `${t.lpv ?? 0}회`], ["DM", `${t.dm ?? 0}건`], ["진행 광고", `${c.active.length}개`]].map((x) => `<div><span>${x[0]}</span><b>${esc(x[1])}</b></div>`).join("");
+  $("shopHomeStats").innerHTML = [["방문자", m.visitors], ["상품 조회", m.views], ["장바구니", m.carts], ["구매", m.purchases]].map((x) => `<div><span>${x[0]}</span><b>${esc(safe(x[1]))}</b></div>`).join("");
+  renderActions(shop);
+  renderNotes(ads, 4);
+}
+
+/* ---------------- 쇼핑몰 ---------------- */
+function renderShop(shop) {
+  setHeader(shop, shop.conclusion);
+  const m = shop.metrics || {}, n = (k) => num(m[k]);
+  const ratio = (a, b, label) => known(m[a]) && known(m[b]) && n(b) ? `${label} <b>${pct(n(a), n(b), 2).replace(/\.?0+%$/, "%")}</b>` : "";
+  $("metrics").innerHTML = [
+    kpi("방문자", bigValue(m.visitors), known(m.visitors) && known(m.sessions) && n("visitors") ? `1인당 세션 <b>${(n("sessions") / n("visitors")).toFixed(2)}</b>` : "", "", true),
+    kpi("세션", bigValue(m.sessions), "이번 주 누적"),
+    kpi("상품 조회", bigValue(m.views), known(m.views) && n("visitors") ? `방문자당 <b>${(n("views") / n("visitors")).toFixed(1)}회</b>` : ""),
+    kpi("장바구니", bigValue(m.carts), ratio("carts", "views", "조회 대비")),
+    kpi("구매", bigValue(m.purchases), ratio("purchases", "carts", "장바구니 대비")),
+    kpi("회원가입", bigValue(m.signups), ratio("signups", "visitors", "방문자 대비")),
+  ].join("");
+
+  const stages = [["방문", "visitors"], ["상품 조회", "views"], ["장바구니", "carts"], ["구매", "purchases"]];
+  const max = Math.max(...stages.map(([, k]) => n(k) || 0), 1);
+  $("funnel").innerHTML = stages.map(([label, k], i) => {
+    const val = n(k) || 0, prev = i ? n(stages[i - 1][1]) : null;
+    const w = known(m[k]) ? Math.max(Math.sqrt(val / max) * 100, 0) : 0;
+    const rate = i && known(m[k]) && prev ? (val / prev * 100) : null;
+    const rateHtml = i === 1 && known(m[k]) && prev ? `<div class="f-rate"><b>${(val / prev).toFixed(1)}회</b>방문자당 조회</div>` : i === 0 ? `<div class="f-rate"><b>기준</b>100%</div>` : rate === null ? `<div class="f-rate"><b>—</b>확인 불가</div>` : `<div class="f-rate${rate < 5 ? " low" : ""}"><b>${rate.toFixed(rate < 10 ? 1 : 0)}%</b>이전 단계 대비</div>`;
+    return `<div class="f-row"><span class="lbl">${label}</span><div class="f-track"><div class="f-fill" style="width:${w}%">${esc(safe(m[k]))}</div></div>${rateHtml}</div>`;
+  }).join("");
+
+  const sources = (shop.journeys || []).map((x) => ({ name: (x.source || "").replace(/\s+[\d,]+(?:\.\d+)?\s*세션.*/, ""), count: num(x.source) })).filter((x) => x.count > 0);
+  const smax = Math.max(...sources.map((x) => x.count), 1), stot = sources.reduce((a, x) => a + x.count, 0);
+  $("sourceBars").innerHTML = sources.length ? sources.slice(0, 5).map((x) => `<div class="src"><span>${esc(x.name)}</span><b>${fmt(x.count)}세션 <small style="color:var(--muted);font-weight:500">${pct(x.count, stot, 0)}</small></b><span class="bar"><i style="width:${x.count / smax * 100}%"></i></span></div>`).join("") : `<p class="empty">유입 데이터가 아직 없습니다.</p>`;
+
+  ranked("topProducts", shop.topProducts); ranked("cartProducts", shop.cartProducts); ranked("coViewedProducts", shop.coViewedProducts);
+
+  const strip = (s) => String(s || "-").replace(/^상위 페이지\(집계\):\s*/, "");
+  $("journeys").innerHTML = (shop.journeys || []).length ? shop.journeys.slice(0, 5).map((x) =>
+    `<div class="j-row"><div><small>유입</small>${esc(x.source || "-")}</div><div><small>상위 페이지 (독립 집계)</small>${esc(strip(x.first))}</div><div><small>장바구니</small>${esc(x.cart || "-")}</div><div><small>이탈 신호</small><span class="end">${esc(x.end || "-")}</span></div></div>`).join("") : `<p class="empty">첫 갱신 후 표시됩니다.</p>`;
+
+  $("issues").innerHTML = (shop.issues || []).length ? shop.issues.map((x) => {
+    const lv = x.level === "높음" ? "bad" : x.level === "중간" ? "warn" : "";
+    return `<div class="issue"><span>${esc(x.title)}</span><span class="tag ${lv}">${esc(x.level || "참고")}</span></div>`;
+  }).join("") : `<p class="empty">확인된 이슈가 없습니다.</p>`;
+  renderActions(shop);
+}
+
+/* ---------------- 광고 ---------------- */
+function campaignVisual(campaign, creatives) {
+  const related = (creatives || []).filter((x) => x.product === campaign.product);
+  const available = related.filter((x) => creativeImages[x.img]);
+  const resolved = available.length
+    ? available.map((x) => ({ src: creativeImages[x.img], name: x.name }))
     : campaignFallbackImages[campaign.name]
-      ? [{src:campaignFallbackImages[campaign.name],name:`${campaign.product} 상품 이미지`}]
+      ? [{ src: campaignFallbackImages[campaign.name], name: `${campaign.product} 상품 이미지` }]
       : productFallbackImages[campaign.product]
-      ? [{src:productFallbackImages[campaign.product],name:`${campaign.product} 상품 이미지`}]
-      : [];
-  const images=resolved.map(x=>`<img src="${x.src}" alt="${x.name}" loading="lazy">`).join("");
+        ? [{ src: productFallbackImages[campaign.product], name: `${campaign.product} 상품 이미지` }]
+        : [];
+  const images = resolved.map((x) => `<img src="${esc(x.src)}" alt="${esc(x.name)}" loading="lazy">`).join("");
   return resolved.length
-    ?`<figure class="campaign-thumb${resolved.length>1?" has-multiple":""}"><div class="creative-stack">${images}</div><figcaption>${resolved.length} CREATIVE${resolved.length===1?"":"S"}</figcaption></figure>`
-    :`<figure class="campaign-thumb campaign-placeholder" aria-label="${campaign.product} 기본 커버"><span>${campaign.product}</span><small>IMAGE PENDING</small></figure>`;
-};
-const renderAds=async()=>{
-  const [ads,shop]=await Promise.all([fetch(`./ads-data.json?ts=${Date.now()}`,{cache:"no-store"}).then(r=>r.json()),fetch(`./data.json?ts=${Date.now()}`,{cache:"no-store"}).then(r=>r.json())]);
-  const today=ads.daily.at(-1); const october=ads.daily.filter(x=>x.day.startsWith("2026-10"));
-  const monthSpend=october.reduce((a,x)=>a+x.spend,0); const revenue=october.reduce((a,x)=>a+x.revenue,0);
-  const active=ads.campaigns.filter(x=>x.status==="진행중"); const remaining=active.reduce((a,x)=>a+(x.planned||0),0); const projected=monthSpend+remaining; const budget=1500000;
-  document.getElementById("conclusion").textContent=`오늘 광고 ${won(today.spend)}으로 랜딩 ${today.lpv}회·DM ${today.dm}건을 만들었고, 쇼핑몰 이번 주 누적 방문자는 ${safe(shop.metrics.visitors)}입니다.`;
-  document.getElementById("overviewMetrics").innerHTML=[
-    ["이번 주 방문자",safe(shop.metrics.visitors),"GA4"],["오늘 광고비",compactWon(today.spend),"Meta Ads"],["오늘 DM 문의",`${today.dm}건`,"광고 응답"],["확인된 광고 매출",compactWon(revenue),`${ads.sales.length}건`]
-  ].map(x=>`<article class="overview-item"><span>${x[0]}</span><strong>${x[1]}</strong><small>${x[2]}</small></article>`).join("");
-  const shopHomeSummary=document.getElementById("shopHomeSummary"),adHomeSummary=document.getElementById("adHomeSummary");
-  const shopHomeStats=document.getElementById("shopHomeStats"),adHomeStats=document.getElementById("adHomeStats");
-  if(shopHomeSummary)shopHomeSummary.textContent=`이번 주 ${safe(shop.metrics.visitors)}명이 ${safe(shop.metrics.sessions)}회 방문했습니다. 상품 조회·장바구니·구매는 월요일 00:00부터 누적되며 매주 월요일 리셋됩니다.`;
-  if(adHomeSummary)adHomeSummary.textContent=`오늘 ${compactWon(today.spend)}을 사용해 사이트 방문 ${today.lpv}회와 DM 문의 ${today.dm}건이 발생했습니다.`;
-  if(shopHomeStats)shopHomeStats.innerHTML=[["방문자",safe(shop.metrics.visitors)],["상품 조회",safe(shop.metrics.views)],["장바구니",safe(shop.metrics.carts)],["구매",safe(shop.metrics.purchases)]].map(x=>`<div><span>${x[0]}</span><b>${x[1]}</b></div>`).join("");
-  if(adHomeStats)adHomeStats.innerHTML=[["광고비",compactWon(today.spend)],["사이트 방문",`${today.lpv}회`],["장바구니",`${today.add_to_cart}건`],["DM",`${today.dm}건`]].map(x=>`<div><span>${x[0]}</span><b>${x[1]}</b></div>`).join("");
-  document.getElementById("adConclusion").textContent=`오늘 노출 ${today.impressions.toLocaleString("ko-KR")}회, 클릭 ${today.clicks}회, 사이트 방문 ${today.lpv}회가 발생했습니다. 광고로 확인된 누적 판매는 ${ads.sales.length}건입니다.`;
-  const adMetricItems=[["오늘 광고비",compactWon(today.spend),"META"],["노출",today.impressions.toLocaleString("ko-KR"),"오늘"],["클릭",today.clicks.toLocaleString("ko-KR"),"오늘"],["사이트 방문",today.lpv.toLocaleString("ko-KR"),"오늘"],["DM 문의",`${today.dm}건`,"오늘"],["회원가입",`${today.signup}명`,"오늘"]];
-  document.getElementById("adMetrics").innerHTML=adMetricItems.map(x=>`<article class="ad-metric"><span>${x[0]}</span><div><strong>${x[1]}</strong><small>${x[2]}</small></div></article>`).join("");
-  const trend=ads.daily.slice(-14),maxSpend=Math.max(...trend.map(x=>x.spend),1);
-  document.getElementById("adTrend").innerHTML=trend.map((x,i)=>`<div class="trend-day ${i===trend.length-1?"today":""}"><div class="trend-bar" title="${x.day} ${won(x.spend)}" style="height:${Math.max(2,x.spend/maxSpend*100)}%"></div><small>${x.day.slice(5).replace("-","/")}</small></div>`).join("");
-  document.getElementById("adBudget").innerHTML=`<p class="budget-number">${compactWon(monthSpend)}</p><div class="budget-track"><div class="budget-used" style="width:${Math.min(100,monthSpend/budget*100)}%"></div></div><div class="budget-meta"><span>월 예산 ${compactWon(budget)}</span><span>남은 예정 ${compactWon(remaining)}</span></div><p class="budget-alert">현재 일정대로면 월말 예상 ${compactWon(projected)} · 예산 대비 ${projected>budget?"+":"−"}${compactWon(Math.abs(projected-budget))}</p>`;
-  document.getElementById("campaignList").innerHTML=active.map(x=>`<article class="campaign-row">${campaignVisual(x,ads.creatives)}<div class="campaign-name"><strong>${x.name}</strong><small>${x.product} · ${x.audience} · ${x.daily_budget.toLocaleString("ko-KR")}원/일</small></div><div class="campaign-stat"><span>광고비</span><strong>${compactWon(x.spend)}</strong></div><div class="campaign-stat"><span>클릭</span><strong>${x.clicks}</strong></div><div class="campaign-stat"><span>사이트 방문</span><strong>${x.lpv}</strong></div><div class="campaign-stat"><span>${x.kind==="DM"?"DM":"성과"}</span><strong>${x.kind==="DM"?x.dm:(x.signup||x.purchase||0)}</strong></div><span class="campaign-status">D-${x.days_left}</span></article>`).join("");
-  document.getElementById("adSales").innerHTML=ads.sales.length?ads.sales.slice().reverse().map(x=>`<div class="sales-item"><strong>${x.product}</strong><span>${x.route}</span><small>${x.date} · ${x.source}</small></div>`).join(""):`<p class="empty">확인된 광고 판매가 없습니다.</p>`;
-  document.getElementById("adNotes").innerHTML=ads.notes.slice(-4).map(x=>`<div class="note-item"><span class="note-level">${x.level==="bad"?"확인 필요":x.level==="warn"?"주의":"참고"}</span><span>${x.text}</span></div>`).join("");
-};
-render().then(renderAds).catch(()=>{document.getElementById("conclusion").textContent="리포트 데이터를 불러오지 못했습니다.";});
+    ? `<figure class="campaign-thumb${resolved.length > 1 ? " has-multiple" : ""}"><div class="creative-stack">${images}</div><figcaption>${resolved.length} CREATIVE${resolved.length === 1 ? "" : "S"}</figcaption></figure>`
+    : `<figure class="campaign-thumb campaign-placeholder" aria-label="${esc(campaign.product)} 기본 커버"><div><span>${esc(campaign.product)}</span><small>IMAGE PENDING</small></div></figure>`;
+}
+
+function renderAds(shop, ads) {
+  const c = adContext(ads), t = c.today;
+  setHeader(shop, `${krDate(t.day || "")} 광고비 ${won(t.spend)}으로 노출 ${fmt(t.impressions || 0)}회, 클릭 ${t.clicks ?? 0}회, 사이트 방문 ${t.lpv ?? 0}회가 나왔습니다. 광고로 확인된 누적 판매는 ${(ads.sales || []).length}건입니다.`);
+  $("period").textContent = `광고: ${krDate(t.day || "")} 하루 · ${c.monthNo}월 누적`;
+  const ctr = t.impressions ? pct(t.clicks, t.impressions, 2) : "—";
+  const cpc = t.clicks ? won(t.spend / t.clicks) : "—";
+  const cpv = t.lpv ? won(t.spend / t.lpv) : "—";
+  $("adMetrics").innerHTML = [
+    kpi("오늘 광고비", `${fmt(t.spend || 0)}<small>원</small>`, `${c.monthNo}월 누적 <b>${man(c.monthSpend)}</b>`, "META", true),
+    kpi("노출", `${fmt(t.impressions || 0)}<small>회</small>`, `도달 <b>${fmt(t.reach || 0)}명</b>`),
+    kpi("클릭", `${fmt(t.clicks || 0)}<small>회</small>`, `클릭률 <b>${ctr}</b> · 클릭당 <b>${cpc}</b>`),
+    kpi("사이트 방문", `${fmt(t.lpv || 0)}<small>회</small>`, `방문당 비용 <b>${cpv}</b>`),
+    kpi("DM 문의", `${t.dm ?? 0}<small>건</small>`, `${c.monthNo}월 누적 <b>${c.monthDm}건</b>`),
+    kpi("회원가입", `${t.signup ?? 0}<small>명</small>`, `장바구니 <b>${t.add_to_cart ?? 0}건</b> · 구매 <b>${t.purchase ?? 0}건</b>`),
+  ].join("");
+
+  const trend = (ads.daily || []).slice(-14), tmax = Math.max(...trend.map((x) => x.spend), 1);
+  $("adTrend").innerHTML = `<div class="trend">${trend.map((x, i) => `<div class="t-day${i === trend.length - 1 ? " today" : ""}"><div class="t-col"><div class="t-bar" title="${x.day} ${won(x.spend)} · DM ${x.dm}건" style="height:${Math.max(2, x.spend / tmax * 100)}%"><span class="t-val">${x.spend ? man(x.spend) : "0"}</span></div></div><small>${x.day.slice(5).replace("-", "/")}</small></div>`).join("")}</div>${trend.length < 14 ? `<p class="trend-note">이번 원본에는 ${trend.length}일치(${trend[0]?.day.slice(5).replace("-", "/")}~)만 들어 있습니다.</p>` : ""}`;
+
+  $("budgetTitle").textContent = `${c.monthNo}월 예산`;
+  const projected = c.monthSpend + c.remaining, used = Math.min(1, c.monthSpend / MONTHLY_BUDGET), planned = Math.min(1, projected / MONTHLY_BUDGET);
+  const R = 62, L = 2 * Math.PI * R;
+  $("adBudget").innerHTML = `<div class="budget"><div class="ring"><svg width="150" height="150" viewBox="0 0 150 150"><circle cx="75" cy="75" r="${R}" fill="none" stroke="var(--surface-2)" stroke-width="14"/><circle cx="75" cy="75" r="${R}" fill="none" stroke="var(--accent-soft)" stroke-width="14" stroke-dasharray="${L * planned} ${L}" stroke-linecap="round"/><circle cx="75" cy="75" r="${R}" fill="none" stroke="var(--accent)" stroke-width="14" stroke-dasharray="${L * used} ${L}" stroke-linecap="round"/></svg><div class="ring-center"><div><b>${Math.round(projected / MONTHLY_BUDGET * 100)}%</b><span>월말 예상</span></div></div></div><dl><div><dt>집행</dt><dd>${man(c.monthSpend)}</dd></div><div><dt>진행 광고 남은 예정</dt><dd>${man(c.remaining)}</dd></div><div><dt>월말 예상</dt><dd>${man(projected)}</dd></div><div><dt>월 예산</dt><dd>${man(MONTHLY_BUDGET)}</dd></div></dl></div><p class="budget-alert${projected > MONTHLY_BUDGET ? " over" : ""}">${projected > MONTHLY_BUDGET ? `예산보다 ${man(projected - MONTHLY_BUDGET)} 초과 예상` : `예산 안에서 ${man(MONTHLY_BUDGET - projected)} 여유`}</p>`;
+
+  $("campaignCount").textContent = c.active.length;
+  const todayMs = new Date(`${t.day}T00:00:00+09:00`).getTime();
+  $("campaignList").innerHTML = c.active.length ? c.active.map((x) => {
+    const issue = (ads.creatives || []).some((cr) => cr.product === x.product && cr.status === "진행중" && /이슈|문제/.test(cr.detail || ""));
+    const s = new Date(`${x.start}T00:00:00+09:00`).getTime(), e = new Date(`${x.end}T00:00:00+09:00`).getTime();
+    const prog = e > s ? Math.min(1, Math.max(0, (todayMs - s) / (e - s))) : 0;
+    const result = x.kind === "DM" ? ["DM", x.dm] : ["성과", x.signup || x.purchase || 0];
+    return `<article class="campaign-row">${campaignVisual(x, ads.creatives)}<div class="campaign-body"><div class="campaign-top"><div class="campaign-name"><strong>${esc(x.name)}</strong><small>${esc(x.product)} · ${esc(x.audience)} · 하루 ${man(x.daily_budget)}</small></div><span class="campaign-status${issue ? " issue" : ""}">${issue ? "검토 이슈" : `D-${x.days_left}`}</span></div><div class="campaign-progress"><i style="width:${prog * 100}%"></i></div><div class="campaign-meta"><span>${x.start.slice(5).replace("-", "/")} 시작</span><span>${x.end.slice(5).replace("-", "/")} 종료 · 예정 ${man(x.planned || 0)}</span></div><div class="campaign-stats"><div class="campaign-stat"><span>광고비</span><strong>${man(x.spend || 0)}</strong></div><div class="campaign-stat"><span>클릭</span><strong>${x.clicks ?? 0}</strong></div><div class="campaign-stat"><span>사이트 방문</span><strong>${x.lpv ?? 0}</strong></div><div class="campaign-stat"><span>${result[0]}</span><strong>${result[1] ?? 0}</strong></div></div></div></article>`;
+  }).join("") : `<p class="empty">진행 중인 광고가 없습니다.</p>`;
+
+  $("adSales").innerHTML = (ads.sales || []).length ? ads.sales.slice().reverse().map((x) => `<div class="sale"><span class="n">${esc(x.no ?? "")}</span><strong>${esc(x.product)}</strong><span>${esc(x.route)} · ${esc(x.date)} · ${esc(x.source)}</span></div>`).join("") : `<p class="empty">확인된 광고 판매가 없습니다.</p>`;
+  renderNotes(ads, 5);
+}
+
+(async () => {
+  try {
+    const [shop, ads] = await Promise.all([getJSON("data.json"), getJSON("ads-data.json")]);
+    if (page === "index") renderIndex(shop, ads);
+    else if (page === "shop") renderShop(shop);
+    else if (page === "ads") renderAds(shop, ads);
+    if (location.hash) requestAnimationFrame(() => document.querySelector(location.hash)?.scrollIntoView({ behavior: "instant", block: "start" }));
+  } catch (e) {
+    console.error(e);
+    const el = $("conclusion"); if (el) el.textContent = "리포트 데이터를 불러오지 못했습니다.";
+  }
+})();
