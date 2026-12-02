@@ -1,0 +1,67 @@
+{
+ "updatedAt": "2026-12-02 16:40 KST",
+ "source": "Meta Ads 광고 계정 (실제 게재 소재)",
+ "rule": "ACTIVE·PENDING_REVIEW 광고 전부, WITH_ISSUES는 같은 캠페인에 그 광고를 대신하는 새 버전이 없을 때만 표시",
+ "campaigns": {
+  "120251002062430238": {
+   "headline": "자켓 한 벌 샀는데, 두 벌 생긴 기분이에요 🤎",
+   "offer": "정가 178만 원 → 89만 원 (50%) · S·M만 남음",
+   "cta": "쇼핑하기 → 토프 리버시블 후양 자켓 상세페이지",
+   "images": [
+    "./creatives/cr-1202-huyang-1.jpg",
+    "./creatives/cr-1202-huyang-2.jpg",
+    "./creatives/cr-1202-huyang-3.jpg",
+    "./creatives/cr-1202-huyang-4.jpg",
+    "./creatives/cr-1202-huyang-5.jpg"
+   ],
+   "ads": [
+    {
+     "name": "신규 고객 · 캐러셀 5장",
+     "format": "캐러셀",
+     "status": "ACTIVE"
+    },
+    {
+     "name": "기존 고객 · 캐러셀 5장",
+     "format": "캐러셀",
+     "status": "ACTIVE"
+    },
+    {
+     "name": "신규 고객 · 릴스 영상",
+     "format": "릴스",
+     "status": "ACTIVE"
+    },
+    {
+     "name": "기존 고객 · 릴스 영상",
+     "format": "릴스",
+     "status": "ACTIVE"
+    }
+   ]
+  },
+  "120251403330890238": {
+   "headline": "문의도 많고, 인기도 많은 화이트 고트 캐시미어 퍼 🤍",
+   "offer": "퓨어 화이트 퍼 + 아이보리 립 니트 트리밍",
+   "cta": "메시지 보내기 → 인스타그램 DM",
+   "images": [
+    "./creatives/cr-1202-brina-1.jpg",
+    "./creatives/cr-1202-brina-2.jpg",
+    "./creatives/cr-1202-brina-3.jpg",
+    "./creatives/cr-1202-brina-4.jpg",
+    "./creatives/cr-1202-brina-5.jpg",
+    "./creatives/cr-1202-brina-6.jpg",
+    "./creatives/cr-1202-brina-7.jpg"
+   ],
+   "ads": [
+    {
+     "name": "신규 고객 · 게시물 7장",
+     "format": "캐러셀",
+     "status": "ACTIVE"
+    },
+    {
+     "name": "기존 고객 · 게시물 v2",
+     "format": "캐러셀",
+     "status": "PENDING_REVIEW"
+    }
+   ]
+  }
+ }
+}
