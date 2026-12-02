@@ -44,6 +44,9 @@ const productFallbackImages={
   "카스타냐 밍크":"./img-castana-mink.jpg"
 };
 const campaignFallbackImages={
+  // 광고 소재 파일이 없어 동일 상품 상세페이지의 대표 이미지를 사용합니다.
+  "DM · 브리나 화이트 고트 캐시미어 퍼":"./img-brina-product.jpg",
+  "상품페이지 · 후양 리버시블":"./img-huyang-product.jpg",
   // Drive 광고 소재가 없어 동일 상품(카스타냐 브라운 밍크 롱코트) 상세페이지 대표 이미지를 사용합니다.
   "카스타냐 밍크 롱코트 상품링크":"./img-castana-mink.jpg",
   // Drive 광고 소재가 없어 동일 상품(크레마 세이블 퍼 캐시미어 케이프) 상세페이지 대표 이미지를 사용합니다.
