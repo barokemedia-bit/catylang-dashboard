@@ -191,9 +191,11 @@ function renderGlossary() {
 }
 
 /* ---------------- 광고 ---------------- */
+const liveImages = (set) => (set?.creatives || []).flatMap((c) => c.images || []);
 function campaignVisual(campaign, creatives, live) {
   const liveSet = live?.campaigns?.[campaign.id];
-  if (liveSet?.images?.length) return `<figure class="campaign-thumb live"><div class="creative-stack"><img src="${esc(liveSet.images[0])}" alt="${esc(campaign.name)} 실제 광고 소재" loading="lazy" data-zoom="${esc(campaign.id)}" data-idx="0"></div><figcaption>LIVE · ${liveSet.images.length}장</figcaption></figure>`;
+  const all = liveImages(liveSet);
+  if (all.length) return `<figure class="campaign-thumb live"><div class="creative-stack"><img src="${esc(all[0])}" alt="${esc(campaign.name)} 실제 광고 소재" loading="lazy" data-zoom="${esc(campaign.id)}" data-idx="0"></div><figcaption>LIVE · 소재 ${liveSet.creatives.length}종</figcaption></figure>`;
   const related = (creatives || []).filter((x) => x.product === campaign.product);
   const available = related.filter((x) => creativeImages[x.img]);
   const resolved = available.length
@@ -243,7 +245,8 @@ function renderAds(shop, ads, live) {
     const result = x.kind === "DM" ? ["DM", x.dm] : ["성과", x.signup || x.purchase || 0];
     const ls = live?.campaigns?.[x.id];
     const ST = { ACTIVE: ["good", "게재 중"], PENDING_REVIEW: ["warn", "검토 중"], WITH_ISSUES: ["bad", "문제 있음"], PAUSED: ["", "일시중지"] };
-    const liveHtml = ls ? `<div class="creative-live"><p class="creative-copy">“${esc(ls.headline)}”<small>${esc(ls.offer || "")}${ls.cta ? ` · ${esc(ls.cta)}` : ""}</small></p><div class="creative-strip">${ls.images.map((src, k) => `<button type="button" class="strip-img" data-zoom="${esc(x.id)}" data-idx="${k}"><img src="${esc(src)}" alt="소재 ${k + 1}" loading="lazy"></button>`).join("")}</div><div class="ad-chips">${(ls.ads || []).map((a) => { const st = ST[a.status] || ["", a.status]; return `<span class="ad-chip"><i class="${st[0]}"></i>${esc(a.name)}<b class="tag ${st[0]}">${st[1]}</b></span>`; }).join("")}</div></div>` : "";
+    let off = 0;
+    const liveHtml = ls ? `<div class="creative-live"><p class="creative-copy">“${esc(ls.headline)}”<small>${esc(ls.offer || "")}${ls.cta ? ` · ${esc(ls.cta)}` : ""}</small></p><div class="creative-sets">${(ls.creatives || []).map((cr, n) => { const start = off; off += cr.images.length; return `<div class="creative-set"><div class="set-head"><b>소재 ${n + 1}</b><span>${esc(cr.label)} · ${esc(cr.detail || "")}</span></div><div class="creative-strip">${cr.images.map((src, k) => `<button type="button" class="strip-img${cr.video ? " video" : ""}" data-zoom="${esc(x.id)}" data-idx="${start + k}"><img src="${esc(src)}" alt="소재 ${n + 1}-${k + 1}" loading="lazy"></button>`).join("")}</div><div class="ad-chips">${(cr.audiences || []).map((a) => { const st = ST[a.status] || ["", a.status]; return `<span class="ad-chip"><i class="${st[0]}"></i>${esc(a.name)}<b class="tag ${st[0]}">${st[1]}</b></span>`; }).join("")}</div></div>`; }).join("")}</div></div>` : "";
     return `<article class="campaign-row${ls ? " has-live" : ""}">${campaignVisual(x, ads.creatives, live)}<div class="campaign-body"><div class="campaign-top"><div class="campaign-name"><strong>${esc(x.name)}</strong><small>${esc(x.product)} · ${esc(x.audience)} · 하루 ${man(x.daily_budget)}</small></div><span class="campaign-status${issue ? " issue" : ""}">${issue ? "검토 이슈" : `D-${x.days_left}`}</span></div><div class="campaign-progress"><i style="width:${prog * 100}%"></i></div><div class="campaign-meta"><span>${x.start.slice(5).replace("-", "/")} 시작</span><span>${x.end.slice(5).replace("-", "/")} 종료 · 예정 ${man(x.planned || 0)}</span></div><div class="campaign-stats"><div class="campaign-stat"><span>광고비</span><strong>${man(x.spend || 0)}</strong></div><div class="campaign-stat"><span>클릭</span><strong>${x.clicks ?? 0}</strong></div><div class="campaign-stat"><span>사이트 방문</span><strong>${x.lpv ?? 0}</strong></div><div class="campaign-stat"><span>${result[0]}</span><strong>${result[1] ?? 0}</strong></div></div>${liveHtml}</div></article>`;
   }).join("") : `<p class="empty">진행 중인 광고가 없습니다.</p>`;
 
@@ -254,7 +257,8 @@ function renderAds(shop, ads, live) {
 
 /* ---------------- 소재 크게 보기 ---------------- */
 function openLightbox(id, idx) {
-  const set = window.__live?.campaigns?.[id]; if (!set) return;
+  const raw = window.__live?.campaigns?.[id]; if (!raw) return;
+  const set = { headline: raw.headline, images: liveImages(raw) };
   let i = idx;
   const box = document.createElement("div");
   box.className = "lightbox";
