@@ -20,7 +20,7 @@ def head(title):
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Noto+Serif+KR:wght@500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=20261202f">
+  <link rel="stylesheet" href="./styles.css?v=20261202g">
 </head>'''
 
 
@@ -52,7 +52,7 @@ def hero(eyebrow, h1):
 
 FOOT = '''  <footer><p>GA4 · Microsoft Clarity · Meta Ads — 익명 집계 데이터만 표시합니다.</p><p>CATYLANG 운영팀 내부용</p></footer>
 </main>
-<script src="./app.js?v=20261202f"></script>
+<script src="./app.js?v=20261202g"></script>
 </body></html>
 '''
 
