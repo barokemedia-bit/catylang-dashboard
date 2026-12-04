@@ -32,7 +32,9 @@ const campaignFallbackImages={
   "게시물 홍보 · 세이블 머플러":"./img-sable-muffler.jpg",
   "세이블 머플러 상품링크":"./img-sable-muffler.jpg",
   // Drive 광고 소재가 없어 동일 상품(아르젠토 세이블 퍼 봄버 자켓) 상세페이지 대표 이미지를 사용합니다.
-  "세이블 봄버 DM":"./img-sable-bomber.jpg"
+  "세이블 봄버 DM":"./img-sable-bomber.jpg",
+  // Meta 광고 계정의 실제 게재 소재(캐러셀 첫 장)를 사용합니다.
+  "DM · 앤브라 세이블 카라 구스 베스트":"./creatives/cr-1204-anbra-1.jpg"
 };
 // ============================================================================
 

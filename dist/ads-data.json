@@ -32,18 +32,33 @@
     },
     {
       "day": "2026-12-03",
-      "spend": 47707,
-      "impressions": 3465,
-      "reach": 3135,
-      "clicks": 204,
-      "lpv": 165,
-      "view_content": 4,
+      "spend": 91287,
+      "impressions": 6077,
+      "reach": 5275,
+      "clicks": 355,
+      "lpv": 280,
+      "view_content": 46,
       "add_to_cart": 0,
       "checkout": 0,
       "purchase": 0,
       "revenue": 0,
       "signup": 0,
-      "dm": 4
+      "dm": 8
+    },
+    {
+      "day": "2026-12-04",
+      "spend": 31163,
+      "impressions": 2147,
+      "reach": 1914,
+      "clicks": 153,
+      "lpv": 125,
+      "view_content": 15,
+      "add_to_cart": 0,
+      "checkout": 0,
+      "purchase": 0,
+      "revenue": 0,
+      "signup": 0,
+      "dm": 1
     }
   ],
   "campaigns": [
@@ -56,14 +71,14 @@
       "status": "진행중",
       "start": "2026-11-05",
       "end": "2026-12-15",
-      "days_left": 13,
+      "days_left": 11,
       "daily_budget": 25000,
-      "planned": 300000,
-      "spend": 58392,
-      "impressions": 6024,
-      "clicks": 390,
-      "lpv": 372,
-      "dm": 1,
+      "planned": 275000,
+      "spend": 88312,
+      "impressions": 9191,
+      "clicks": 639,
+      "lpv": 607,
+      "dm": 2,
       "purchase": 0
     },
     {
@@ -75,14 +90,33 @@
       "status": "진행중",
       "start": "2026-12-02",
       "end": "2026-12-15",
-      "days_left": 13,
+      "days_left": 11,
       "daily_budget": 40000,
-      "planned": 480000,
-      "spend": 44358,
-      "impressions": 1670,
-      "clicks": 70,
-      "lpv": 3,
-      "dm": 4,
+      "planned": 440000,
+      "spend": 72871,
+      "impressions": 2629,
+      "clicks": 106,
+      "lpv": 7,
+      "dm": 7,
+      "purchase": 0
+    },
+    {
+      "id": "120251422493320238",
+      "name": "DM · 앤브라 세이블 카라 구스 베스트",
+      "product": "앤브라",
+      "kind": "DM",
+      "audience": "신규+기존",
+      "status": "진행중",
+      "start": "2026-12-03",
+      "end": "2026-12-06",
+      "days_left": 2,
+      "daily_budget": 40000,
+      "planned": 80000,
+      "spend": 16324,
+      "impressions": 634,
+      "clicks": 19,
+      "lpv": 1,
+      "dm": 1,
       "purchase": 0
     },
     {
@@ -106,6 +140,16 @@
     }
   ],
   "creatives": [
+    {
+      "id": "anbra_sable_collar_vest_dm",
+      "product": "앤브라",
+      "name": "앤브라 세이블 카라 구스다운 베스트 캐러셀",
+      "detail": "인스타 게시물 · 사진 9장 · 신규/기존 2종 · DM · 프리오더 (12/15 이태리 출발)",
+      "status": "진행중",
+      "ads": 2,
+      "img": "anbra",
+      "since": "2026-12-03"
+    },
     {
       "id": "brina_white_goat_dm",
       "product": "브리나",
@@ -267,22 +311,29 @@
     {
       "no": 1,
       "kind": "comment",
-      "date": "2026-12-03",
-      "text": "어제(12/02)\n· 광고비 55,043원 · DM 2건\n· 사이트 방문 210회 (클릭 256회)\n\n12월 누적 (12/3 18시까지)\n· 광고비 약 10.3만 원 · DM 9건 · 사이트 방문 375회\n· 오늘(12/3)만: 광고비 47,707원 · DM 4건 · 사이트 방문 165회\n\n볼 것\n· 후양 v4 문구 광고: 이번 달 사이트 방문 372회, 사이트 조회 1위(후양 자켓 431건)지만 장바구니·구매는 아직 없음\n· 브리나 DM 광고: 이번 달 광고비 4.4만 원 · DM 4건"
+      "date": "2026-12-04",
+      "text": "어제(12/03)\n· 광고비 91,287원 · DM 8건\n· 사이트 방문 280회 (클릭 355회)\n\n12월 누적 (12/4 12시까지)\n· 광고비 약 17.7만 원 · DM 14건 · 사이트 방문 615회\n· 오늘(12/4)만: 광고비 31,163원 · DM 1건 · 사이트 방문 125회\n\n볼 것\n· 후양 v4 문구 광고: 이번 달 사이트 방문 607회, 사이트 조회 1위(후양 자켓 696건)지만 장바구니 2건·구매 0건\n· 브리나 DM 광고: 이번 달 광고비 7.3만 원 · DM 7건\n· 앤브라 베스트 DM(12/3 저녁 시작): 광고비 1.6만 원 · DM 1건"
     },
     {
       "no": 2,
       "kind": "alert",
       "level": "warn",
-      "date": "2026-12-03",
+      "date": "2026-12-04",
       "text": "브리나 DM 기존고객용 첫 광고와 후양 예전 캐러셀 광고 2개가 ‘문제 있음’ 상태입니다. 둘 다 새 버전(브리나 v2, 후양 v4)이 게재 중이라 그대로 두면 됩니다."
     },
     {
       "no": 3,
       "kind": "alert",
       "level": "info",
-      "date": "2026-12-03",
-      "text": "12월 광고비 10.3만 원 + 남은 예정 78.0만 원 = 약 88만 원 (월 예산 150만 원의 59%)."
+      "date": "2026-12-04",
+      "text": "새 광고: ‘앤브라 세이블 카라 구스 베스트 DM’이 12/3 저녁에 시작됐습니다(신규·기존 2종, 하루 4만 원, 12/6까지)."
+    },
+    {
+      "no": 4,
+      "kind": "alert",
+      "level": "info",
+      "date": "2026-12-04",
+      "text": "12월 광고비 17.7만 원 + 남은 예정 79.5만 원 = 약 97만 원 (월 예산 150만 원의 65%)."
     }
   ]
 }
