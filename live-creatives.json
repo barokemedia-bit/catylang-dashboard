@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-05 12:00 KST",
+  "updatedAt": "2026-12-05 18:00 KST",
   "source": "Meta Ads 광고 계정 (실제 게재 소재)",
   "rule": "campaigns[id].creatives = 실제 소재(같은 이미지·영상을 쓰는 광고는 하나로 묶음). audiences = 그 소재를 쓰는 광고들(ACTIVE·PENDING_REVIEW 전부, WITH_ISSUES는 새 버전으로 대체되지 않았을 때만, PAUSED 제외).",
   "campaigns": {
