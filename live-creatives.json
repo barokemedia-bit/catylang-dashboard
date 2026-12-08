@@ -106,11 +106,11 @@
           "audiences": [
             {
               "name": "신규 고객",
-              "status": "ACTIVE"
+              "status": "WITH_ISSUES"
             },
             {
               "name": "기존 고객",
-              "status": "ACTIVE"
+              "status": "WITH_ISSUES"
             }
           ]
         }
