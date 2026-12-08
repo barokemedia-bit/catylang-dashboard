@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07 12:00 KST",
+  "updatedAt": "2026-12-08 12:00 KST",
   "source": "Meta Ads 광고 계정 (실제 게재 소재)",
   "rule": "campaigns[id].creatives = 실제 소재(같은 이미지·영상을 쓰는 광고는 하나로 묶음). audiences = 그 소재를 쓰는 광고들(ACTIVE·PENDING_REVIEW 전부, WITH_ISSUES는 새 버전으로 대체되지 않았을 때만, PAUSED 제외).",
   "campaigns": {
@@ -73,6 +73,43 @@
             },
             {
               "name": "기존 고객 (v2)",
+              "status": "ACTIVE"
+            }
+          ]
+        }
+      ]
+    },
+    "120251472805840238": {
+      "headline": "The Last Piece, 단 한 벌씩 🤍",
+      "offer": "시즌 마지막 컬렉션 · 한 벌씩 남은 13개 상품 최대 79% 할인",
+      "cta": "쇼핑하기 → 라이브 세일 상품목록",
+      "creatives": [
+        {
+          "label": "캐러셀",
+          "detail": "사진 14장",
+          "images": [
+            "./creatives/cr-1208-lastpiece-1.jpg",
+            "./creatives/cr-1208-lastpiece-2.jpg",
+            "./creatives/cr-1208-lastpiece-3.jpg",
+            "./creatives/cr-1208-lastpiece-4.jpg",
+            "./creatives/cr-1208-lastpiece-5.jpg",
+            "./creatives/cr-1208-lastpiece-6.jpg",
+            "./creatives/cr-1208-lastpiece-7.jpg",
+            "./creatives/cr-1208-lastpiece-8.jpg",
+            "./creatives/cr-1208-lastpiece-9.jpg",
+            "./creatives/cr-1208-lastpiece-10.jpg",
+            "./creatives/cr-1208-lastpiece-11.jpg",
+            "./creatives/cr-1208-lastpiece-12.jpg",
+            "./creatives/cr-1208-lastpiece-13.jpg",
+            "./creatives/cr-1208-lastpiece-14.jpg"
+          ],
+          "audiences": [
+            {
+              "name": "신규 고객",
+              "status": "ACTIVE"
+            },
+            {
+              "name": "기존 고객",
               "status": "ACTIVE"
             }
           ]
