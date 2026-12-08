@@ -33,6 +33,8 @@ const campaignFallbackImages={
   "세이블 머플러 상품링크":"./img-sable-muffler.jpg",
   // Drive 광고 소재가 없어 동일 상품(아르젠토 세이블 퍼 봄버 자켓) 상세페이지 대표 이미지를 사용합니다.
   "세이블 봄버 DM":"./img-sable-bomber.jpg",
+  // Meta 실제 게재 소재(The Last Piece 캐러셀 첫 장, 12/8 받음).
+  "상품페이지 · The Last Piece 시즌 마지막 컬렉션":"./creatives/cr-1208-lastpiece-1.jpg",
 };
 // ============================================================================
 
