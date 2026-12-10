@@ -23,6 +23,8 @@ const productFallbackImages={
 const campaignFallbackImages={
   // 광고 소재 파일이 없어 동일 상품 상세페이지의 대표 이미지를 사용합니다.
   "DM · 브리나 화이트 고트 캐시미어 퍼":"./img-brina-product.jpg",
+  // 12/9 시작 게시물 홍보: DM 광고와 같은 Meta 소재(캐러셀 첫 장)를 사용합니다.
+  "게시물 홍보 · 브리나 화이트 고트 캐시미어 퍼":"./creatives/cr-1202-brina-1.jpg",
   "상품페이지 · 후양 리버시블":"./img-huyang-product.jpg",
   // Drive 광고 소재가 없어 동일 상품(카스타냐 브라운 밍크 롱코트) 상세페이지 대표 이미지를 사용합니다.
   "카스타냐 밍크 롱코트 상품링크":"./img-castana-mink.jpg",

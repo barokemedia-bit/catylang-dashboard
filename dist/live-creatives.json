@@ -1,120 +1,146 @@
 {
-  "updatedAt": "2026-12-08 12:00 KST",
-  "source": "Meta Ads 광고 계정 (실제 게재 소재)",
-  "rule": "campaigns[id].creatives = 실제 소재(같은 이미지·영상을 쓰는 광고는 하나로 묶음). audiences = 그 소재를 쓰는 광고들(ACTIVE·PENDING_REVIEW 전부, WITH_ISSUES는 새 버전으로 대체되지 않았을 때만, PAUSED 제외).",
-  "campaigns": {
-    "120251002062430238": {
-      "headline": "자켓 한 벌 샀는데, 두 벌 생긴 기분이에요 🤎",
-      "offer": "정가 178만 원 → 89만 원 (50%) · S·M만 남음",
-      "cta": "쇼핑하기 → 토프 리버시블 후양 자켓 상세페이지",
-      "creatives": [
-        {
-          "label": "캐러셀",
-          "detail": "사진 5장",
-          "images": [
-            "./creatives/cr-1202-huyang-1.jpg",
-            "./creatives/cr-1202-huyang-2.jpg",
-            "./creatives/cr-1202-huyang-3.jpg",
-            "./creatives/cr-1202-huyang-4.jpg",
-            "./creatives/cr-1202-huyang-5.jpg"
-          ],
-          "audiences": [
-            {
-              "name": "신규 고객",
-              "status": "ACTIVE"
-            },
-            {
-              "name": "기존 고객",
-              "status": "ACTIVE"
-            }
-          ]
-        },
-        {
-          "label": "릴스",
-          "detail": "영상 · 표지 화면",
-          "video": true,
-          "images": [
-            "./creatives/cr-1202-huyang-reels.jpg"
-          ],
-          "audiences": [
-            {
-              "name": "신규 고객",
-              "status": "ACTIVE"
-            },
-            {
-              "name": "기존 고객",
-              "status": "ACTIVE"
-            }
-          ]
-        }
-      ]
+ "updatedAt": "2026-12-10 12:00 KST",
+ "source": "Meta Ads 광고 계정 (실제 게재 소재)",
+ "rule": "campaigns[id].creatives = 실제 소재(같은 이미지·영상을 쓰는 광고는 하나로 묶음). audiences = 그 소재를 쓰는 광고들(ACTIVE·PENDING_REVIEW 전부, WITH_ISSUES는 새 버전으로 대체되지 않았을 때만, PAUSED 제외).",
+ "campaigns": {
+  "120251002062430238": {
+   "headline": "자켓 한 벌 샀는데, 두 벌 생긴 기분이에요 🤎",
+   "offer": "정가 178만 원 → 89만 원 (50%) · S·M만 남음",
+   "cta": "쇼핑하기 → 토프 리버시블 후양 자켓 상세페이지",
+   "creatives": [
+    {
+     "label": "캐러셀",
+     "detail": "사진 5장",
+     "images": [
+      "./creatives/cr-1202-huyang-1.jpg",
+      "./creatives/cr-1202-huyang-2.jpg",
+      "./creatives/cr-1202-huyang-3.jpg",
+      "./creatives/cr-1202-huyang-4.jpg",
+      "./creatives/cr-1202-huyang-5.jpg"
+     ],
+     "audiences": [
+      {
+       "name": "신규 고객",
+       "status": "ACTIVE"
+      },
+      {
+       "name": "기존 고객",
+       "status": "ACTIVE"
+      }
+     ]
     },
-    "120251403330890238": {
-      "headline": "문의도 많고, 인기도 많은 화이트 고트 캐시미어 퍼 🤍",
-      "offer": "퓨어 화이트 퍼 + 아이보리 립 니트 트리밍",
-      "cta": "메시지 보내기 → 인스타그램 DM",
-      "creatives": [
-        {
-          "label": "캐러셀",
-          "detail": "사진 7장",
-          "images": [
-            "./creatives/cr-1202-brina-1.jpg",
-            "./creatives/cr-1202-brina-2.jpg",
-            "./creatives/cr-1202-brina-3.jpg",
-            "./creatives/cr-1202-brina-4.jpg",
-            "./creatives/cr-1202-brina-5.jpg",
-            "./creatives/cr-1202-brina-6.jpg",
-            "./creatives/cr-1202-brina-7.jpg"
-          ],
-          "audiences": [
-            {
-              "name": "신규 고객",
-              "status": "ACTIVE"
-            },
-            {
-              "name": "기존 고객 (v2)",
-              "status": "ACTIVE"
-            }
-          ]
-        }
-      ]
-    },
-    "120251472805840238": {
-      "headline": "The Last Piece, 단 한 벌씩 🤍",
-      "offer": "시즌 마지막 컬렉션 · 한 벌씩 남은 13개 상품 최대 79% 할인",
-      "cta": "쇼핑하기 → 라이브 세일 상품목록",
-      "creatives": [
-        {
-          "label": "캐러셀",
-          "detail": "사진 14장",
-          "images": [
-            "./creatives/cr-1208-lastpiece-1.jpg",
-            "./creatives/cr-1208-lastpiece-2.jpg",
-            "./creatives/cr-1208-lastpiece-3.jpg",
-            "./creatives/cr-1208-lastpiece-4.jpg",
-            "./creatives/cr-1208-lastpiece-5.jpg",
-            "./creatives/cr-1208-lastpiece-6.jpg",
-            "./creatives/cr-1208-lastpiece-7.jpg",
-            "./creatives/cr-1208-lastpiece-8.jpg",
-            "./creatives/cr-1208-lastpiece-9.jpg",
-            "./creatives/cr-1208-lastpiece-10.jpg",
-            "./creatives/cr-1208-lastpiece-11.jpg",
-            "./creatives/cr-1208-lastpiece-12.jpg",
-            "./creatives/cr-1208-lastpiece-13.jpg",
-            "./creatives/cr-1208-lastpiece-14.jpg"
-          ],
-          "audiences": [
-            {
-              "name": "신규 고객",
-              "status": "WITH_ISSUES"
-            },
-            {
-              "name": "기존 고객",
-              "status": "WITH_ISSUES"
-            }
-          ]
-        }
-      ]
+    {
+     "label": "릴스",
+     "detail": "영상 · 표지 화면",
+     "video": true,
+     "images": [
+      "./creatives/cr-1202-huyang-reels.jpg"
+     ],
+     "audiences": [
+      {
+       "name": "신규 고객",
+       "status": "ACTIVE"
+      },
+      {
+       "name": "기존 고객",
+       "status": "ACTIVE"
+      }
+     ]
     }
+   ]
+  },
+  "120251403330890238": {
+   "headline": "문의도 많고, 인기도 많은 화이트 고트 캐시미어 퍼 🤍",
+   "offer": "퓨어 화이트 퍼 + 아이보리 립 니트 트리밍",
+   "cta": "메시지 보내기 → 인스타그램 DM",
+   "creatives": [
+    {
+     "label": "캐러셀",
+     "detail": "사진 7장",
+     "images": [
+      "./creatives/cr-1202-brina-1.jpg",
+      "./creatives/cr-1202-brina-2.jpg",
+      "./creatives/cr-1202-brina-3.jpg",
+      "./creatives/cr-1202-brina-4.jpg",
+      "./creatives/cr-1202-brina-5.jpg",
+      "./creatives/cr-1202-brina-6.jpg",
+      "./creatives/cr-1202-brina-7.jpg"
+     ],
+     "audiences": [
+      {
+       "name": "신규 고객",
+       "status": "ACTIVE"
+      },
+      {
+       "name": "기존 고객 (v2)",
+       "status": "ACTIVE"
+      }
+     ]
+    }
+   ]
+  },
+  "120251472805840238": {
+   "headline": "The Last Piece, 단 한 벌씩 🤍",
+   "offer": "시즌 마지막 컬렉션 · 한 벌씩 남은 13개 상품 최대 79% 할인",
+   "cta": "쇼핑하기 → 라이브 세일 상품목록",
+   "creatives": [
+    {
+     "label": "캐러셀",
+     "detail": "사진 14장",
+     "images": [
+      "./creatives/cr-1208-lastpiece-1.jpg",
+      "./creatives/cr-1208-lastpiece-2.jpg",
+      "./creatives/cr-1208-lastpiece-3.jpg",
+      "./creatives/cr-1208-lastpiece-4.jpg",
+      "./creatives/cr-1208-lastpiece-5.jpg",
+      "./creatives/cr-1208-lastpiece-6.jpg",
+      "./creatives/cr-1208-lastpiece-7.jpg",
+      "./creatives/cr-1208-lastpiece-8.jpg",
+      "./creatives/cr-1208-lastpiece-9.jpg",
+      "./creatives/cr-1208-lastpiece-10.jpg",
+      "./creatives/cr-1208-lastpiece-11.jpg",
+      "./creatives/cr-1208-lastpiece-12.jpg",
+      "./creatives/cr-1208-lastpiece-13.jpg",
+      "./creatives/cr-1208-lastpiece-14.jpg"
+     ],
+     "audiences": [
+      {
+       "name": "신규 고객",
+       "status": "WITH_ISSUES"
+      },
+      {
+       "name": "기존 고객",
+       "status": "WITH_ISSUES"
+      }
+     ]
+    }
+   ]
+  },
+  "120251507419170238": {
+   "headline": "문의도 많고, 인기도 많은 화이트 고트 캐시미어 퍼 🤍",
+   "offer": "퓨어 화이트 퍼 + 아이보리 립 니트 트리밍 · 게시물 홍보",
+   "cta": "더 알아보기 → 케티랭 홈페이지",
+   "creatives": [
+    {
+     "label": "캐러셀",
+     "detail": "사진 7장",
+     "images": [
+      "./creatives/cr-1202-brina-1.jpg",
+      "./creatives/cr-1202-brina-2.jpg",
+      "./creatives/cr-1202-brina-3.jpg",
+      "./creatives/cr-1202-brina-4.jpg",
+      "./creatives/cr-1202-brina-5.jpg",
+      "./creatives/cr-1202-brina-6.jpg",
+      "./creatives/cr-1202-brina-7.jpg"
+     ],
+     "audiences": [
+      {
+       "name": "게시물 홍보",
+       "status": "ACTIVE"
+      }
+     ]
+    }
+   ]
   }
+ }
 }
