@@ -23,8 +23,8 @@ const productFallbackImages={
 const campaignFallbackImages={
   // 광고 소재 파일이 없어 동일 상품 상세페이지의 대표 이미지를 사용합니다.
   "DM · 브리나 화이트 고트 캐시미어 퍼":"./img-brina-product.jpg",
-  // 12/9 시작 게시물 홍보: DM 광고와 같은 Meta 소재(캐러셀 첫 장)를 사용합니다.
-  "게시물 홍보 · 브리나 화이트 고트 캐시미어 퍼":"./creatives/cr-1202-brina-1.jpg",
+  // 12/10 일시중지로 Meta 소재 파일을 정리해, DM 광고와 같은 상품 상세페이지 대표 이미지를 사용합니다.
+  "게시물 홍보 · 브리나 화이트 고트 캐시미어 퍼":"./img-brina-product.jpg",
   "상품페이지 · 후양 리버시블":"./img-huyang-product.jpg",
   // Drive 광고 소재가 없어 동일 상품(카스타냐 브라운 밍크 롱코트) 상세페이지 대표 이미지를 사용합니다.
   "카스타냐 밍크 롱코트 상품링크":"./img-castana-mink.jpg",
@@ -37,6 +37,10 @@ const campaignFallbackImages={
   "세이블 봄버 DM":"./img-sable-bomber.jpg",
   // Meta 실제 게재 소재(The Last Piece 캐러셀 첫 장, 12/8 받음).
   "상품페이지 · The Last Piece 시즌 마지막 컬렉션":"./creatives/cr-1208-lastpiece-1.jpg",
+  // Meta 실제 게재 소재(12/10 시작 DM 릴스 3개의 표지 화면, 12/11 받음).
+  "DM · 트랜스포머 세이블":"./creatives/cr-1211-transformer-reels.jpg",
+  "DM · 링스 폭스 컬렉션":"./creatives/cr-1211-lynxfox-reels.jpg",
+  "DM · 링스 벨리 자켓":"./creatives/cr-1211-lynxbelly-reels.jpg",
 };
 // ============================================================================
 
