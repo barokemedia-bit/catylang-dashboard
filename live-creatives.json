@@ -1,8 +1,54 @@
 {
-  "updatedAt": "2026-12-13 18:00 KST",
+  "updatedAt": "2026-12-15 12:00 KST",
   "source": "Meta Ads 광고 계정 (실제 게재 소재)",
   "rule": "campaigns[id].creatives = 실제 소재(같은 이미지·영상을 쓰는 광고는 하나로 묶음). audiences = 그 소재를 쓰는 광고들(ACTIVE·PENDING_REVIEW 전부, WITH_ISSUES는 새 버전으로 대체되지 않았을 때만, PAUSED 제외).",
   "campaigns": {
+    "120251574459990238": {
+      "headline": "HEVA | STONE MARTEN PRE-ORDER OPEN 🤎",
+      "offer": "스톤마틴 세이블 · 정가 3,440만 → 프리오더 1,470만 원(57%) · 1월 20~25일 입고",
+      "cta": "메시지 보내기 → 인스타그램 DM",
+      "creatives": [
+        {
+          "label": "캐러셀",
+          "detail": "사진 7장",
+          "images": [
+            "./creatives/cr-1215-stonemarten-1.jpg",
+            "./creatives/cr-1215-stonemarten-2.jpg",
+            "./creatives/cr-1215-stonemarten-3.jpg",
+            "./creatives/cr-1215-stonemarten-4.jpg",
+            "./creatives/cr-1215-stonemarten-5.jpg",
+            "./creatives/cr-1215-stonemarten-6.jpg",
+            "./creatives/cr-1215-stonemarten-7.jpg"
+          ],
+          "audiences": [
+            {
+              "name": "여성 30~65세",
+              "status": "ACTIVE"
+            }
+          ]
+        }
+      ]
+    },
+    "120251573645210238": {
+      "headline": "HEVA Stone Marten Sable Fur Jacket",
+      "offer": "스톤마틴 세이블 퍼 자켓 · 34,400,000 → 14,700,000원(57%) · 10개월 무이자",
+      "cta": "메시지 보내기 → 인스타그램 DM",
+      "creatives": [
+        {
+          "label": "단일 이미지",
+          "detail": "사진 1장",
+          "images": [
+            "./creatives/cr-1215-stonemarten-single.jpg"
+          ],
+          "audiences": [
+            {
+              "name": "여성 30~65세",
+              "status": "ACTIVE"
+            }
+          ]
+        }
+      ]
+    },
     "120251519355970238": {
       "headline": "하나로 다양한 맛, 트랜스포머 세이블",
       "offer": "지퍼·카라를 떼어 긴팔·반팔·베스트·케이프로 · 사이즈·가격은 DM 안내",

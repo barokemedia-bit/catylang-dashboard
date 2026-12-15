@@ -41,6 +41,9 @@ const campaignFallbackImages={
   "DM · 트랜스포머 세이블":"./creatives/cr-1211-transformer-reels.jpg",
   "DM · 링스 폭스 컬렉션":"./creatives/cr-1211-lynxfox-reels.jpg",
   "DM · 링스 벨리 자켓":"./creatives/cr-1211-lynxbelly-reels.jpg",
+  // Meta 실제 게재 소재(12/15 시작 HEVA 스톤마틴 DM 2개, 12/15 받음).
+  "DM · HEVA 스톤마틴 세이블 (캐러셀)":"./creatives/cr-1215-stonemarten-1.jpg",
+  "DM · HEVA 스톤마틴 세이블 (단일 이미지)":"./creatives/cr-1215-stonemarten-single.jpg",
 };
 // ============================================================================
 
