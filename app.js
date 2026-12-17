@@ -37,10 +37,11 @@ const campaignFallbackImages={
   "세이블 봄버 DM":"./img-sable-bomber.jpg",
   // Meta 실제 게재 소재(The Last Piece 캐러셀 첫 장, 12/8 받음).
   "상품페이지 · The Last Piece 시즌 마지막 컬렉션":"./creatives/cr-1208-lastpiece-1.jpg",
-  // Meta 실제 게재 소재(12/10 시작 DM 릴스 3개의 표지 화면, 12/11 받음).
-  "DM · 트랜스포머 세이블":"./creatives/cr-1211-transformer-reels.jpg",
-  "DM · 링스 폭스 컬렉션":"./creatives/cr-1211-lynxfox-reels.jpg",
-  "DM · 링스 벨리 자켓":"./creatives/cr-1211-lynxbelly-reels.jpg",
+  // Meta 실제 게재 소재(12/16 시작 DM 4개: 트랜스포머 캐러셀 첫 장 + 릴스 3개의 표지 화면, 12/17 받음).
+  "DM · HEVA 트랜스포머 세이블 (캐러셀)":"./creatives/cr-1217-transformer-1.jpg",
+  "DM · 후양 리버시블 자켓 (릴스)":"./creatives/cr-1217-huyang-reels.jpg",
+  "DM · 앙브라 브레아 패딩 베스트 (릴스)":"./creatives/cr-1217-anbra-reels.jpg",
+  "DM · 도피아 리버시블 후드 베스트 (릴스)":"./creatives/cr-1217-dopia-reels.jpg",
   // Meta 실제 게재 소재(12/15 시작 HEVA 스톤마틴 DM 2개, 12/15 받음).
   "DM · HEVA 스톤마틴 세이블 (캐러셀)":"./creatives/cr-1215-stonemarten-1.jpg",
   "DM · HEVA 스톤마틴 세이블 (단일 이미지)":"./creatives/cr-1215-stonemarten-single.jpg",
