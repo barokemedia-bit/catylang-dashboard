@@ -287,18 +287,18 @@
   },
   {
    "day": "2026-12-20",
-   "spend": 20835,
-   "impressions": 726,
-   "reach": 544,
-   "clicks": 25,
-   "lpv": 2,
-   "view_content": 11,
+   "spend": 52755,
+   "impressions": 1920,
+   "reach": 1309,
+   "clicks": 71,
+   "lpv": 5,
+   "view_content": 17,
    "add_to_cart": 0,
    "checkout": 0,
    "purchase": 0,
    "revenue": 0,
    "signup": 0,
-   "dm": 5
+   "dm": 16
   }
  ],
  "campaigns": [
@@ -314,11 +314,11 @@
    "days_left": 3,
    "daily_budget": 15000,
    "planned": 45000,
-   "spend": 54067,
-   "impressions": 1728,
-   "clicks": 82,
-   "lpv": 10,
-   "dm": 15,
+   "spend": 60989,
+   "impressions": 2061,
+   "clicks": 101,
+   "lpv": 11,
+   "dm": 18,
    "purchase": 0
   },
   {
@@ -333,11 +333,11 @@
    "days_left": 3,
    "daily_budget": 10000,
    "planned": 30000,
-   "spend": 36706,
-   "impressions": 1696,
-   "clicks": 74,
-   "lpv": 7,
-   "dm": 26,
+   "spend": 40424,
+   "impressions": 1843,
+   "clicks": 79,
+   "lpv": 9,
+   "dm": 28,
    "purchase": 0
   },
   {
@@ -352,11 +352,11 @@
    "days_left": 3,
    "daily_budget": 10000,
    "planned": 30000,
-   "spend": 36726,
-   "impressions": 2058,
-   "clicks": 80,
+   "spend": 40591,
+   "impressions": 2270,
+   "clicks": 84,
    "lpv": 10,
-   "dm": 20,
+   "dm": 23,
    "purchase": 0
   },
   {
@@ -371,11 +371,11 @@
    "days_left": 3,
    "daily_budget": 10000,
    "planned": 30000,
-   "spend": 35959,
-   "impressions": 1659,
-   "clicks": 60,
+   "spend": 39941,
+   "impressions": 1822,
+   "clicks": 66,
    "lpv": 2,
-   "dm": 25,
+   "dm": 28,
    "purchase": 0
   },
   {
@@ -390,9 +390,9 @@
    "days_left": 2,
    "daily_budget": 15000,
    "planned": 30000,
-   "spend": 70544,
-   "impressions": 1730,
-   "clicks": 30,
+   "spend": 77243,
+   "impressions": 1893,
+   "clicks": 33,
    "lpv": 4,
    "dm": 0,
    "purchase": 0
@@ -409,9 +409,9 @@
    "days_left": 2,
    "daily_budget": 15000,
    "planned": 30000,
-   "spend": 75385,
-   "impressions": 2150,
-   "clicks": 80,
+   "spend": 82119,
+   "impressions": 2326,
+   "clicks": 89,
    "lpv": 2,
    "dm": 7,
    "purchase": 0
@@ -871,7 +871,7 @@
    "no": 1,
    "kind": "comment",
    "date": "2026-12-20",
-   "text": "어제(12/19)\n· 광고비 67,978원 · DM 25건\n· 사이트 방문 7회 (클릭 81회)\n\n12월 누적 (12/20 12시까지)\n· 광고비 약 136.4만 원 · DM 354건 · 사이트 방문 2,237회\n· 오늘(12/20)만: 광고비 20,835원 · DM 5건 · 사이트 방문 2회\n\n볼 것\n· 12/16 시작한 DM 광고 4개는 합계 16.3만 원에 DM 86건입니다 (후양 자켓 26건 · 도피아 베스트 25건 · 앙브라 베스트 20건 · 트랜스포머 세이블 캐러셀 15건)\n· HEVA 스톤마틴 DM 2개는 14.6만 원에 DM 7건(단일 이미지만)입니다. 캐러셀은 7.1만 원을 쓰고도 아직 0건입니다\n· 지금 켜진 광고가 모두 DM 광고라 사이트 방문은 하루 10회 안팎으로 적은 게 정상입니다\n· ‘The Last Piece’ 광고 2개는 계속 ‘문제 있음’이라 광고비가 11,477원에서 멈춰 있습니다"
+   "text": "어제(12/19)\n· 광고비 67,978원 · DM 25건\n· 사이트 방문 7회 (클릭 81회)\n\n12월 누적 (12/20 18시까지)\n· 광고비 약 139.6만 원 · DM 365건 · 사이트 방문 2,240회\n· 오늘(12/20)만: 광고비 52,755원 · DM 16건 · 사이트 방문 5회\n\n볼 것\n· 12/16 시작한 DM 광고 4개는 합계 18.2만 원에 DM 97건입니다 (후양 자켓 28건 · 도피아 베스트 28건 · 앙브라 베스트 23건 · 트랜스포머 세이블 캐러셀 18건)\n· HEVA 스톤마틴 DM 2개는 15.9만 원에 DM 7건(단일 이미지만)입니다. 캐러셀은 7.7만 원을 쓰고도 아직 0건입니다\n· 지금 켜진 광고가 모두 DM 광고라 사이트 방문은 하루 10회 안팎으로 적은 게 정상입니다\n· ‘The Last Piece’ 광고 2개는 계속 ‘문제 있음’이라 광고비가 11,477원에서 멈춰 있습니다"
   },
   {
    "no": 2,
@@ -892,7 +892,7 @@
    "kind": "alert",
    "level": "warn",
    "date": "2026-12-20",
-   "text": "12월 광고비 136.4만 원 + 남은 예정 30.5만 원 = 약 166.9만 원으로 월 예산 150만 원을 넘습니다(111%). ‘The Last Piece’ 예정 11만 원을 빼도 약 155.9만 원입니다."
+   "text": "12월 광고비 139.6만 원 + 남은 예정 30.5만 원 = 약 170.1만 원으로 월 예산 150만 원을 넘습니다(113%). ‘The Last Piece’ 예정 11만 원을 빼도 약 159.1만 원입니다."
   }
  ]
 }
