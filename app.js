@@ -42,9 +42,12 @@ const campaignFallbackImages={
   "DM · 후양 리버시블 자켓 (릴스)":"./creatives/cr-1217-huyang-reels.jpg",
   "DM · 앙브라 브레아 패딩 베스트 (릴스)":"./creatives/cr-1217-anbra-reels.jpg",
   "DM · 도피아 리버시블 후드 베스트 (릴스)":"./creatives/cr-1217-dopia-reels.jpg",
-  // Meta 실제 게재 소재(12/15 시작 HEVA 스톤마틴 DM 2개, 12/15 받음).
-  "DM · HEVA 스톤마틴 세이블 (캐러셀)":"./creatives/cr-1215-stonemarten-1.jpg",
+  // Meta 실제 게재 소재(12/15 시작 HEVA 스톤마틴 단일 이미지 DM, 12/15 받음. 캐러셀은 12/21 일시중지로 정리).
   "DM · HEVA 스톤마틴 세이블 (단일 이미지)":"./creatives/cr-1215-stonemarten-single.jpg",
+  // Meta 실제 게재 소재(12/21 시작·재개 릴스 DM 3개의 표지 화면, 12/21 받음).
+  "DM · 스킨 늘리지 마 (릴스)":"./creatives/cr-1221-skin-reels.jpg",
+  "DM · 빅후드 세이블 베스트 (릴스)":"./creatives/cr-1221-bighood-reels.jpg",
+  "DM · 트랜스포머 세이블":"./creatives/cr-1221-transformer-reels.jpg",
 };
 // ============================================================================
 
