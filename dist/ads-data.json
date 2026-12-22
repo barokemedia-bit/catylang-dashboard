@@ -317,18 +317,18 @@
     },
     {
       "day": "2026-12-22",
-      "spend": 26424,
-      "impressions": 893,
-      "reach": 650,
-      "clicks": 58,
-      "lpv": 1,
-      "view_content": 1,
+      "spend": 46361,
+      "impressions": 1797,
+      "reach": 1238,
+      "clicks": 106,
+      "lpv": 2,
+      "view_content": 15,
       "add_to_cart": 0,
       "checkout": 0,
       "purchase": 0,
       "revenue": 0,
       "signup": 0,
-      "dm": 11
+      "dm": 34
     }
   ],
   "campaigns": [
@@ -344,9 +344,9 @@
       "days_left": 6,
       "daily_budget": 10000,
       "planned": 60000,
-      "spend": 9245,
-      "impressions": 227,
-      "clicks": 20,
+      "spend": 10190,
+      "impressions": 259,
+      "clicks": 21,
       "lpv": 0,
       "dm": 1,
       "purchase": 0
@@ -363,9 +363,9 @@
       "days_left": 6,
       "daily_budget": 10000,
       "planned": 60000,
-      "spend": 8336,
-      "impressions": 207,
-      "clicks": 10,
+      "spend": 9886,
+      "impressions": 265,
+      "clicks": 13,
       "lpv": 1,
       "dm": 0,
       "purchase": 0
@@ -382,11 +382,11 @@
       "days_left": 1,
       "daily_budget": 15000,
       "planned": 15000,
-      "spend": 89617,
-      "impressions": 3210,
-      "clicks": 181,
-      "lpv": 16,
-      "dm": 32,
+      "spend": 92712,
+      "impressions": 3320,
+      "clicks": 189,
+      "lpv": 17,
+      "dm": 33,
       "purchase": 0
     },
     {
@@ -401,11 +401,11 @@
       "days_left": 1,
       "daily_budget": 10000,
       "planned": 10000,
-      "spend": 56954,
-      "impressions": 2540,
-      "clicks": 104,
+      "spend": 61520,
+      "impressions": 2747,
+      "clicks": 117,
       "lpv": 10,
-      "dm": 40,
+      "dm": 48,
       "purchase": 0
     },
     {
@@ -420,11 +420,11 @@
       "days_left": 1,
       "daily_budget": 10000,
       "planned": 10000,
-      "spend": 57470,
-      "impressions": 3091,
-      "clicks": 114,
+      "spend": 61602,
+      "impressions": 3277,
+      "clicks": 125,
       "lpv": 11,
-      "dm": 33,
+      "dm": 40,
       "purchase": 0
     },
     {
@@ -439,11 +439,11 @@
       "days_left": 1,
       "daily_budget": 10000,
       "planned": 10000,
-      "spend": 59288,
-      "impressions": 2537,
-      "clicks": 110,
+      "spend": 61208,
+      "impressions": 2635,
+      "clicks": 114,
       "lpv": 5,
-      "dm": 45,
+      "dm": 46,
       "purchase": 0
     },
     {
@@ -496,11 +496,11 @@
       "days_left": 6,
       "daily_budget": 15000,
       "planned": 90000,
-      "spend": 105424,
-      "impressions": 5541,
-      "clicks": 188,
+      "spend": 109153,
+      "impressions": 5754,
+      "clicks": 192,
       "lpv": 14,
-      "dm": 110,
+      "dm": 116,
       "purchase": 0
     },
     {
@@ -959,7 +959,7 @@
       "no": 1,
       "kind": "comment",
       "date": "2026-12-22",
-      "text": "어제(12/21)\n· 광고비 97,787원 · DM 37건\n· 사이트 방문 5회 (클릭 146회)\n\n12월 누적 (12/22 12시까지)\n· 광고비 약 155.0만 원 · DM 429건 · 사이트 방문 2,253회\n· 오늘(12/22)만: 광고비 26,424원 · DM 11건 · 사이트 방문 1회\n\n볼 것\n· 12월 광고비가 155.0만 원으로 월 예산 150만 원을 넘었습니다\n· HEVA 스톤마틴 단일 이미지 DM이 오늘 오전 끝났습니다 (12월 106,237원 · DM 7건)\n· 12/16 시작한 DM 광고 4개는 내일(12/23) 오후 끝납니다 (합계 26.3만 원 · DM 150건)\n· 트랜스포머 세이블 릴스 DM은 12월 DM 110건으로 가장 많습니다"
+      "text": "어제(12/21)\n· 광고비 97,787원 · DM 37건\n· 사이트 방문 5회 (클릭 146회)\n\n12월 누적 (12/22 18시까지)\n· 광고비 약 157.0만 원 · DM 452건 · 사이트 방문 2,254회\n· 오늘(12/22)만: 광고비 46,361원 · DM 34건 · 사이트 방문 2회\n\n볼 것\n· 12월 광고비가 157.0만 원으로 월 예산 150만 원을 넘었습니다\n· 오늘 DM이 12시 11건에서 18시 34건으로 늘었습니다\n· 12/16 시작한 DM 광고 4개는 내일(12/23) 오후 끝납니다 (합계 27.7만 원 · DM 167건, 후양 48건으로 가장 많음)\n· 트랜스포머 세이블 릴스 DM은 12월 DM 116건으로 전체 광고 중 가장 많습니다\n· 12/21 시작한 스킨 늘리지 마·빅후드 세이블 베스트는 합계 2.0만 원에 DM 1건입니다"
     },
     {
       "no": 2,
@@ -987,7 +987,7 @@
       "kind": "alert",
       "level": "warn",
       "date": "2026-12-22",
-      "text": "12월 광고비 155.0만 원 + 남은 예정 34.5만 원 = 약 189.5만 원으로 월 예산 150만 원을 넘습니다(126%). ‘The Last Piece’ 예정 9.0만 원을 빼도 약 180.5만 원입니다."
+      "text": "12월 광고비 157.0만 원 + 남은 예정 34.5만 원 = 약 191.5만 원으로 월 예산 150만 원을 넘습니다(128%). ‘The Last Piece’ 예정 9.0만 원을 빼도 약 182.5만 원입니다."
     }
   ]
 }
