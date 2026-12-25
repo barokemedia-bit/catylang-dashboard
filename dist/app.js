@@ -38,7 +38,7 @@ const campaignFallbackImages={
   // Meta 실제 게재 소재(The Last Piece 캐러셀 첫 장, 12/8 받음).
   "상품페이지 · The Last Piece 시즌 마지막 컬렉션":"./creatives/cr-1208-lastpiece-1.jpg",
   // Meta 실제 게재 소재(12/21 시작·재개 릴스 DM 3개의 표지 화면, 12/21 받음).
-  "DM · 스킨 늘리지 마 (릴스)":"./creatives/cr-1221-skin-reels.jpg",
+  "프로필 방문 · 스킨 늘리지 마 (릴스)":"./creatives/cr-1221-skin-reels.jpg",
   "DM · 빅후드 세이블 베스트 (릴스)":"./creatives/cr-1221-bighood-reels.jpg",
   "DM · 트랜스포머 세이블":"./creatives/cr-1221-transformer-reels.jpg",
 };
