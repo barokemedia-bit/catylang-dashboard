@@ -1,107 +1,107 @@
 {
-  "updatedAt": "2026-12-26 12:00 KST",
-  "source": "Meta Ads 광고 계정 (실제 게재 소재)",
-  "rule": "campaigns[id].creatives = 실제 소재(같은 이미지·영상을 쓰는 광고는 하나로 묶음). audiences = 그 소재를 쓰는 광고들(ACTIVE·PENDING_REVIEW 전부, WITH_ISSUES는 새 버전으로 대체되지 않았을 때만, PAUSED 제외).",
-  "campaigns": {
-    "120251472805840238": {
-      "headline": "The Last Piece, 단 한 벌씩 🤍",
-      "offer": "시즌 마지막 컬렉션 · 한 벌씩 남은 13개 상품 최대 79% 할인",
-      "cta": "쇼핑하기 → 라이브 세일 상품목록",
-      "creatives": [
-        {
-          "label": "캐러셀",
-          "detail": "사진 14장",
-          "images": [
-            "./creatives/cr-1208-lastpiece-1.jpg",
-            "./creatives/cr-1208-lastpiece-2.jpg",
-            "./creatives/cr-1208-lastpiece-3.jpg",
-            "./creatives/cr-1208-lastpiece-4.jpg",
-            "./creatives/cr-1208-lastpiece-5.jpg",
-            "./creatives/cr-1208-lastpiece-6.jpg",
-            "./creatives/cr-1208-lastpiece-7.jpg",
-            "./creatives/cr-1208-lastpiece-8.jpg",
-            "./creatives/cr-1208-lastpiece-9.jpg",
-            "./creatives/cr-1208-lastpiece-10.jpg",
-            "./creatives/cr-1208-lastpiece-11.jpg",
-            "./creatives/cr-1208-lastpiece-12.jpg",
-            "./creatives/cr-1208-lastpiece-13.jpg",
-            "./creatives/cr-1208-lastpiece-14.jpg"
-          ],
-          "audiences": [
-            {
-              "name": "신규 고객",
-              "status": "WITH_ISSUES"
-            },
-            {
-              "name": "기존 고객",
-              "status": "WITH_ISSUES"
-            }
-          ]
-        }
-      ]
-    },
-    "120251519355970238": {
-      "headline": "하나로 다양한 맛, 트랜스포머 세이블",
-      "offer": "지퍼를 빼면 긴팔·반팔·베스트·숏 자켓, 카라를 떼면 케이프 · 17년 된 디자인 등록 제품 · 사이즈·가격은 DM 안내",
-      "cta": "메시지 보내기 → 인스타그램 DM",
-      "creatives": [
-        {
-          "label": "릴스",
-          "detail": "영상 · 표지 화면",
-          "video": true,
-          "images": [
-            "./creatives/cr-1221-transformer-reels.jpg"
-          ],
-          "audiences": [
-            {
-              "name": "여성 30~60세",
-              "status": "ACTIVE"
-            }
-          ]
-        }
-      ]
-    },
-    "120251644422090238": {
-      "headline": "후드 각이 예뻐서 쓰고, 내리고, 빅카라처럼 펼쳐도 OK",
-      "offer": "빅후드 세이블 베스트 · 50cm · 소매 없는 베스트 · 12/16 라이브 · 문의는 DM",
-      "cta": "메시지 보내기 → 인스타그램 DM",
-      "creatives": [
-        {
-          "label": "릴스",
-          "detail": "영상 · 표지 화면",
-          "video": true,
-          "images": [
-            "./creatives/cr-1221-bighood-reels.jpg"
-          ],
-          "audiences": [
-            {
-              "name": "여성 30~60세",
-              "status": "ACTIVE"
-            }
-          ]
-        }
-      ]
-    },
-    "120251682840090238": {
-      "headline": "털밥이 가득가득한 헤바 스킨",
-      "offer": "케티랭은 스킨을 당겨 쓰는 제품은 수입하지 않아요 · 12/16 라이브",
-      "cta": "프로필 방문 → 인스타그램 프로필",
-      "creatives": [
-        {
-          "label": "릴스",
-          "detail": "영상 · 표지 화면",
-          "video": true,
-          "images": [
-            "./creatives/cr-1221-skin-reels.jpg"
-          ],
-          "audiences": [
-            {
-              "name": "여성 30~60세",
-              "status": "ACTIVE"
-            }
-          ]
-        }
-      ]
+ "updatedAt": "2026-12-26 18:00 KST",
+ "source": "Meta Ads 광고 계정 (실제 게재 소재)",
+ "rule": "campaigns[id].creatives = 실제 소재(같은 이미지·영상을 쓰는 광고는 하나로 묶음). audiences = 그 소재를 쓰는 광고들(ACTIVE·PENDING_REVIEW 전부, WITH_ISSUES는 새 버전으로 대체되지 않았을 때만, PAUSED 제외).",
+ "campaigns": {
+  "120251472805840238": {
+   "headline": "The Last Piece, 단 한 벌씩 🤍",
+   "offer": "시즌 마지막 컬렉션 · 한 벌씩 남은 13개 상품 최대 79% 할인",
+   "cta": "쇼핑하기 → 라이브 세일 상품목록",
+   "creatives": [
+    {
+     "label": "캐러셀",
+     "detail": "사진 14장",
+     "images": [
+      "./creatives/cr-1208-lastpiece-1.jpg",
+      "./creatives/cr-1208-lastpiece-2.jpg",
+      "./creatives/cr-1208-lastpiece-3.jpg",
+      "./creatives/cr-1208-lastpiece-4.jpg",
+      "./creatives/cr-1208-lastpiece-5.jpg",
+      "./creatives/cr-1208-lastpiece-6.jpg",
+      "./creatives/cr-1208-lastpiece-7.jpg",
+      "./creatives/cr-1208-lastpiece-8.jpg",
+      "./creatives/cr-1208-lastpiece-9.jpg",
+      "./creatives/cr-1208-lastpiece-10.jpg",
+      "./creatives/cr-1208-lastpiece-11.jpg",
+      "./creatives/cr-1208-lastpiece-12.jpg",
+      "./creatives/cr-1208-lastpiece-13.jpg",
+      "./creatives/cr-1208-lastpiece-14.jpg"
+     ],
+     "audiences": [
+      {
+       "name": "신규 고객",
+       "status": "WITH_ISSUES"
+      },
+      {
+       "name": "기존 고객",
+       "status": "WITH_ISSUES"
+      }
+     ]
     }
+   ]
+  },
+  "120251519355970238": {
+   "headline": "하나로 다양한 맛, 트랜스포머 세이블",
+   "offer": "지퍼를 빼면 긴팔·반팔·베스트·숏 자켓, 카라를 떼면 케이프 · 17년 된 디자인 등록 제품 · 사이즈·가격은 DM 안내",
+   "cta": "메시지 보내기 → 인스타그램 DM",
+   "creatives": [
+    {
+     "label": "릴스",
+     "detail": "영상 · 표지 화면",
+     "video": true,
+     "images": [
+      "./creatives/cr-1221-transformer-reels.jpg"
+     ],
+     "audiences": [
+      {
+       "name": "여성 30~60세",
+       "status": "ACTIVE"
+      }
+     ]
+    }
+   ]
+  },
+  "120251644422090238": {
+   "headline": "후드 각이 예뻐서 쓰고, 내리고, 빅카라처럼 펼쳐도 OK",
+   "offer": "빅후드 세이블 베스트 · 50cm · 소매 없는 베스트 · 12/16 라이브 · 문의는 DM",
+   "cta": "메시지 보내기 → 인스타그램 DM",
+   "creatives": [
+    {
+     "label": "릴스",
+     "detail": "영상 · 표지 화면",
+     "video": true,
+     "images": [
+      "./creatives/cr-1221-bighood-reels.jpg"
+     ],
+     "audiences": [
+      {
+       "name": "여성 30~60세",
+       "status": "ACTIVE"
+      }
+     ]
+    }
+   ]
+  },
+  "120251682840090238": {
+   "headline": "털밥이 가득가득한 헤바 스킨",
+   "offer": "케티랭은 스킨을 당겨 쓰는 제품은 수입하지 않아요 · 12/16 라이브",
+   "cta": "프로필 방문 → 인스타그램 프로필",
+   "creatives": [
+    {
+     "label": "릴스",
+     "detail": "영상 · 표지 화면",
+     "video": true,
+     "images": [
+      "./creatives/cr-1221-skin-reels.jpg"
+     ],
+     "audiences": [
+      {
+       "name": "여성 30~60세",
+       "status": "ACTIVE"
+      }
+     ]
+    }
+   ]
   }
+ }
 }
