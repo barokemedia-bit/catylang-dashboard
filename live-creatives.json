@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-28 12:00 KST",
+ "updatedAt": "2026-12-28 18:00 KST",
  "source": "Meta Ads 광고 계정 (실제 게재 소재)",
  "rule": "campaigns[id].creatives = 실제 소재(같은 이미지·영상을 쓰는 광고는 하나로 묶음). audiences = 그 소재를 쓰는 광고들(ACTIVE·PENDING_REVIEW 전부, WITH_ISSUES는 새 버전으로 대체되지 않았을 때만, PAUSED 제외).",
  "campaigns": {
@@ -61,9 +61,9 @@
     }
    ]
   },
-  "120251644422090238": {
-   "headline": "후드 각이 예뻐서 쓰고, 내리고, 빅카라처럼 펼쳐도 OK",
-   "offer": "빅후드 세이블 베스트 · 50cm · 소매 없는 베스트 · 12/16 라이브 · 문의는 DM",
+  "120251708969510238": {
+   "headline": "길지만 가벼워요, 고트 캐시미어 롱코트",
+   "offer": "연한 하늘색과 그레이가 섞인 파스텔 컬러 · 벨트까지 고트 캐시미어 · 넓은 후드 · 가격은 DM 안내",
    "cta": "메시지 보내기 → 인스타그램 DM",
    "creatives": [
     {
@@ -71,7 +71,7 @@
      "detail": "영상 · 표지 화면",
      "video": true,
      "images": [
-      "./creatives/cr-1221-bighood-reels.jpg"
+      "./creatives/cr-1228-goatlong-reels.jpg"
      ],
      "audiences": [
       {
@@ -82,17 +82,17 @@
     }
    ]
   },
-  "120251682840090238": {
-   "headline": "털밥이 가득가득한 헤바 스킨",
-   "offer": "케티랭은 스킨을 당겨 쓰는 제품은 수입하지 않아요 · 12/16 라이브",
-   "cta": "프로필 방문 → 인스타그램 프로필",
+  "120251708968040238": {
+   "headline": "멋을 부리려면 이 정도는, 고트 캐시미어 숏 자켓",
+   "offer": "짧고 볼륨 있는 실루엣 · 가볍고 따뜻한 고트 캐시미어 · 가격은 DM 안내",
+   "cta": "메시지 보내기 → 인스타그램 DM",
    "creatives": [
     {
      "label": "릴스",
      "detail": "영상 · 표지 화면",
      "video": true,
      "images": [
-      "./creatives/cr-1221-skin-reels.jpg"
+      "./creatives/cr-1228-goatshort-reels.jpg"
      ],
      "audiences": [
       {
