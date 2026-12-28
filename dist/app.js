@@ -37,10 +37,11 @@ const campaignFallbackImages={
   "세이블 봄버 DM":"./img-sable-bomber.jpg",
   // Meta 실제 게재 소재(The Last Piece 캐러셀 첫 장, 12/8 받음).
   "상품페이지 · The Last Piece 시즌 마지막 컬렉션":"./creatives/cr-1208-lastpiece-1.jpg",
-  // Meta 실제 게재 소재(12/21 시작·재개 릴스 DM 3개의 표지 화면, 12/21 받음).
-  "프로필 방문 · 스킨 늘리지 마 (릴스)":"./creatives/cr-1221-skin-reels.jpg",
-  "DM · 빅후드 세이블 베스트 (릴스)":"./creatives/cr-1221-bighood-reels.jpg",
+  // Meta 실제 게재 소재(12/21 재개 릴스 DM의 표지 화면, 12/21 받음).
   "DM · 트랜스포머 세이블":"./creatives/cr-1221-transformer-reels.jpg",
+  // Meta 실제 게재 소재(12/28 시작 릴스 DM 2개의 표지 화면, 12/28 받음).
+  "DM · 고트 캐시미어 롱코트 (릴스)":"./creatives/cr-1228-goatlong-reels.jpg",
+  "DM · 고트 캐시미어 숏 자켓 (릴스)":"./creatives/cr-1228-goatshort-reels.jpg",
 };
 // ============================================================================
 
